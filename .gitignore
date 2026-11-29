@@ -1,0 +1,7 @@
+# mock hub state
+mock_hub/data/
+/data/
+# secrets
+*.pem
+service-account*.json
+.env
