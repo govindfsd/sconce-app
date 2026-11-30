@@ -49,3 +49,30 @@ Widget wrap(Widget child, {Brightness brightness = Brightness.light}) => Materia
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(body: child),
     );
+
+/// Advances both clocks: Riverpod finishes some provider futures on the real event loop,
+/// which the widget-test fake clock alone does not run.
+Future<void> settle(WidgetTester tester, [Duration d = const Duration(milliseconds: 300)]) async {
+  final steps = (d.inMilliseconds / 100).ceil().clamp(1, 1000);
+  for (var i = 0; i < steps; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2)));
+    await tester.pump(Duration(milliseconds: d.inMilliseconds ~/ steps));
+  }
+}
+
+/// Settles until [finder] matches, failing with what is on screen.
+Future<void> settleUntil(WidgetTester tester, Finder finder, {int max = 40}) async {
+  for (var i = 0; i < max; i++) {
+    if (finder.evaluate().isNotEmpty) return;
+    await settle(tester, const Duration(milliseconds: 100));
+  }
+  final texts = find.byType(Text).evaluate().map((e) => (e.widget as Text).data).whereType<String>().toList();
+  throw TestFailure('not found: $finder\nOn screen: $texts');
+}
+
+/// A typical phone: 360 × 800 logical pixels.
+void phoneSize(WidgetTester tester) {
+  tester.view.physicalSize = const Size(1080, 2400);
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+}

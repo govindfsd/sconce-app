@@ -281,5 +281,119 @@
   },
   "liveSnapshotsOnly": "Slow connection: showing a new picture every 2 seconds.",
   "liveTryFullVideo": "Try video again",
-  "liveSlow": "Slow connection"
+  "liveSlow": "Slow connection",
+  "navHome": "Home",
+  "navEvents": "Events",
+  "eventsTitle": "Events",
+  "eventsEmptyTitle": "Nothing has happened yet",
+  "eventsEmptyBody": "When a camera sees movement, it will show here with a short clip.",
+  "eventsNoMatchTitle": "No events match these filters",
+  "eventsNoMatchBody": "Try another camera, day or kind of event.",
+  "eventsClearFilters": "Clear filters",
+  "eventsLoadMoreFailed": "Could not load older events.",
+  "eventsToday": "Today",
+  "eventsYesterday": "Yesterday",
+  "eventsLast7": "Last 7 days",
+  "eventsAnyDay": "Any day",
+  "eventsPickDay": "Pick a day",
+  "eventsAllCameras": "All cameras",
+  "eventsAllKinds": "All kinds",
+  "eventsImportantOnly": "Important",
+  "eventsGroupMotion": "Movement",
+  "eventsGroupPerson": "People",
+  "eventsGroupCamera": "Camera alerts",
+  "eventsGroupHub": "Hub alerts",
+  "eventsGroupManual": "Your recordings",
+  "eventsStorage": "Storage",
+  "evMotion": "Movement",
+  "evPerson": "Person",
+  "evTamper": "Camera moved or covered",
+  "evManual": "Recorded by you",
+  "evCameraOffline": "Camera went offline",
+  "evCameraBatteryLow": "Camera battery low",
+  "evHubOnBattery": "Hub on backup power",
+  "evHubInternetLost": "Hub lost home internet",
+  "evStorageLow": "Storage problem",
+  "evUnknown": "Activity",
+  "evHub": "Hub",
+  "evRemovedCamera": "Removed camera",
+  "evSeconds": "{n} s",
+  "@evSeconds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "evImportant": "Important",
+  "evDetailType": "What happened",
+  "evDetailCamera": "Camera",
+  "evDetailTime": "When",
+  "evDetailLength": "Length",
+  "evDetailMode": "Mode at the time",
+  "evDetailAlert": "Alert sent",
+  "evYes": "Yes",
+  "evNo": "No",
+  "evDownload": "Download",
+  "evShare": "Share",
+  "evMarkImportant": "Mark important",
+  "evUnmarkImportant": "Not important",
+  "evDelete": "Delete",
+  "evDeleteTitle": "Delete this event?",
+  "evDeleteBody": "The clip is removed from your hub for everyone in your home.",
+  "evDeleted": "Event deleted",
+  "evWatchLive": "Watch live",
+  "evNoClip": "There is no clip for this event.",
+  "evClipFailed": "The clip did not play.",
+  "evImportantLimit": "Too many clips are marked important. Unmark some to keep this one.",
+  "evShareText": "{camera}, {time}",
+  "@evShareText": {
+    "placeholders": {
+      "camera": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "storageTitle": "Storage",
+  "storageDays": "About {days} days of recordings fit",
+  "@storageDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "storageDaysUnknown": "We will know how many days fit after a day of recording",
+  "storagePolicy": "When the card is {at}% full, the oldest clips are removed until it is {to}% full. Clips marked important are kept.",
+  "@storagePolicy": {
+    "placeholders": {
+      "at": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "storageUsed": "Used",
+  "storageUsedValue": "{used} of {total} GB",
+  "@storageUsedValue": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "storageOldest": "Oldest clip",
+  "storageImportant": "Important clips",
+  "storageHealth": "Memory card",
+  "storageHealthGood": "Working normally",
+  "storageHealthFailing": "Failing: replace the memory card soon",
+  "storageWhere": "Your recordings stay on the memory card in your hub, at home. They are not stored on the internet."
 }

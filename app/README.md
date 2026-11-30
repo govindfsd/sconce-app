@@ -60,7 +60,10 @@ flutter test
 * `test/data/live_mock_test.dart`: live view against the mock: first picture in under 3 s at home,
   quality and data meter, snapshot and clip saved, pause, stream stopped on leaving, Low on mobile
   data, WebRTC failure falling back to pictures, two-views limit, camera going offline.
-* `test/features/`: widget tests for sign-in, home, hub and camera onboarding, and live view.
+* `test/data/events_mock_test.dart`: events against the mock: paging, every filter, new events
+  arriving live, important, delete, clip playback through the gateway with seeking, storage.
+* `test/features/`: widget tests for sign-in, home, hub and camera onboarding, live view, and
+  events (timeline, filters, event screen for owner and viewer, storage).
 
 ## Layout
 
@@ -101,6 +104,13 @@ On mobile data it starts at Low and shows MB a minute and MB used. A stalled str
 picture with "Reconnecting…" and reconnects by itself. "Record 15 s" asks the hub to record a clip,
 then downloads it and saves it to the phone with the snapshot button's photos.
 
+## How clips play
+
+The phone's video player fetches a URL itself, so it cannot pin the hub's certificate or send the
+hub token. While an event is open the app runs a small server on `127.0.0.1` (`ClipGateway`) with a
+random secret in the path; it forwards each request, including Range for seeking, through the
+pinned hub connection. Download and Share fetch the clip the same way into a temporary file.
+
 ## Not tried on real hardware yet
 
 * **WebRTC live view** (`features/live/webrtc_source.dart`): the hub side is tested in Go with a real
@@ -114,4 +124,4 @@ then downloads it and saves it to the phone with the snapshot button's photos.
 
 ## Not done yet
 
-Events, alert settings, sharing, settings, app lock, Firebase sign-in and push, two-way talk (Phase 2).
+Alert settings, sharing, settings, app lock, Firebase sign-in and push (including opening an event from a notification), two-way talk (Phase 2).

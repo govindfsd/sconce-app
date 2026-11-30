@@ -669,4 +669,229 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get liveSlow => 'Slow connection';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navEvents => 'Events';
+
+  @override
+  String get eventsTitle => 'Events';
+
+  @override
+  String get eventsEmptyTitle => 'Nothing has happened yet';
+
+  @override
+  String get eventsEmptyBody =>
+      'When a camera sees movement, it will show here with a short clip.';
+
+  @override
+  String get eventsNoMatchTitle => 'No events match these filters';
+
+  @override
+  String get eventsNoMatchBody => 'Try another camera, day or kind of event.';
+
+  @override
+  String get eventsClearFilters => 'Clear filters';
+
+  @override
+  String get eventsLoadMoreFailed => 'Could not load older events.';
+
+  @override
+  String get eventsToday => 'Today';
+
+  @override
+  String get eventsYesterday => 'Yesterday';
+
+  @override
+  String get eventsLast7 => 'Last 7 days';
+
+  @override
+  String get eventsAnyDay => 'Any day';
+
+  @override
+  String get eventsPickDay => 'Pick a day';
+
+  @override
+  String get eventsAllCameras => 'All cameras';
+
+  @override
+  String get eventsAllKinds => 'All kinds';
+
+  @override
+  String get eventsImportantOnly => 'Important';
+
+  @override
+  String get eventsGroupMotion => 'Movement';
+
+  @override
+  String get eventsGroupPerson => 'People';
+
+  @override
+  String get eventsGroupCamera => 'Camera alerts';
+
+  @override
+  String get eventsGroupHub => 'Hub alerts';
+
+  @override
+  String get eventsGroupManual => 'Your recordings';
+
+  @override
+  String get eventsStorage => 'Storage';
+
+  @override
+  String get evMotion => 'Movement';
+
+  @override
+  String get evPerson => 'Person';
+
+  @override
+  String get evTamper => 'Camera moved or covered';
+
+  @override
+  String get evManual => 'Recorded by you';
+
+  @override
+  String get evCameraOffline => 'Camera went offline';
+
+  @override
+  String get evCameraBatteryLow => 'Camera battery low';
+
+  @override
+  String get evHubOnBattery => 'Hub on backup power';
+
+  @override
+  String get evHubInternetLost => 'Hub lost home internet';
+
+  @override
+  String get evStorageLow => 'Storage problem';
+
+  @override
+  String get evUnknown => 'Activity';
+
+  @override
+  String get evHub => 'Hub';
+
+  @override
+  String get evRemovedCamera => 'Removed camera';
+
+  @override
+  String evSeconds(int n) {
+    return '$n s';
+  }
+
+  @override
+  String get evImportant => 'Important';
+
+  @override
+  String get evDetailType => 'What happened';
+
+  @override
+  String get evDetailCamera => 'Camera';
+
+  @override
+  String get evDetailTime => 'When';
+
+  @override
+  String get evDetailLength => 'Length';
+
+  @override
+  String get evDetailMode => 'Mode at the time';
+
+  @override
+  String get evDetailAlert => 'Alert sent';
+
+  @override
+  String get evYes => 'Yes';
+
+  @override
+  String get evNo => 'No';
+
+  @override
+  String get evDownload => 'Download';
+
+  @override
+  String get evShare => 'Share';
+
+  @override
+  String get evMarkImportant => 'Mark important';
+
+  @override
+  String get evUnmarkImportant => 'Not important';
+
+  @override
+  String get evDelete => 'Delete';
+
+  @override
+  String get evDeleteTitle => 'Delete this event?';
+
+  @override
+  String get evDeleteBody =>
+      'The clip is removed from your hub for everyone in your home.';
+
+  @override
+  String get evDeleted => 'Event deleted';
+
+  @override
+  String get evWatchLive => 'Watch live';
+
+  @override
+  String get evNoClip => 'There is no clip for this event.';
+
+  @override
+  String get evClipFailed => 'The clip did not play.';
+
+  @override
+  String get evImportantLimit =>
+      'Too many clips are marked important. Unmark some to keep this one.';
+
+  @override
+  String evShareText(String camera, String time) {
+    return '$camera, $time';
+  }
+
+  @override
+  String get storageTitle => 'Storage';
+
+  @override
+  String storageDays(int days) {
+    return 'About $days days of recordings fit';
+  }
+
+  @override
+  String get storageDaysUnknown =>
+      'We will know how many days fit after a day of recording';
+
+  @override
+  String storagePolicy(int at, int to) {
+    return 'When the card is $at% full, the oldest clips are removed until it is $to% full. Clips marked important are kept.';
+  }
+
+  @override
+  String get storageUsed => 'Used';
+
+  @override
+  String storageUsedValue(String used, String total) {
+    return '$used of $total GB';
+  }
+
+  @override
+  String get storageOldest => 'Oldest clip';
+
+  @override
+  String get storageImportant => 'Important clips';
+
+  @override
+  String get storageHealth => 'Memory card';
+
+  @override
+  String get storageHealthGood => 'Working normally';
+
+  @override
+  String get storageHealthFailing => 'Failing: replace the memory card soon';
+
+  @override
+  String get storageWhere =>
+      'Your recordings stay on the memory card in your hub, at home. They are not stored on the internet.';
 }

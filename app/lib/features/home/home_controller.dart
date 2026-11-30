@@ -40,7 +40,7 @@ class HomeController extends AsyncNotifier<HomeState> {
     final hubs = await ref.watch(myHubsProvider.future);
     final role = hubs.firstWhere((h) => h.hubId == hubId, orElse: () => MyHub(hubId: hubId, role: 'viewer')).role;
 
-    final rt = HubRealtime(client);
+    final rt = await ref.watch(hubRealtimeProvider(hubId).future);
     final subs = [
       rt.messages.listen(_apply),
       rt.states.listen((s) {
@@ -53,9 +53,7 @@ class HomeController extends AsyncNotifier<HomeState> {
       for (final s in subs) {
         await s.cancel();
       }
-      await rt.dispose();
     });
-    rt.start();
 
     final results = await Future.wait([client.hub(), client.cameras()]);
     return HomeState(hub: results[0] as Hub, cameras: results[1] as List<Camera>, role: role, path: client.path);

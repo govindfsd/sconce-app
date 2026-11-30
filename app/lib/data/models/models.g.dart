@@ -58,7 +58,7 @@ _Internet _$InternetFromJson(Map<String, dynamic> json) => _Internet(
 Map<String, dynamic> _$InternetToJson(_Internet instance) => <String, dynamic>{
   'path': instance.path,
   'relayConnected': instance.relayConnected,
-  'sim': instance.sim,
+  'sim': instance.sim.toJson(),
 };
 
 _Power _$PowerFromJson(Map<String, dynamic> json) => _Power(
@@ -116,12 +116,12 @@ Map<String, dynamic> _$HubToJson(_Hub instance) => <String, dynamic>{
   'apiVersion': instance.apiVersion,
   'firmware': instance.firmware,
   'timezone': instance.timezone,
-  'features': instance.features,
-  'limits': instance.limits,
+  'features': instance.features.toJson(),
+  'limits': instance.limits.toJson(),
   'mode': instance.mode,
-  'internet': instance.internet,
-  'power': instance.power,
-  'storage': instance.storage,
+  'internet': instance.internet.toJson(),
+  'power': instance.power.toJson(),
+  'storage': instance.storage.toJson(),
   'cameraCount': instance.cameraCount,
 };
 
@@ -181,8 +181,8 @@ Map<String, dynamic> _$CameraToJson(_Camera instance) => <String, dynamic>{
   'lastSeenAt': instance.lastSeenAt?.toIso8601String(),
   'armed': instance.armed,
   'nightVision': instance.nightVision,
-  'battery': instance.battery,
-  'wifi': instance.wifi,
+  'battery': instance.battery.toJson(),
+  'wifi': instance.wifi.toJson(),
   'firmware': instance.firmware,
   'lastSnapshotAt': instance.lastSnapshotAt?.toIso8601String(),
 };
@@ -210,7 +210,7 @@ _Schedule _$ScheduleFromJson(Map<String, dynamic> json) => _Schedule(
 
 Map<String, dynamic> _$ScheduleToJson(_Schedule instance) => <String, dynamic>{
   'enabled': instance.enabled,
-  'windows': instance.windows,
+  'windows': instance.windows.map((e) => e.toJson()).toList(),
 };
 
 _Alerts _$AlertsFromJson(Map<String, dynamic> json) => _Alerts(
@@ -224,7 +224,7 @@ _Alerts _$AlertsFromJson(Map<String, dynamic> json) => _Alerts(
 Map<String, dynamic> _$AlertsToJson(_Alerts instance) => <String, dynamic>{
   'enabled': instance.enabled,
   'sensitivity': instance.sensitivity,
-  'schedule': instance.schedule,
+  'schedule': instance.schedule.toJson(),
 };
 
 _ModeList _$ModeListFromJson(Map<String, dynamic> json) => _ModeList(
@@ -250,9 +250,9 @@ _Modes _$ModesFromJson(Map<String, dynamic> json) => _Modes(
 );
 
 Map<String, dynamic> _$ModesToJson(_Modes instance) => <String, dynamic>{
-  'home': instance.home,
-  'away': instance.away,
-  'night': instance.night,
+  'home': instance.home.toJson(),
+  'away': instance.away.toJson(),
+  'night': instance.night.toJson(),
 };
 
 _QuietHours _$QuietHoursFromJson(Map<String, dynamic> json) => _QuietHours(
@@ -283,7 +283,7 @@ _NotificationPrefs _$NotificationPrefsFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$NotificationPrefsToJson(_NotificationPrefs instance) =>
     <String, dynamic>{
       'types': instance.types,
-      'quietHours': instance.quietHours,
+      'quietHours': instance.quietHours.toJson(),
     };
 
 _Snooze _$SnoozeFromJson(Map<String, dynamic> json) => _Snooze(
@@ -343,7 +343,7 @@ Map<String, dynamic> _$HubEventToJson(_HubEvent instance) => <String, dynamic>{
   'alerted': instance.alerted,
   'important': instance.important,
   'thumbnail': instance.thumbnail,
-  'clip': instance.clip,
+  'clip': instance.clip.toJson(),
 };
 
 _Retention _$RetentionFromJson(Map<String, dynamic> json) => _Retention(
@@ -393,8 +393,8 @@ Map<String, dynamic> _$StorageToJson(_Storage instance) => <String, dynamic>{
   'importantBytes': instance.importantBytes,
   'importantLimitBytes': instance.importantLimitBytes,
   'cardHealth': instance.cardHealth,
-  'retention': instance.retention,
-  'policy': instance.policy,
+  'retention': instance.retention.toJson(),
+  'policy': instance.policy.toJson(),
 };
 
 _LiveSession _$LiveSessionFromJson(Map<String, dynamic> json) => _LiveSession(
@@ -454,7 +454,7 @@ Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
   'displayName': instance.displayName,
   'phone': instance.phone,
   'photoUrl': instance.photoUrl,
-  'emergencyContact': instance.emergencyContact,
+  'emergencyContact': instance.emergencyContact?.toJson(),
 };
 
 _MyHub _$MyHubFromJson(Map<String, dynamic> json) => _MyHub(
@@ -526,7 +526,7 @@ Map<String, dynamic> _$InviteToJson(_Invite instance) => <String, dynamic>{
   'email': instance.email,
   'role': instance.role,
   'status': instance.status,
-  'invitedBy': instance.invitedBy,
+  'invitedBy': instance.invitedBy.toJson(),
   'expiresAt': instance.expiresAt?.toIso8601String(),
   'link': instance.link,
 };

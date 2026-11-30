@@ -1287,6 +1287,426 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Slow connection'**
   String get liveSlow;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get navEvents;
+
+  /// No description provided for @eventsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get eventsTitle;
+
+  /// No description provided for @eventsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has happened yet'**
+  String get eventsEmptyTitle;
+
+  /// No description provided for @eventsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When a camera sees movement, it will show here with a short clip.'**
+  String get eventsEmptyBody;
+
+  /// No description provided for @eventsNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No events match these filters'**
+  String get eventsNoMatchTitle;
+
+  /// No description provided for @eventsNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another camera, day or kind of event.'**
+  String get eventsNoMatchBody;
+
+  /// No description provided for @eventsClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get eventsClearFilters;
+
+  /// No description provided for @eventsLoadMoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load older events.'**
+  String get eventsLoadMoreFailed;
+
+  /// No description provided for @eventsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get eventsToday;
+
+  /// No description provided for @eventsYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get eventsYesterday;
+
+  /// No description provided for @eventsLast7.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get eventsLast7;
+
+  /// No description provided for @eventsAnyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Any day'**
+  String get eventsAnyDay;
+
+  /// No description provided for @eventsPickDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day'**
+  String get eventsPickDay;
+
+  /// No description provided for @eventsAllCameras.
+  ///
+  /// In en, this message translates to:
+  /// **'All cameras'**
+  String get eventsAllCameras;
+
+  /// No description provided for @eventsAllKinds.
+  ///
+  /// In en, this message translates to:
+  /// **'All kinds'**
+  String get eventsAllKinds;
+
+  /// No description provided for @eventsImportantOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Important'**
+  String get eventsImportantOnly;
+
+  /// No description provided for @eventsGroupMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement'**
+  String get eventsGroupMotion;
+
+  /// No description provided for @eventsGroupPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get eventsGroupPerson;
+
+  /// No description provided for @eventsGroupCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera alerts'**
+  String get eventsGroupCamera;
+
+  /// No description provided for @eventsGroupHub.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub alerts'**
+  String get eventsGroupHub;
+
+  /// No description provided for @eventsGroupManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recordings'**
+  String get eventsGroupManual;
+
+  /// No description provided for @eventsStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get eventsStorage;
+
+  /// No description provided for @evMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement'**
+  String get evMotion;
+
+  /// No description provided for @evPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Person'**
+  String get evPerson;
+
+  /// No description provided for @evTamper.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera moved or covered'**
+  String get evTamper;
+
+  /// No description provided for @evManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by you'**
+  String get evManual;
+
+  /// No description provided for @evCameraOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera went offline'**
+  String get evCameraOffline;
+
+  /// No description provided for @evCameraBatteryLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera battery low'**
+  String get evCameraBatteryLow;
+
+  /// No description provided for @evHubOnBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub on backup power'**
+  String get evHubOnBattery;
+
+  /// No description provided for @evHubInternetLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub lost home internet'**
+  String get evHubInternetLost;
+
+  /// No description provided for @evStorageLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage problem'**
+  String get evStorageLow;
+
+  /// No description provided for @evUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get evUnknown;
+
+  /// No description provided for @evHub.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub'**
+  String get evHub;
+
+  /// No description provided for @evRemovedCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed camera'**
+  String get evRemovedCamera;
+
+  /// No description provided for @evSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} s'**
+  String evSeconds(int n);
+
+  /// No description provided for @evImportant.
+  ///
+  /// In en, this message translates to:
+  /// **'Important'**
+  String get evImportant;
+
+  /// No description provided for @evDetailType.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened'**
+  String get evDetailType;
+
+  /// No description provided for @evDetailCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get evDetailCamera;
+
+  /// No description provided for @evDetailTime.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get evDetailTime;
+
+  /// No description provided for @evDetailLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get evDetailLength;
+
+  /// No description provided for @evDetailMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode at the time'**
+  String get evDetailMode;
+
+  /// No description provided for @evDetailAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert sent'**
+  String get evDetailAlert;
+
+  /// No description provided for @evYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get evYes;
+
+  /// No description provided for @evNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get evNo;
+
+  /// No description provided for @evDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get evDownload;
+
+  /// No description provided for @evShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get evShare;
+
+  /// No description provided for @evMarkImportant.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark important'**
+  String get evMarkImportant;
+
+  /// No description provided for @evUnmarkImportant.
+  ///
+  /// In en, this message translates to:
+  /// **'Not important'**
+  String get evUnmarkImportant;
+
+  /// No description provided for @evDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get evDelete;
+
+  /// No description provided for @evDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this event?'**
+  String get evDeleteTitle;
+
+  /// No description provided for @evDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The clip is removed from your hub for everyone in your home.'**
+  String get evDeleteBody;
+
+  /// No description provided for @evDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Event deleted'**
+  String get evDeleted;
+
+  /// No description provided for @evWatchLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch live'**
+  String get evWatchLive;
+
+  /// No description provided for @evNoClip.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no clip for this event.'**
+  String get evNoClip;
+
+  /// No description provided for @evClipFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The clip did not play.'**
+  String get evClipFailed;
+
+  /// No description provided for @evImportantLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many clips are marked important. Unmark some to keep this one.'**
+  String get evImportantLimit;
+
+  /// No description provided for @evShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'{camera}, {time}'**
+  String evShareText(String camera, String time);
+
+  /// No description provided for @storageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get storageTitle;
+
+  /// No description provided for @storageDays.
+  ///
+  /// In en, this message translates to:
+  /// **'About {days} days of recordings fit'**
+  String storageDays(int days);
+
+  /// No description provided for @storageDaysUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'We will know how many days fit after a day of recording'**
+  String get storageDaysUnknown;
+
+  /// No description provided for @storagePolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'When the card is {at}% full, the oldest clips are removed until it is {to}% full. Clips marked important are kept.'**
+  String storagePolicy(int at, int to);
+
+  /// No description provided for @storageUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get storageUsed;
+
+  /// No description provided for @storageUsedValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {total} GB'**
+  String storageUsedValue(String used, String total);
+
+  /// No description provided for @storageOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest clip'**
+  String get storageOldest;
+
+  /// No description provided for @storageImportant.
+  ///
+  /// In en, this message translates to:
+  /// **'Important clips'**
+  String get storageImportant;
+
+  /// No description provided for @storageHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory card'**
+  String get storageHealth;
+
+  /// No description provided for @storageHealthGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Working normally'**
+  String get storageHealthGood;
+
+  /// No description provided for @storageHealthFailing.
+  ///
+  /// In en, this message translates to:
+  /// **'Failing: replace the memory card soon'**
+  String get storageHealthFailing;
+
+  /// No description provided for @storageWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recordings stay on the memory card in your hub, at home. They are not stored on the internet.'**
+  String get storageWhere;
 }
 
 class _AppLocalizationsDelegate

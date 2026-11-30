@@ -5,6 +5,7 @@ import '../data/auth/auth_service.dart';
 import '../data/hub/discovery.dart';
 import '../data/hub/hub_client.dart';
 import '../data/hub/hub_connection.dart';
+import '../data/hub/realtime.dart';
 import '../data/models/models.dart';
 import '../data/relay/relay_api.dart';
 import '../data/storage/secure_store.dart';
@@ -140,4 +141,13 @@ final hubClientProvider = FutureProvider.family<HubClient, String>((ref, hubId) 
   final client = HubClient(hubId: hubId, pin: pin, connector: ref.watch(hubConnectorProvider), tokens: ref.watch(hubTokensProvider));
   ref.onDispose(client.close);
   return client;
+});
+
+/// One real-time connection per hub, shared by every screen that listens (home, events).
+/// Closes when nothing listens any more.
+final hubRealtimeProvider = FutureProvider.autoDispose.family<HubRealtime, String>((ref, hubId) async {
+  final client = await ref.watch(hubClientProvider(hubId).future);
+  final rt = HubRealtime(client)..start();
+  ref.onDispose(rt.dispose);
+  return rt;
 });

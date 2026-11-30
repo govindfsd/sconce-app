@@ -3,10 +3,14 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/account/auth_screens.dart';
+import '../features/events/event_detail_screen.dart';
+import '../features/events/events_screen.dart';
+import '../features/events/storage_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/live/live_screen.dart';
 import '../features/onboarding/camera_setup_screen.dart';
 import '../features/onboarding/hub_setup_screen.dart';
+import '../l10n/gen/app_localizations.dart';
 import 'providers.dart';
 
 /// Bridges the sign-in stream to go_router so redirects re-run when it changes.
@@ -37,10 +41,40 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/sign-up', builder: (_, _) => const AuthFormScreen(signUp: true)),
       GoRoute(path: '/reset', builder: (_, _) => const ResetPasswordScreen()),
       GoRoute(path: '/verify', builder: (_, _) => const VerifyEmailScreen()),
-      GoRoute(path: '/home', builder: (_, _) => const HomeScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AppShell(shell: shell),
+        branches: [
+          StatefulShellBranch(routes: [GoRoute(path: '/home', builder: (_, _) => const HomeScreen())]),
+          StatefulShellBranch(routes: [GoRoute(path: '/events', builder: (_, _) => const EventsScreen())]),
+        ],
+      ),
+      GoRoute(path: '/event/:hubId/:eventId', builder: (_, st) => EventDetailScreen(hubId: st.pathParameters['hubId']!, eventId: st.pathParameters['eventId']!)),
+      GoRoute(path: '/storage/:hubId', builder: (_, st) => StorageScreen(hubId: st.pathParameters['hubId']!)),
       GoRoute(path: '/add-hub', builder: (_, _) => const HubSetupScreen()),
       GoRoute(path: '/add-camera/:hubId', builder: (_, st) => CameraSetupScreen(hubId: st.pathParameters['hubId']!)),
       GoRoute(path: '/live/:hubId/:cameraId', builder: (_, st) => LiveScreen(hubId: st.pathParameters['hubId']!, cameraId: st.pathParameters['cameraId']!)),
     ],
   );
 });
+
+/// Bottom navigation for the everyday screens. Setup, live view and details sit above it.
+class AppShell extends StatelessWidget {
+  const AppShell({super.key, required this.shell});
+  final StatefulNavigationShell shell;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Scaffold(
+      body: shell,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: shell.currentIndex,
+        onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        destinations: [
+          NavigationDestination(icon: const Icon(Icons.home_outlined), selectedIcon: const Icon(Icons.home), label: l.navHome),
+          NavigationDestination(icon: const Icon(Icons.event_note_outlined), selectedIcon: const Icon(Icons.event_note), label: l.navEvents),
+        ],
+      ),
+    );
+  }
+}
