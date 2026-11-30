@@ -555,6 +555,600 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Through the internet'**
   String get pathRemote;
+
+  /// No description provided for @setupStopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop setting up?'**
+  String get setupStopTitle;
+
+  /// No description provided for @setupStopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can start again from the home screen.'**
+  String get setupStopBody;
+
+  /// No description provided for @setupStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get setupStop;
+
+  /// No description provided for @setupKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get setupKeepGoing;
+
+  /// No description provided for @scanCameraWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'We use your camera only to read the code. Nothing is recorded.'**
+  String get scanCameraWhy;
+
+  /// No description provided for @scanAllowCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera'**
+  String get scanAllowCamera;
+
+  /// No description provided for @scanDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is off for Sconce.'**
+  String get scanDenied;
+
+  /// No description provided for @scanOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get scanOpenSettings;
+
+  /// No description provided for @scanTypeInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the code instead'**
+  String get scanTypeInstead;
+
+  /// No description provided for @scanUseScanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the code instead'**
+  String get scanUseScanner;
+
+  /// No description provided for @hubAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add hub'**
+  String get hubAddTitle;
+
+  /// No description provided for @hubScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point at the code on the bottom of the hub.'**
+  String get hubScanHint;
+
+  /// No description provided for @hubTypeId.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub ID (for example HUB-7Q3K9X)'**
+  String get hubTypeId;
+
+  /// No description provided for @hubTypeCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code (26 letters and numbers)'**
+  String get hubTypeCode;
+
+  /// No description provided for @hubInvalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not a Sconce hub code. Check you are scanning the code on the hub.'**
+  String get hubInvalidCode;
+
+  /// No description provided for @hubFindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your hub'**
+  String get hubFindTitle;
+
+  /// No description provided for @hubFindBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your phone near the hub. Its light should be blinking blue.'**
+  String get hubFindBody;
+
+  /// No description provided for @hubBluetoothWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'We use Bluetooth to give your hub your Wi-Fi details.'**
+  String get hubBluetoothWhy;
+
+  /// No description provided for @hubUseTempWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the hub\'s Wi-Fi instead'**
+  String get hubUseTempWifi;
+
+  /// No description provided for @hubTempTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to your hub'**
+  String get hubTempTitle;
+
+  /// No description provided for @hubTempBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone will join the hub\'s own Wi-Fi for a minute. You will not have internet during this step.'**
+  String get hubTempBody;
+
+  /// No description provided for @hubTempNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get hubTempNetwork;
+
+  /// No description provided for @hubTempPasswordAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Password filled in for you'**
+  String get hubTempPasswordAuto;
+
+  /// No description provided for @hubTempJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get hubTempJoin;
+
+  /// No description provided for @hubTempFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone did not join the hub\'s Wi-Fi. Open Wi-Fi settings, join {ssid} with password {password}, then come back and tap Join.'**
+  String hubTempFailed(String ssid, String password);
+
+  /// No description provided for @hubTryBluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Bluetooth again'**
+  String get hubTryBluetooth;
+
+  /// No description provided for @hubNotOurHub.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not the hub on your sticker. For your safety we stopped. Check you scanned the right hub.'**
+  String get hubNotOurHub;
+
+  /// No description provided for @hubAlreadySetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'This hub already belongs to someone. To set it up again, press and hold its reset button for 10 seconds.'**
+  String get hubAlreadySetUp;
+
+  /// No description provided for @hubWifiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your home Wi-Fi'**
+  String get hubWifiTitle;
+
+  /// No description provided for @hubWifiPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the Wi-Fi network the hub should use.'**
+  String get hubWifiPick;
+
+  /// No description provided for @hubWifiNotListed.
+  ///
+  /// In en, this message translates to:
+  /// **'My network is not listed'**
+  String get hubWifiNotListed;
+
+  /// No description provided for @hubWifiName.
+  ///
+  /// In en, this message translates to:
+  /// **'Network name'**
+  String get hubWifiName;
+
+  /// No description provided for @hubWifiPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi password'**
+  String get hubWifiPassword;
+
+  /// No description provided for @hubWifi24.
+  ///
+  /// In en, this message translates to:
+  /// **'The hub works with 2.4 GHz Wi-Fi only. If you do not see your network, move the hub closer to your router.'**
+  String get hubWifi24;
+
+  /// No description provided for @hubWifiConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get hubWifiConnect;
+
+  /// No description provided for @hubWifiRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Look again'**
+  String get hubWifiRefresh;
+
+  /// No description provided for @hubWifiOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open network'**
+  String get hubWifiOpen;
+
+  /// No description provided for @hubWifiNoneFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The hub cannot see any Wi-Fi. Move it closer to your router and tap Look again.'**
+  String get hubWifiNoneFound;
+
+  /// No description provided for @hubConnectingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting your hub'**
+  String get hubConnectingTitle;
+
+  /// No description provided for @hubStepJoining.
+  ///
+  /// In en, this message translates to:
+  /// **'Joining {ssid}'**
+  String hubStepJoining(String ssid);
+
+  /// No description provided for @hubStepAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting an address'**
+  String get hubStepAddress;
+
+  /// No description provided for @hubStepInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the internet'**
+  String get hubStepInternet;
+
+  /// No description provided for @hubStepSconce.
+  ///
+  /// In en, this message translates to:
+  /// **'Reaching Sconce'**
+  String get hubStepSconce;
+
+  /// No description provided for @hubStepClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding the hub to your account'**
+  String get hubStepClaim;
+
+  /// No description provided for @hubFailWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'The Wi-Fi password is not right. Check it and try again.'**
+  String get hubFailWrongPassword;
+
+  /// No description provided for @hubFailNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The hub cannot find this network. Check the name, or move the hub closer to your router.'**
+  String get hubFailNotFound;
+
+  /// No description provided for @hubFailNoAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Your router did not let the hub join. Restart the router and try again.'**
+  String get hubFailNoAddress;
+
+  /// No description provided for @hubFailNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'This Wi-Fi has no internet right now. Check your router, then try again.'**
+  String get hubFailNoInternet;
+
+  /// No description provided for @hubFailRelay.
+  ///
+  /// In en, this message translates to:
+  /// **'The hub is online but cannot reach Sconce. Wait a minute and try again.'**
+  String get hubFailRelay;
+
+  /// No description provided for @hubFailTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking too long. Check the hub has power and try again.'**
+  String get hubFailTimeout;
+
+  /// No description provided for @hubFailEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your email address first, then try again.'**
+  String get hubFailEmail;
+
+  /// No description provided for @hubChangeWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Wi-Fi details'**
+  String get hubChangeWifi;
+
+  /// No description provided for @hubReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hub is ready'**
+  String get hubReadyTitle;
+
+  /// No description provided for @hubReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your home a name. Family members will see it.'**
+  String get hubReadyBody;
+
+  /// No description provided for @hubReadyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Home name'**
+  String get hubReadyName;
+
+  /// No description provided for @hubReadySim.
+  ///
+  /// In en, this message translates to:
+  /// **'Your home internet is not working, so the hub is using its SIM for now.'**
+  String get hubReadySim;
+
+  /// No description provided for @hubAddCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a camera'**
+  String get hubAddCamera;
+
+  /// No description provided for @camAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add camera'**
+  String get camAddTitle;
+
+  /// No description provided for @camScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the camera where you want it and switch it on. Then scan the code on its back.'**
+  String get camScanHint;
+
+  /// No description provided for @camTypeId.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera ID (for example CAM-4F2A1C)'**
+  String get camTypeId;
+
+  /// No description provided for @camTypeKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get camTypeKey;
+
+  /// No description provided for @camInvalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not a Sconce camera code.'**
+  String get camInvalidCode;
+
+  /// No description provided for @camWrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This code does not match the camera. Scan the code on the camera\'s back again.'**
+  String get camWrongCode;
+
+  /// No description provided for @camHubFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hub already has as many cameras as it can handle.'**
+  String get camHubFull;
+
+  /// No description provided for @camAlreadyAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'This camera is already added to a hub.'**
+  String get camAlreadyAdded;
+
+  /// No description provided for @camForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner or an admin can add cameras.'**
+  String get camForbidden;
+
+  /// No description provided for @camSettingUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up the camera'**
+  String get camSettingUpTitle;
+
+  /// No description provided for @camStepWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Giving it your Wi-Fi'**
+  String get camStepWifi;
+
+  /// No description provided for @camStepJoining.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera joining Wi-Fi'**
+  String get camStepJoining;
+
+  /// No description provided for @camStepHub.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to your hub'**
+  String get camStepHub;
+
+  /// No description provided for @camSettingUpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your phone near the camera. This takes about a minute.'**
+  String get camSettingUpHint;
+
+  /// No description provided for @camFailWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera could not join your Wi-Fi. Check the camera is within reach of your router.'**
+  String get camFailWifi;
+
+  /// No description provided for @camFailHub.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera joined Wi-Fi but cannot find your hub. Check both are on the same network.'**
+  String get camFailHub;
+
+  /// No description provided for @camFailTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera did not connect within 3 minutes. Check it has power and try again.'**
+  String get camFailTimeout;
+
+  /// No description provided for @camFailProvisioning.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up real cameras is not available in this test version yet.'**
+  String get camFailProvisioning;
+
+  /// No description provided for @camNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name this camera'**
+  String get camNameTitle;
+
+  /// No description provided for @camPlaceFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Front door'**
+  String get camPlaceFront;
+
+  /// No description provided for @camPlaceGate.
+  ///
+  /// In en, this message translates to:
+  /// **'Gate'**
+  String get camPlaceGate;
+
+  /// No description provided for @camPlaceGarden.
+  ///
+  /// In en, this message translates to:
+  /// **'Garden'**
+  String get camPlaceGarden;
+
+  /// No description provided for @camPlaceOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get camPlaceOther;
+
+  /// No description provided for @camName.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera name'**
+  String get camName;
+
+  /// No description provided for @camNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The name appears in your notifications.'**
+  String get camNameHint;
+
+  /// No description provided for @camPlaceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is it?'**
+  String get camPlaceLabel;
+
+  /// No description provided for @camAimTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the view'**
+  String get camAimTitle;
+
+  /// No description provided for @camAimBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the camera by hand until the door or gate fills the picture.'**
+  String get camAimBody;
+
+  /// No description provided for @camAimDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks good'**
+  String get camAimDone;
+
+  /// No description provided for @camAwayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your home is in Away mode, so this camera will alert you. Switch to Home on the home screen when you are in.'**
+  String get camAwayNote;
+
+  /// No description provided for @camNotifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get alerts'**
+  String get camNotifyTitle;
+
+  /// No description provided for @camNotifyHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to know when someone comes?'**
+  String get camNotifyHead;
+
+  /// No description provided for @camNotifyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We will tell you when a camera sees movement while you are away.'**
+  String get camNotifyBody;
+
+  /// No description provided for @camNotifyAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get camNotifyAllow;
+
+  /// No description provided for @camNotifyLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get camNotifyLater;
+
+  /// No description provided for @camDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera added'**
+  String get camDoneTitle;
+
+  /// No description provided for @camDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is watching.'**
+  String camDoneBody(String name);
+
+  /// No description provided for @camAddAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another camera'**
+  String get camAddAnother;
+
+  /// No description provided for @camGoHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to home'**
+  String get camGoHome;
+
+  /// No description provided for @liveVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Live video'**
+  String get liveVideo;
+
+  /// No description provided for @liveConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to the camera…'**
+  String get liveConnecting;
+
+  /// No description provided for @liveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The video did not start.'**
+  String get liveFailed;
 }
 
 class _AppLocalizationsDelegate

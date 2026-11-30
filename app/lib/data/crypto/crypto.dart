@@ -42,6 +42,16 @@ Future<Uint8List> _hkdf(String claimCode, String hubId, String info, int length)
 /// K_setup: proves both sides know the claim code.
 Future<Uint8List> setupKey(String claimCode, String hubId) => _hkdf(claimCode, hubId, 'sconce-setup-v1', 32);
 
+/// K_session: seals Bluetooth setup frames after `auth` (contract section 4.2).
+Future<Uint8List> setupSessionKey(List<int> kSetup, List<int> clientNonce, List<int> hubNonce) async {
+  final k = await Hkdf(hmac: _hmac, outputLength: 32).deriveKey(
+    secretKey: SecretKey(kSetup),
+    nonce: [...clientNonce, ...hubNonce],
+    info: utf8.encode('sconce-setup-session'),
+  );
+  return Uint8List.fromList(await k.extractBytes());
+}
+
 /// Password of the hub's temporary Wi-Fi network.
 Future<String> softApPassword(String claimCode, String hubId) async =>
     base32Encode(await _hkdf(claimCode, hubId, 'sconce-softap-v1', 10));

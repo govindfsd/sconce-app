@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/account/auth_screens.dart';
 import '../features/home/home_screen.dart';
+import '../features/onboarding/camera_setup_screen.dart';
+import '../features/onboarding/hub_setup_screen.dart';
 import 'providers.dart';
 
 /// Bridges the sign-in stream to go_router so redirects re-run when it changes.
@@ -35,9 +37,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/reset', builder: (_, _) => const ResetPasswordScreen()),
       GoRoute(path: '/verify', builder: (_, _) => const VerifyEmailScreen()),
       GoRoute(path: '/home', builder: (_, _) => const HomeScreen()),
-      // Built next: hub and camera onboarding, live view.
-      GoRoute(path: '/add-hub', builder: (_, _) => const _NotBuiltYet('Add hub')),
-      GoRoute(path: '/add-camera/:hubId', builder: (_, _) => const _NotBuiltYet('Add camera')),
+      GoRoute(path: '/add-hub', builder: (_, _) => const HubSetupScreen()),
+      GoRoute(path: '/add-camera/:hubId', builder: (_, st) => CameraSetupScreen(hubId: st.pathParameters['hubId']!)),
+      // Built next: live view.
       GoRoute(path: '/live/:hubId/:cameraId', builder: (_, _) => const _NotBuiltYet('Live view')),
     ],
   );

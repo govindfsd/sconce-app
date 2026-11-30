@@ -258,4 +258,336 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pathRemote => 'Through the internet';
+
+  @override
+  String get setupStopTitle => 'Stop setting up?';
+
+  @override
+  String get setupStopBody => 'You can start again from the home screen.';
+
+  @override
+  String get setupStop => 'Stop';
+
+  @override
+  String get setupKeepGoing => 'Keep going';
+
+  @override
+  String get scanCameraWhy =>
+      'We use your camera only to read the code. Nothing is recorded.';
+
+  @override
+  String get scanAllowCamera => 'Allow camera';
+
+  @override
+  String get scanDenied => 'Camera access is off for Sconce.';
+
+  @override
+  String get scanOpenSettings => 'Open settings';
+
+  @override
+  String get scanTypeInstead => 'Type the code instead';
+
+  @override
+  String get scanUseScanner => 'Scan the code instead';
+
+  @override
+  String get hubAddTitle => 'Add hub';
+
+  @override
+  String get hubScanHint => 'Point at the code on the bottom of the hub.';
+
+  @override
+  String get hubTypeId => 'Hub ID (for example HUB-7Q3K9X)';
+
+  @override
+  String get hubTypeCode => 'Code (26 letters and numbers)';
+
+  @override
+  String get hubInvalidCode =>
+      'That is not a Sconce hub code. Check you are scanning the code on the hub.';
+
+  @override
+  String get hubFindTitle => 'Finding your hub';
+
+  @override
+  String get hubFindBody =>
+      'Keep your phone near the hub. Its light should be blinking blue.';
+
+  @override
+  String get hubBluetoothWhy =>
+      'We use Bluetooth to give your hub your Wi-Fi details.';
+
+  @override
+  String get hubUseTempWifi => 'Use the hub\'s Wi-Fi instead';
+
+  @override
+  String get hubTempTitle => 'Connect to your hub';
+
+  @override
+  String get hubTempBody =>
+      'Your phone will join the hub\'s own Wi-Fi for a minute. You will not have internet during this step.';
+
+  @override
+  String get hubTempNetwork => 'Network';
+
+  @override
+  String get hubTempPasswordAuto => 'Password filled in for you';
+
+  @override
+  String get hubTempJoin => 'Join';
+
+  @override
+  String hubTempFailed(String ssid, String password) {
+    return 'Your phone did not join the hub\'s Wi-Fi. Open Wi-Fi settings, join $ssid with password $password, then come back and tap Join.';
+  }
+
+  @override
+  String get hubTryBluetooth => 'Try Bluetooth again';
+
+  @override
+  String get hubNotOurHub =>
+      'This is not the hub on your sticker. For your safety we stopped. Check you scanned the right hub.';
+
+  @override
+  String get hubAlreadySetUp =>
+      'This hub already belongs to someone. To set it up again, press and hold its reset button for 10 seconds.';
+
+  @override
+  String get hubWifiTitle => 'Your home Wi-Fi';
+
+  @override
+  String get hubWifiPick => 'Choose the Wi-Fi network the hub should use.';
+
+  @override
+  String get hubWifiNotListed => 'My network is not listed';
+
+  @override
+  String get hubWifiName => 'Network name';
+
+  @override
+  String get hubWifiPassword => 'Wi-Fi password';
+
+  @override
+  String get hubWifi24 =>
+      'The hub works with 2.4 GHz Wi-Fi only. If you do not see your network, move the hub closer to your router.';
+
+  @override
+  String get hubWifiConnect => 'Connect';
+
+  @override
+  String get hubWifiRefresh => 'Look again';
+
+  @override
+  String get hubWifiOpen => 'Open network';
+
+  @override
+  String get hubWifiNoneFound =>
+      'The hub cannot see any Wi-Fi. Move it closer to your router and tap Look again.';
+
+  @override
+  String get hubConnectingTitle => 'Connecting your hub';
+
+  @override
+  String hubStepJoining(String ssid) {
+    return 'Joining $ssid';
+  }
+
+  @override
+  String get hubStepAddress => 'Getting an address';
+
+  @override
+  String get hubStepInternet => 'Checking the internet';
+
+  @override
+  String get hubStepSconce => 'Reaching Sconce';
+
+  @override
+  String get hubStepClaim => 'Adding the hub to your account';
+
+  @override
+  String get hubFailWrongPassword =>
+      'The Wi-Fi password is not right. Check it and try again.';
+
+  @override
+  String get hubFailNotFound =>
+      'The hub cannot find this network. Check the name, or move the hub closer to your router.';
+
+  @override
+  String get hubFailNoAddress =>
+      'Your router did not let the hub join. Restart the router and try again.';
+
+  @override
+  String get hubFailNoInternet =>
+      'This Wi-Fi has no internet right now. Check your router, then try again.';
+
+  @override
+  String get hubFailRelay =>
+      'The hub is online but cannot reach Sconce. Wait a minute and try again.';
+
+  @override
+  String get hubFailTimeout =>
+      'This is taking too long. Check the hub has power and try again.';
+
+  @override
+  String get hubFailEmail =>
+      'Confirm your email address first, then try again.';
+
+  @override
+  String get hubChangeWifi => 'Change Wi-Fi details';
+
+  @override
+  String get hubReadyTitle => 'Your hub is ready';
+
+  @override
+  String get hubReadyBody =>
+      'Give your home a name. Family members will see it.';
+
+  @override
+  String get hubReadyName => 'Home name';
+
+  @override
+  String get hubReadySim =>
+      'Your home internet is not working, so the hub is using its SIM for now.';
+
+  @override
+  String get hubAddCamera => 'Add a camera';
+
+  @override
+  String get camAddTitle => 'Add camera';
+
+  @override
+  String get camScanHint =>
+      'Put the camera where you want it and switch it on. Then scan the code on its back.';
+
+  @override
+  String get camTypeId => 'Camera ID (for example CAM-4F2A1C)';
+
+  @override
+  String get camTypeKey => 'Code';
+
+  @override
+  String get camInvalidCode => 'That is not a Sconce camera code.';
+
+  @override
+  String get camWrongCode =>
+      'This code does not match the camera. Scan the code on the camera\'s back again.';
+
+  @override
+  String get camHubFull =>
+      'Your hub already has as many cameras as it can handle.';
+
+  @override
+  String get camAlreadyAdded => 'This camera is already added to a hub.';
+
+  @override
+  String get camForbidden => 'Only the owner or an admin can add cameras.';
+
+  @override
+  String get camSettingUpTitle => 'Setting up the camera';
+
+  @override
+  String get camStepWifi => 'Giving it your Wi-Fi';
+
+  @override
+  String get camStepJoining => 'Camera joining Wi-Fi';
+
+  @override
+  String get camStepHub => 'Connecting to your hub';
+
+  @override
+  String get camSettingUpHint =>
+      'Keep your phone near the camera. This takes about a minute.';
+
+  @override
+  String get camFailWifi =>
+      'The camera could not join your Wi-Fi. Check the camera is within reach of your router.';
+
+  @override
+  String get camFailHub =>
+      'The camera joined Wi-Fi but cannot find your hub. Check both are on the same network.';
+
+  @override
+  String get camFailTimeout =>
+      'The camera did not connect within 3 minutes. Check it has power and try again.';
+
+  @override
+  String get camFailProvisioning =>
+      'Setting up real cameras is not available in this test version yet.';
+
+  @override
+  String get camNameTitle => 'Name this camera';
+
+  @override
+  String get camPlaceFront => 'Front door';
+
+  @override
+  String get camPlaceGate => 'Gate';
+
+  @override
+  String get camPlaceGarden => 'Garden';
+
+  @override
+  String get camPlaceOther => 'Other';
+
+  @override
+  String get camName => 'Camera name';
+
+  @override
+  String get camNameHint => 'The name appears in your notifications.';
+
+  @override
+  String get camPlaceLabel => 'Where is it?';
+
+  @override
+  String get camAimTitle => 'Check the view';
+
+  @override
+  String get camAimBody =>
+      'Turn the camera by hand until the door or gate fills the picture.';
+
+  @override
+  String get camAimDone => 'Looks good';
+
+  @override
+  String get camAwayNote =>
+      'Your home is in Away mode, so this camera will alert you. Switch to Home on the home screen when you are in.';
+
+  @override
+  String get camNotifyTitle => 'Get alerts';
+
+  @override
+  String get camNotifyHead => 'Want to know when someone comes?';
+
+  @override
+  String get camNotifyBody =>
+      'We will tell you when a camera sees movement while you are away.';
+
+  @override
+  String get camNotifyAllow => 'Allow notifications';
+
+  @override
+  String get camNotifyLater => 'Not now';
+
+  @override
+  String get camDoneTitle => 'Camera added';
+
+  @override
+  String camDoneBody(String name) {
+    return '$name is watching.';
+  }
+
+  @override
+  String get camAddAnother => 'Add another camera';
+
+  @override
+  String get camGoHome => 'Go to home';
+
+  @override
+  String get liveVideo => 'Live video';
+
+  @override
+  String get liveConnecting => 'Connecting to the camera…';
+
+  @override
+  String get liveFailed => 'The video did not start.';
 }

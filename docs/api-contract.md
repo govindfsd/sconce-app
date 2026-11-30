@@ -1,6 +1,6 @@
 # Sconce hub and relay API contract
 
-Version: **v1 draft 2** (2026-11-29). Status: proposal for the hub team.
+Version: **v1 draft 3** (2026-11-29). Status: proposal for the hub team.
 
 This document covers the app↔hub API, the app↔relay API, the hub↔relay control link
 and the pairing sequences. Camera↔hub traffic (firmware protocol) is out of scope.
@@ -174,7 +174,7 @@ years, kept across firmware updates, replaced only by a factory reset.
 ### 4.1 What the QR sticker carries
 
 ```
-sconce://hub?v=1&id=HUB-7Q3K9X&c=K4M2Q7XW9P3TZB6N8R5VYC2HJA
+sconce://hub?v=1&id=HUB-7Q3K9X&c=K4M2Q7XWZP3TZB6NAR5VYC2HJA
 ```
 
 * `id` – hub ID.
@@ -201,9 +201,12 @@ Setup messages are the same JSON requests over either transport:
   `5c0e0001-6b1a-4c55-9a3d-1f0c5e7a0001`, one characteristic `…0002` (write + notify).
   Each request/response is a frame: 2-byte big-endian length + JSON
   `{"op":"hello","body":{…}}`. Responses `{"op":"hello","status":200,"body":{…}}`.
-  After `auth` succeeds, every frame body is sealed with AES-256-GCM using
+  After `auth` succeeds, the frame payload (the same JSON) is replaced by
+  nonce(12) ‖ AES-256-GCM ciphertext ‖ tag(16) of it, using
   `K_session = HKDF(K_setup, salt = clientNonce ‖ hubNonce, info = "sconce-setup-session")`,
-  12-byte random nonce, AAD = `setupId`. *(BLE details are a draft pending confirmation that
+  AAD = `setupId`. A frame longer than one write (MTU − 3 bytes) is split across writes or
+  notifications and reassembled by its length prefix; one request is in flight at a time.
+  Test vector: `kSessionHex` in `contract/fixtures/crypto_cases.json`. *(BLE details are a draft pending confirmation that
   Bluetooth works on the final hub image.)*
 * **Temporary Wi-Fi (fallback, always available).** The hub broadcasts SSID
   `Sconce-Setup-<last 4 of hub ID>`, WPA2 password from `K_ap`. The phone joins it and calls
@@ -665,7 +668,7 @@ obtained), `4008` token expired (get a token, reconnect).
 
 QR on the camera:
 ```
-sconce://cam?v=1&id=CAM-4F2A1C&k=Q2W7ERT5YU8IO3PA6SD4FG9HJK
+sconce://cam?v=1&id=CAM-4F2A1C&k=Q2W7ERT5YUBIO3PA6SDXFGZHJK
 ```
 `k` is the camera's adoption key (128 bits, base32), set at manufacture.
 
@@ -745,5 +748,6 @@ otherwise                                             → yes
 ## Changelog
 
 * v1 draft 1 – first proposal.
+* v1 draft 3 – Bluetooth frame format after `auth` and its key test vector.
 * v1 draft 2 – `subscribed` message and `since: 0` meaning; default mode after claim; tunnel
   implementation note. Found while building the mock.

@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sconce/app/app.dart';
@@ -11,10 +12,10 @@ import 'package:sconce/data/models/models.dart';
 import 'package:sconce/data/storage/secure_store.dart';
 import 'package:sconce/l10n/gen/app_localizations.dart';
 
-final testConfig = AppConfig(relayUrl: Uri.parse('http://relay.invalid'), fixedHubs: {}, devAuth: true, useMdns: false);
+final testConfig = AppConfig(relayUrl: Uri.parse('http://relay.invalid'), fixedHubs: {}, devAuth: true, useMdns: false, setupUrl: Uri.parse('https://hub.invalid'));
 
 /// The whole app with dev sign-in and a fixed list of hubs (no network).
-Future<DevAuthService> pumpApp(WidgetTester tester, {List<MyHub> hubs = const []}) async {
+Future<DevAuthService> pumpApp(WidgetTester tester, {List<MyHub> hubs = const [], List<Override> overrides = const []}) async {
   final store = MemorySecureStore();
   final auth = DevAuthService(store);
   await auth.init();
@@ -28,6 +29,7 @@ Future<DevAuthService> pumpApp(WidgetTester tester, {List<MyHub> hubs = const []
         final u = await ref.watch(authUserProvider.future);
         return u == null ? const [] : hubs;
       }),
+      ...overrides,
     ],
     child: const SconceApp(),
   ));

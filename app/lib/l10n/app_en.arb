@@ -1,7 +1,6 @@
 {
   "@@locale": "en",
   "appName": "Sconce",
-
   "commonContinue": "Continue",
   "commonCancel": "Cancel",
   "commonTryAgain": "Try again",
@@ -9,7 +8,6 @@
   "commonBack": "Back",
   "commonSave": "Save",
   "commonLoading": "Loading…",
-
   "errorNetwork": "No connection. Check your internet and try again.",
   "errorHubOffline": "Your hub is not reachable right now. Check it has power and internet.",
   "errorSignedOut": "Please sign in again.",
@@ -17,12 +15,10 @@
   "errorRateLimited": "Too many tries. Wait a minute and try again.",
   "errorGeneric": "Something went wrong. Please try again.",
   "errorPinMismatch": "This is not your hub. For your safety we did not connect.",
-
   "welcomeTitle": "Keep an eye on home",
   "welcomeBody": "See your front door from anywhere and get told when someone comes.",
   "welcomeCreateAccount": "Create account",
   "welcomeSignIn": "I already have an account",
-
   "authEmail": "Email",
   "authPassword": "Password",
   "authName": "Your name",
@@ -46,11 +42,16 @@
   "authErrorNameMissing": "Enter your name.",
   "authVerifyTitle": "Check your email",
   "authVerifyBody": "We sent a link to {email}. Tap it, then come back here.",
-  "@authVerifyBody": {"placeholders": {"email": {"type": "String"}}},
+  "@authVerifyBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "authVerifyDone": "I have tapped the link",
   "authVerifyResend": "Send the link again",
   "authVerifyStill": "Your email is not confirmed yet.",
-
   "homeTitle": "Home",
   "homeEmptyTitle": "Let's set up your hub",
   "homeEmptyBody": "The hub is the small box with the antenna. Have it plugged in and near you.",
@@ -59,7 +60,6 @@
   "homeNoCamerasBody": "Put the camera where you want it, switch it on, and scan the code on its back.",
   "homeAddCamera": "Add camera",
   "homeHubOffline": "Hub not reachable",
-
   "modeHome": "Home",
   "modeAway": "Away",
   "modeNight": "Night",
@@ -67,15 +67,19 @@
   "modeAwayHint": "Alerts from the cameras you chose for Away",
   "modeNightHint": "Alerts from the cameras you chose for Night",
   "modeChanged": "Now in {mode} mode",
-  "@modeChanged": {"placeholders": {"mode": {"type": "String"}}},
-
+  "@modeChanged": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
   "cameraOnline": "Online",
   "cameraOffline": "Offline",
   "cameraArmed": "Alerts on",
   "cameraNotArmed": "Alerts off",
   "cameraConnecting": "Connecting…",
   "cameraNightVision": "Night vision",
-
   "hubStatusTitle": "Hub",
   "hubInternetBroadband": "Home internet",
   "hubInternetSim": "Mobile data (SIM)",
@@ -83,12 +87,152 @@
   "hubPowerMains": "On mains power",
   "hubPowerBattery": "On backup power",
   "hubPowerBatteryLeft": "On backup power, about {minutes} min left",
-  "@hubPowerBatteryLeft": {"placeholders": {"minutes": {"type": "int"}}},
+  "@hubPowerBatteryLeft": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "hubStorageUsed": "{percent}% of storage used",
-  "@hubStorageUsed": {"placeholders": {"percent": {"type": "int"}}},
+  "@hubStorageUsed": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "hubSimSignal": "SIM signal {bars} of 4",
-  "@hubSimSignal": {"placeholders": {"bars": {"type": "int"}}},
-
+  "@hubSimSignal": {
+    "placeholders": {
+      "bars": {
+        "type": "int"
+      }
+    }
+  },
   "pathLocal": "On home Wi-Fi",
-  "pathRemote": "Through the internet"
+  "pathRemote": "Through the internet",
+  "setupStopTitle": "Stop setting up?",
+  "setupStopBody": "You can start again from the home screen.",
+  "setupStop": "Stop",
+  "setupKeepGoing": "Keep going",
+  "scanCameraWhy": "We use your camera only to read the code. Nothing is recorded.",
+  "scanAllowCamera": "Allow camera",
+  "scanDenied": "Camera access is off for Sconce.",
+  "scanOpenSettings": "Open settings",
+  "scanTypeInstead": "Type the code instead",
+  "scanUseScanner": "Scan the code instead",
+  "hubAddTitle": "Add hub",
+  "hubScanHint": "Point at the code on the bottom of the hub.",
+  "hubTypeId": "Hub ID (for example HUB-7Q3K9X)",
+  "hubTypeCode": "Code (26 letters and numbers)",
+  "hubInvalidCode": "That is not a Sconce hub code. Check you are scanning the code on the hub.",
+  "hubFindTitle": "Finding your hub",
+  "hubFindBody": "Keep your phone near the hub. Its light should be blinking blue.",
+  "hubBluetoothWhy": "We use Bluetooth to give your hub your Wi-Fi details.",
+  "hubUseTempWifi": "Use the hub's Wi-Fi instead",
+  "hubTempTitle": "Connect to your hub",
+  "hubTempBody": "Your phone will join the hub's own Wi-Fi for a minute. You will not have internet during this step.",
+  "hubTempNetwork": "Network",
+  "hubTempPasswordAuto": "Password filled in for you",
+  "hubTempJoin": "Join",
+  "hubTempFailed": "Your phone did not join the hub's Wi-Fi. Open Wi-Fi settings, join {ssid} with password {password}, then come back and tap Join.",
+  "@hubTempFailed": {
+    "placeholders": {
+      "ssid": {
+        "type": "String"
+      },
+      "password": {
+        "type": "String"
+      }
+    }
+  },
+  "hubTryBluetooth": "Try Bluetooth again",
+  "hubNotOurHub": "This is not the hub on your sticker. For your safety we stopped. Check you scanned the right hub.",
+  "hubAlreadySetUp": "This hub already belongs to someone. To set it up again, press and hold its reset button for 10 seconds.",
+  "hubWifiTitle": "Your home Wi-Fi",
+  "hubWifiPick": "Choose the Wi-Fi network the hub should use.",
+  "hubWifiNotListed": "My network is not listed",
+  "hubWifiName": "Network name",
+  "hubWifiPassword": "Wi-Fi password",
+  "hubWifi24": "The hub works with 2.4 GHz Wi-Fi only. If you do not see your network, move the hub closer to your router.",
+  "hubWifiConnect": "Connect",
+  "hubWifiRefresh": "Look again",
+  "hubWifiOpen": "Open network",
+  "hubWifiNoneFound": "The hub cannot see any Wi-Fi. Move it closer to your router and tap Look again.",
+  "hubConnectingTitle": "Connecting your hub",
+  "hubStepJoining": "Joining {ssid}",
+  "@hubStepJoining": {
+    "placeholders": {
+      "ssid": {
+        "type": "String"
+      }
+    }
+  },
+  "hubStepAddress": "Getting an address",
+  "hubStepInternet": "Checking the internet",
+  "hubStepSconce": "Reaching Sconce",
+  "hubStepClaim": "Adding the hub to your account",
+  "hubFailWrongPassword": "The Wi-Fi password is not right. Check it and try again.",
+  "hubFailNotFound": "The hub cannot find this network. Check the name, or move the hub closer to your router.",
+  "hubFailNoAddress": "Your router did not let the hub join. Restart the router and try again.",
+  "hubFailNoInternet": "This Wi-Fi has no internet right now. Check your router, then try again.",
+  "hubFailRelay": "The hub is online but cannot reach Sconce. Wait a minute and try again.",
+  "hubFailTimeout": "This is taking too long. Check the hub has power and try again.",
+  "hubFailEmail": "Confirm your email address first, then try again.",
+  "hubChangeWifi": "Change Wi-Fi details",
+  "hubReadyTitle": "Your hub is ready",
+  "hubReadyBody": "Give your home a name. Family members will see it.",
+  "hubReadyName": "Home name",
+  "hubReadySim": "Your home internet is not working, so the hub is using its SIM for now.",
+  "hubAddCamera": "Add a camera",
+  "camAddTitle": "Add camera",
+  "camScanHint": "Put the camera where you want it and switch it on. Then scan the code on its back.",
+  "camTypeId": "Camera ID (for example CAM-4F2A1C)",
+  "camTypeKey": "Code",
+  "camInvalidCode": "That is not a Sconce camera code.",
+  "camWrongCode": "This code does not match the camera. Scan the code on the camera's back again.",
+  "camHubFull": "Your hub already has as many cameras as it can handle.",
+  "camAlreadyAdded": "This camera is already added to a hub.",
+  "camForbidden": "Only the owner or an admin can add cameras.",
+  "camSettingUpTitle": "Setting up the camera",
+  "camStepWifi": "Giving it your Wi-Fi",
+  "camStepJoining": "Camera joining Wi-Fi",
+  "camStepHub": "Connecting to your hub",
+  "camSettingUpHint": "Keep your phone near the camera. This takes about a minute.",
+  "camFailWifi": "The camera could not join your Wi-Fi. Check the camera is within reach of your router.",
+  "camFailHub": "The camera joined Wi-Fi but cannot find your hub. Check both are on the same network.",
+  "camFailTimeout": "The camera did not connect within 3 minutes. Check it has power and try again.",
+  "camFailProvisioning": "Setting up real cameras is not available in this test version yet.",
+  "camNameTitle": "Name this camera",
+  "camPlaceFront": "Front door",
+  "camPlaceGate": "Gate",
+  "camPlaceGarden": "Garden",
+  "camPlaceOther": "Other",
+  "camName": "Camera name",
+  "camNameHint": "The name appears in your notifications.",
+  "camPlaceLabel": "Where is it?",
+  "camAimTitle": "Check the view",
+  "camAimBody": "Turn the camera by hand until the door or gate fills the picture.",
+  "camAimDone": "Looks good",
+  "camAwayNote": "Your home is in Away mode, so this camera will alert you. Switch to Home on the home screen when you are in.",
+  "camNotifyTitle": "Get alerts",
+  "camNotifyHead": "Want to know when someone comes?",
+  "camNotifyBody": "We will tell you when a camera sees movement while you are away.",
+  "camNotifyAllow": "Allow notifications",
+  "camNotifyLater": "Not now",
+  "camDoneTitle": "Camera added",
+  "camDoneBody": "{name} is watching.",
+  "@camDoneBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "camAddAnother": "Add another camera",
+  "camGoHome": "Go to home",
+  "liveVideo": "Live video",
+  "liveConnecting": "Connecting to the camera…",
+  "liveFailed": "The video did not start."
 }

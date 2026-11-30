@@ -13,6 +13,7 @@ class SconceApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       onGenerateTitle: (c) => AppLocalizations.of(c).appName,
       theme: lightTheme,
       darkTheme: darkTheme,

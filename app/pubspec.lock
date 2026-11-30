@@ -310,6 +310,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_blue_plus:
+    dependency: "direct main"
+    description:
+      name: flutter_blue_plus
+      sha256: d2ac9fac56c4b3b08eb68752380e2d45e64c61db629b70e61bb36c95cb65d431
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.34.5"
   flutter_driver:
     dependency: transitive
     description: flutter
@@ -844,6 +852,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.8"
+  plugin_wifi_connect:
+    dependency: "direct main"
+    description:
+      name: plugin_wifi_connect
+      sha256: "529735d5514576d94918566d8087dc70b43cd821036879a3d379e9d72b40458d"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.3"
   pool:
     dependency: transitive
     description:

@@ -85,6 +85,8 @@ void main() {
       final cn = base64Decode(s['clientNonce'] as String), hn = base64Decode(s['hubNonce'] as String);
       expect(base64Encode(await hubSetupProof(k, cn, hn, s['certSha256'] as String)), s['hubProof']);
       expect(base64Encode(await appSetupProof(k, hn, cn)), s['appProof']);
+      final ks = await setupSessionKey(k, cn, hn);
+      expect(ks.map((b) => b.toRadixString(16).padLeft(2, '0')).join(), s['kSessionHex']);
     });
 
     for (final c in (v['seal'] as List).cast<Map<String, dynamic>>()) {

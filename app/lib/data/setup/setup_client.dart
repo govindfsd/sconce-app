@@ -46,6 +46,11 @@ abstract class SetupTransport {
 
   /// SHA-256 of the TLS certificate seen, when the transport is HTTPS (else null).
   String? get seenCertSha256;
+
+  /// Called once `auth` succeeds. Bluetooth seals every later frame with [sessionKey];
+  /// HTTPS needs nothing (TLS already protects it).
+  void secure(List<int> sessionKey, String setupId) {}
+
   Future<void> close();
 }
 
@@ -105,6 +110,9 @@ class HttpSetupTransport implements SetupTransport {
   }
 
   @override
+  void secure(List<int> sessionKey, String setupId) {}
+
+  @override
   Future<void> close() async => _client.close(force: true);
 }
 
@@ -156,6 +164,7 @@ class SetupSession {
     ble = hello['ble'] as bool? ?? false;
     _setupId = hello['setupId'] as String;
     await transport.call('auth', {'setupId': _setupId, 'proof': base64Encode(await appSetupProof(k, hubNonce, clientNonce))});
+    transport.secure(await setupSessionKey(k, clientNonce, hubNonce), _setupId!);
   }
 
   Future<List<WifiNetwork>> networks() async {

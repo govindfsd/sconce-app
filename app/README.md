@@ -33,6 +33,13 @@ whether that is the mock, a hub on the home network, or a hub through the relay.
 | `RELAY_URL` | `http://10.0.2.2:8080` | relay base URL |
 | `LOCAL_HUBS` | `HUB-DEV001=10.0.2.2:8443` | where to find hubs without mDNS (emulators can't see it) |
 | `AUTH` | `dev` | `dev` = dev sign-in against the mock relay. Firebase is not wired in yet |
+| `SETUP_URL` | `https://10.0.2.2:8443` | the hub during setup; a real hub on its temporary Wi-Fi is `https://192.168.4.1` |
+| `SETUP_BLUETOOTH` | `true` | try Bluetooth before the hub's temporary Wi-Fi |
+| `CAMERA_PROVISIONING` | `dev` | `dev`: the mock brings the camera online. Real cameras need firmware agreement first |
+
+Onboarding against the mock: tap **Add hub**, then **Type the code instead** and copy the hub ID and
+code from the mock's debug page (or scan its QR from a real phone). Wi-Fi password `wrongpass`
+shows the wrong-password path. Then add a camera the same way.
 
 ## Tests
 
@@ -46,7 +53,11 @@ flutter test
   layer against it: setup handshake, claim, local and relay paths with certificate pinning,
   real-time channel, camera adoption, push decryption, live sessions, sign out everywhere.
   Skipped when Go is not installed.
-* `test/features/`: widget tests for sign-in and the home screen.
+* `test/data/onboarding_mock_test.dart`: the real hub and camera onboarding controllers against the
+  mock: temporary Wi-Fi, wrong then right password, claim, naming, camera adoption, MJPEG frames
+  for aiming, notification permission and push registration.
+* `test/data/mjpeg_ble_test.dart`: MJPEG parsing and the Bluetooth setup frame format.
+* `test/features/`: widget tests for sign-in, home, and hub and camera onboarding.
 
 ## Layout
 
@@ -77,7 +88,15 @@ becomes one relay tunnel, and the app's own TLS runs through it to the hub. Both
 an `HttpClient` that trusts only the hub's pinned certificate, so the relay sees only
 encrypted bytes. Screens never see any of this.
 
+## Not tried on real hardware yet
+
+* **Bluetooth hub setup** (`data/setup/ble_setup_transport.dart`): the frame format and encryption
+  are tested; the Bluetooth link itself needs a hub image with Bluetooth.
+* **Joining the hub's temporary Wi-Fi** (`PlatformTempWifi`): needs a phone, and on iOS the Hotspot
+  Configuration capability enabled in Xcode.
+* **Giving a camera its Wi-Fi** needs the camera firmware's Bluetooth provisioning agreed (contract
+  section 8). Until then `CAMERA_PROVISIONING=dev` is the only working mode.
+
 ## Not done yet
 
-Hub and camera onboarding screens, live view, events, alert settings, sharing, settings,
-app lock, Firebase sign-in and push, Bluetooth setup. See the plan in the project brief.
+Live view screen, events, alert settings, sharing, settings, app lock, Firebase sign-in and push.

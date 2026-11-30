@@ -61,6 +61,17 @@ func SoftAPSSID(hubID string) string {
 	return "Sconce-Setup-" + hubID[len(hubID)-4:]
 }
 
+// SetupSessionKey is K_session, which seals Bluetooth setup frames after auth (section 4.2).
+func SetupSessionKey(kSetup, clientNonce, hubNonce []byte) []byte {
+	salt := append(append([]byte{}, clientNonce...), hubNonce...)
+	r := hkdf.New(sha256.New, kSetup, salt, []byte("sconce-setup-session"))
+	out := make([]byte, 32)
+	if _, err := io.ReadFull(r, out); err != nil {
+		panic(err)
+	}
+	return out
+}
+
 // MAC is HMAC-SHA256 over the concatenated parts.
 func MAC(key []byte, parts ...[]byte) []byte {
 	m := hmac.New(sha256.New, key)

@@ -11,7 +11,15 @@ import '../data/storage/secure_store.dart';
 
 /// Build-time configuration (`--dart-define`).
 class AppConfig {
-  const AppConfig({required this.relayUrl, required this.fixedHubs, required this.devAuth, required this.useMdns});
+  AppConfig({
+    required this.relayUrl,
+    required this.fixedHubs,
+    required this.devAuth,
+    required this.useMdns,
+    Uri? setupUrl,
+    this.setupBluetooth = true,
+    this.devCameraProvisioning = true,
+  }) : setupUrl = setupUrl ?? Uri.parse('https://192.168.4.1');
 
   /// RELAY_URL, e.g. http://10.0.2.2:8080 (Android emulator → this computer).
   final Uri relayUrl;
@@ -23,11 +31,33 @@ class AppConfig {
   final bool devAuth;
   final bool useMdns;
 
+  /// SETUP_URL: the hub during setup. Real hub on its temporary Wi-Fi: https://192.168.4.1.
+  /// Mock on the Android emulator: https://10.0.2.2:8443.
+  final Uri setupUrl;
+
+  /// SETUP_BLUETOOTH: try Bluetooth before the temporary Wi-Fi.
+  final bool setupBluetooth;
+
+  /// CAMERA_PROVISIONING=dev: pretend the camera received Wi-Fi details (the mock hub
+  /// brings it online). Real provisioning waits on the camera firmware.
+  final bool devCameraProvisioning;
+
   factory AppConfig.fromEnvironment() {
     const relay = String.fromEnvironment('RELAY_URL', defaultValue: 'http://10.0.2.2:8080');
     const hubs = String.fromEnvironment('LOCAL_HUBS', defaultValue: 'HUB-DEV001=10.0.2.2:8443');
     const auth = String.fromEnvironment('AUTH', defaultValue: 'dev');
-    return AppConfig(relayUrl: Uri.parse(relay), fixedHubs: parseHubs(hubs), devAuth: auth == 'dev', useMdns: true);
+    const setup = String.fromEnvironment('SETUP_URL', defaultValue: 'https://10.0.2.2:8443');
+    const ble = bool.fromEnvironment('SETUP_BLUETOOTH', defaultValue: true);
+    const cam = String.fromEnvironment('CAMERA_PROVISIONING', defaultValue: 'dev');
+    return AppConfig(
+      relayUrl: Uri.parse(relay),
+      fixedHubs: parseHubs(hubs),
+      devAuth: auth == 'dev',
+      useMdns: true,
+      setupUrl: Uri.parse(setup),
+      setupBluetooth: ble,
+      devCameraProvisioning: cam == 'dev',
+    );
   }
 
   static Map<String, LocalAddress> parseHubs(String s) {

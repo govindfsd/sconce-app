@@ -6,6 +6,8 @@ import 'app/providers.dart';
 import 'data/auth/auth_service.dart';
 import 'data/crypto/crypto.dart';
 import 'data/storage/secure_store.dart';
+import 'features/onboarding/onboarding_providers.dart';
+import 'features/onboarding/setup_widgets.dart';
 
 /// Run against the mock hub:
 ///   flutter run --dart-define=RELAY_URL=http://10.0.2.2:8080 --dart-define=LOCAL_HUBS=HUB-DEV001=10.0.2.2:8443
@@ -31,6 +33,7 @@ Future<void> main() async {
       secureStoreProvider.overrideWithValue(store),
       authServiceProvider.overrideWithValue(auth),
       installIdProvider.overrideWithValue(installId),
+      qrScannerBuilderProvider.overrideWithValue(mobileQrScanner),
     ],
     child: const SconceApp(),
   ));
