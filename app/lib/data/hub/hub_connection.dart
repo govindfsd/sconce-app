@@ -184,7 +184,8 @@ class HubConnector {
       onClose: () async {
         await sub.cancel();
         await server.close();
-        for (final s in open) {
+        // Copy: destroying a socket removes it from [open] through its done handler.
+        for (final s in open.toList()) {
           s.destroy();
         }
       },

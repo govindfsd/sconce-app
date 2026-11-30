@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../core/widgets/state_views.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../account/sign_out.dart';
 import '../home/home_controller.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -25,12 +26,7 @@ class SettingsScreen extends ConsumerWidget {
       ),
     );
     if (ok != true) return;
-    // Stop pushes to this phone, forget hub tokens, then sign out.
-    try {
-      await ref.read(relayApiProvider).removeDevice(ref.read(installIdProvider));
-    } catch (_) {}
-    ref.read(hubTokensProvider).clear();
-    await ref.read(authServiceProvider).signOut();
+    await signOutHere(ref);
   }
 
   @override
@@ -44,6 +40,14 @@ class SettingsScreen extends ConsumerWidget {
       body: hubs.isLoading
           ? const LoadingView()
           : ListView(children: [
+              ListTile(
+                key: const Key('settings-profile'),
+                leading: const Icon(Icons.person_outline),
+                title: Text(l.settingsProfile),
+                subtitle: Text(ref.watch(authUserProvider).value?.email ?? ''),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/settings/profile'),
+              ),
               if (hubId != null) ...[
                 ListTile(
                   key: const Key('settings-notifications'),
@@ -84,8 +88,32 @@ class SettingsScreen extends ConsumerWidget {
                       onTap: () => context.push('/settings/camera/$hubId/${c.id}'),
                     ),
                 ],
-                const Divider(height: 32),
+                ListTile(
+                  key: const Key('settings-hub'),
+                  leading: const Icon(Icons.router_outlined),
+                  title: Text(l.settingsHub),
+                  subtitle: Text(l.settingsHubSub),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/settings/hub/$hubId'),
+                ),
               ],
+              ListTile(
+                key: const Key('settings-security'),
+                leading: const Icon(Icons.lock_outline),
+                title: Text(l.settingsSecurity),
+                subtitle: Text(l.settingsSecuritySub),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/settings/security'),
+              ),
+              ListTile(
+                key: const Key('settings-privacy'),
+                leading: const Icon(Icons.privacy_tip_outlined),
+                title: Text(l.settingsPrivacy),
+                subtitle: Text(l.settingsPrivacySub),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/settings/privacy'),
+              ),
+              const Divider(height: 32),
               ListTile(
                 key: const Key('sign-out'),
                 leading: const Icon(Icons.logout),

@@ -1,6 +1,6 @@
 # Sconce hub and relay API contract
 
-Version: **v1 draft 3** (2026-11-29). Status: proposal for the hub team.
+Version: **v1 draft 4** (2026-11-29). Status: proposal for the hub team.
 
 This document covers the app↔hub API, the app↔relay API, the hub↔relay control link
 and the pairing sequences. Camera↔hub traffic (firmware protocol) is out of scope.
@@ -308,7 +308,7 @@ All calls: `Authorization: Bearer <Firebase ID token>`, except where noted.
 | method | path | body / result |
 |---|---|---|
 | POST | `/hubs/claim` | `{hubId, claimCode, setupNonce, name}` → `201 {hubId, name, role: "owner"}`. Errors: `CLAIM_CODE_INVALID`, `HUB_ALREADY_OWNED`, `HUB_OFFLINE`, `EMAIL_NOT_VERIFIED`, `RATE_LIMITED` (5 per 10 min per account, 10 per hour per hub) |
-| GET | `/me/hubs` | `{items: [{hubId, name, role, online, lastSeenAt, certSha256}]}` |
+| GET | `/me/hubs` | `{items: [{hubId, name, role, online, lastSeenAt, certSha256, notifyHubOffline}]}` |
 | PATCH | `/hubs/{hubId}` | `{name}` (admin+). The app also sends `PATCH /api/v1/hub` |
 | DELETE | `/hubs/{hubId}` | owner only: release (§5.4) → 202 |
 | POST | `/hubs/{hubId}/token` | `{sid, offline?: bool}` → `{token, expiresAt}`. 60 per minute per account |
@@ -748,6 +748,7 @@ otherwise                                             → yes
 ## Changelog
 
 * v1 draft 1 – first proposal.
+* v1 draft 4 – `notifyHubOffline` in `/me/hubs`, so each member sees their own choice.
 * v1 draft 3 – Bluetooth frame format after `auth` and its key test vector.
 * v1 draft 2 – `subscribed` message and `since: 0` meaning; default mode after claim; tunnel
   implementation note. Found while building the mock.

@@ -71,9 +71,9 @@ void main() {
     expect(people().invites.single.email, 'amma@example.com');
     final link = Uri.parse(inviteLink(inv, await owner.read(pinStoreProvider).get(hub.hubId)));
     expect(link.fragment, 'fp=${hub.pin}');
-    await expectLater(owner.read(ownerPeople.notifier).invite('amma@example.com', 'viewer').then((_) {}), completes); // a second invite is allowed
-    expect(people().invites.length, 2);
-    await owner.read(ownerPeople.notifier).cancelInvite(people().invites.last.id);
+    final second = await owner.read(ownerPeople.notifier).invite('amma@example.com', 'viewer'); // a second invite is allowed
+    expect(people().invites.map((i) => i.id), [inv.id, second.id]); // oldest first
+    await owner.read(ownerPeople.notifier).cancelInvite(second.id);
     expect(people().invites.length, 1);
 
     // The family member opens the link on their phone, signs up, and sees the invite.

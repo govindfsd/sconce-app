@@ -300,6 +300,7 @@ abstract class MyHub with _$MyHub {
     @Default(false) bool online,
     DateTime? lastSeenAt,
     @Default('') String certSha256,
+    @Default(true) bool notifyHubOffline,
   }) = _MyHub;
   factory MyHub.fromJson(Map<String, dynamic> json) => _$MyHubFromJson(json);
 }

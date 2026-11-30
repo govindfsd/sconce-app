@@ -2439,6 +2439,660 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You no longer have access to this home.'**
   String get lostAccess;
+
+  /// No description provided for @lockReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Sconce'**
+  String get lockReason;
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sconce is locked'**
+  String get lockTitle;
+
+  /// No description provided for @lockHintBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your fingerprint or face, or enter your PIN'**
+  String get lockHintBio;
+
+  /// No description provided for @lockHintPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your PIN'**
+  String get lockHintPin;
+
+  /// No description provided for @lockUseBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Use fingerprint or face'**
+  String get lockUseBio;
+
+  /// No description provided for @lockForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot PIN? Sign in again'**
+  String get lockForgot;
+
+  /// No description provided for @lockWrongPin.
+  ///
+  /// In en, this message translates to:
+  /// **'That PIN is not right.'**
+  String get lockWrongPin;
+
+  /// No description provided for @lockWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Try again in {seconds} s.'**
+  String lockWait(int seconds);
+
+  /// No description provided for @lockWaitShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a moment.'**
+  String get lockWaitShort;
+
+  /// No description provided for @lockSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock the app'**
+  String get lockSetupTitle;
+
+  /// No description provided for @lockSetupHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your fingerprint or face to open Sconce'**
+  String get lockSetupHead;
+
+  /// No description provided for @lockSetupHeadPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a PIN to open Sconce'**
+  String get lockSetupHeadPin;
+
+  /// No description provided for @lockSetupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone who picks up your phone will not see your cameras.'**
+  String get lockSetupBody;
+
+  /// No description provided for @lockTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get lockTurnOn;
+
+  /// No description provided for @lockNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get lockNotNow;
+
+  /// No description provided for @lockChoosePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a 4-digit PIN. You can use it if your fingerprint or face does not work.'**
+  String get lockChoosePin;
+
+  /// No description provided for @lockRepeatPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the same PIN again.'**
+  String get lockRepeatPin;
+
+  /// No description provided for @lockPinsDiffer.
+  ///
+  /// In en, this message translates to:
+  /// **'The PINs did not match. Choose a PIN again.'**
+  String get lockPinsDiffer;
+
+  /// No description provided for @lockCurrentPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current PIN.'**
+  String get lockCurrentPin;
+
+  /// No description provided for @lockPinChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN changed'**
+  String get lockPinChanged;
+
+  /// No description provided for @settingsProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get settingsProfile;
+
+  /// No description provided for @settingsHub.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub'**
+  String get settingsHub;
+
+  /// No description provided for @settingsHubSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, status, offline alerts'**
+  String get settingsHubSub;
+
+  /// No description provided for @settingsSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get settingsSecurity;
+
+  /// No description provided for @settingsSecuritySub.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock, password, signed-in phones'**
+  String get settingsSecuritySub;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get settingsPrivacy;
+
+  /// No description provided for @settingsPrivacySub.
+  ///
+  /// In en, this message translates to:
+  /// **'What we keep and where'**
+  String get settingsPrivacySub;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get profileName;
+
+  /// No description provided for @profilePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get profilePhone;
+
+  /// No description provided for @profilePhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example +91 98765 43210'**
+  String get profilePhoneHint;
+
+  /// No description provided for @profileEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contact'**
+  String get profileEmergency;
+
+  /// No description provided for @profileEmergencyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Told by SMS if your hub cannot reach the internet (coming later).'**
+  String get profileEmergencyHint;
+
+  /// No description provided for @profileEmergencyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Their name'**
+  String get profileEmergencyName;
+
+  /// No description provided for @profileEmergencyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Their phone number'**
+  String get profileEmergencyPhone;
+
+  /// No description provided for @profileBadPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the number with the country code, for example +91 98765 43210.'**
+  String get profileBadPhone;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get profileSaved;
+
+  /// No description provided for @profileChangePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get profileChangePhoto;
+
+  /// No description provided for @profileRemovePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get profileRemovePhoto;
+
+  /// No description provided for @profilePhotoTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo is too large. Choose another.'**
+  String get profilePhotoTooBig;
+
+  /// No description provided for @securityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get securityTitle;
+
+  /// No description provided for @securityLock.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get securityLock;
+
+  /// No description provided for @securityLockSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint, face or PIN to open Sconce'**
+  String get securityLockSub;
+
+  /// No description provided for @securityBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Use fingerprint or face'**
+  String get securityBio;
+
+  /// No description provided for @securityChangePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get securityChangePin;
+
+  /// No description provided for @securityChangePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get securityChangePassword;
+
+  /// No description provided for @securityCurrentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get securityCurrentPassword;
+
+  /// No description provided for @securityNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get securityNewPassword;
+
+  /// No description provided for @securityPasswordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed'**
+  String get securityPasswordChanged;
+
+  /// No description provided for @securitySignOutAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of all phones'**
+  String get securitySignOutAll;
+
+  /// No description provided for @securitySignOutAllSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends every sign-in, including this one, within a minute'**
+  String get securitySignOutAllSub;
+
+  /// No description provided for @securitySignOutAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of all phones?'**
+  String get securitySignOutAllTitle;
+
+  /// No description provided for @securitySignOutAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every phone signed in to your account stops seeing your cameras and getting alerts. You will need to sign in again here too.'**
+  String get securitySignOutAllBody;
+
+  /// No description provided for @camSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}'**
+  String camSettingsTitle(String name);
+
+  /// No description provided for @camSettingsNamePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and place'**
+  String get camSettingsNamePlace;
+
+  /// No description provided for @camSettingsAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get camSettingsAlerts;
+
+  /// No description provided for @camSettingsSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi signal'**
+  String get camSettingsSignal;
+
+  /// No description provided for @camSignalGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get camSignalGood;
+
+  /// No description provided for @camSignalFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get camSignalFair;
+
+  /// No description provided for @camSignalPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak: move the camera or router closer'**
+  String get camSignalPoor;
+
+  /// No description provided for @camSettingsPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Power'**
+  String get camSettingsPower;
+
+  /// No description provided for @camPowerMains.
+  ///
+  /// In en, this message translates to:
+  /// **'Mains · backup cell {percent}%'**
+  String camPowerMains(int percent);
+
+  /// No description provided for @camPowerBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'On backup cell · {percent}%'**
+  String camPowerBattery(int percent);
+
+  /// No description provided for @camSettingsFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Software version'**
+  String get camSettingsFirmware;
+
+  /// No description provided for @camSettingsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove camera'**
+  String get camSettingsRemove;
+
+  /// No description provided for @camRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String camRemoveTitle(String name);
+
+  /// No description provided for @camRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera stops recording and alerting. Its past events stay until they are cleaned up. You can add it again by scanning its code.'**
+  String get camRemoveBody;
+
+  /// No description provided for @camRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed'**
+  String camRemoved(String name);
+
+  /// No description provided for @camRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get camRename;
+
+  /// No description provided for @hubSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub'**
+  String get hubSettingsTitle;
+
+  /// No description provided for @hubSettingsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Home name'**
+  String get hubSettingsName;
+
+  /// No description provided for @hubSettingsStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub status'**
+  String get hubSettingsStatus;
+
+  /// No description provided for @hubSettingsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me if the hub goes offline'**
+  String get hubSettingsOffline;
+
+  /// No description provided for @hubSettingsOfflineSub.
+  ///
+  /// In en, this message translates to:
+  /// **'After 3 minutes without contact'**
+  String get hubSettingsOfflineSub;
+
+  /// No description provided for @hubSettingsReset.
+  ///
+  /// In en, this message translates to:
+  /// **'To give this hub to someone else, press and hold the reset button on the hub for 10 seconds.'**
+  String get hubSettingsReset;
+
+  /// No description provided for @hubSettingsRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove hub from my account'**
+  String get hubSettingsRelease;
+
+  /// No description provided for @hubReleaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {home}?'**
+  String hubReleaseTitle(String home);
+
+  /// No description provided for @hubReleaseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All recordings on the hub are deleted, and everyone you invited loses access. This cannot be undone.'**
+  String get hubReleaseBody;
+
+  /// No description provided for @hubReleaseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove and delete recordings'**
+  String get hubReleaseConfirm;
+
+  /// No description provided for @hubReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'The hub was removed from your account.'**
+  String get hubReleased;
+
+  /// No description provided for @hubSettingsNameSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Name saved'**
+  String get hubSettingsNameSaved;
+
+  /// No description provided for @hubStatusTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub status'**
+  String get hubStatusTitle2;
+
+  /// No description provided for @hubStatusInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet'**
+  String get hubStatusInternet;
+
+  /// No description provided for @hubStatusSim.
+  ///
+  /// In en, this message translates to:
+  /// **'SIM'**
+  String get hubStatusSim;
+
+  /// No description provided for @hubStatusSimValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{operator} · signal {bars} of 4'**
+  String hubStatusSimValue(String operator, int bars);
+
+  /// No description provided for @hubStatusNoSim.
+  ///
+  /// In en, this message translates to:
+  /// **'No SIM'**
+  String get hubStatusNoSim;
+
+  /// No description provided for @hubStatusData.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile data this month'**
+  String get hubStatusData;
+
+  /// No description provided for @hubStatusDataValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{mb} MB'**
+  String hubStatusDataValue(String mb);
+
+  /// No description provided for @hubStatusPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Power'**
+  String get hubStatusPower;
+
+  /// No description provided for @hubStatusBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup battery'**
+  String get hubStatusBackup;
+
+  /// No description provided for @hubStatusStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get hubStatusStorage;
+
+  /// No description provided for @hubStatusFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Software version'**
+  String get hubStatusFirmware;
+
+  /// No description provided for @hubStatusCameras.
+  ///
+  /// In en, this message translates to:
+  /// **'Cameras'**
+  String get hubStatusCameras;
+
+  /// No description provided for @hubStatusConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone reaches it'**
+  String get hubStatusConnection;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyRecordingsHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recordings stay at home'**
+  String get privacyRecordingsHead;
+
+  /// No description provided for @privacyRecordings.
+  ///
+  /// In en, this message translates to:
+  /// **'Video, snapshots and clips stay on the memory card in your hub. Our servers pass video between your phone and your hub without being able to see it.'**
+  String get privacyRecordings;
+
+  /// No description provided for @privacyKeepHead.
+  ///
+  /// In en, this message translates to:
+  /// **'What we keep'**
+  String get privacyKeepHead;
+
+  /// No description provided for @privacyKeepAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account: name, email, phone number, photo and emergency contact.'**
+  String get privacyKeepAccount;
+
+  /// No description provided for @privacyKeepHomes.
+  ///
+  /// In en, this message translates to:
+  /// **'Which homes you belong to and your role in each.'**
+  String get privacyKeepHomes;
+
+  /// No description provided for @privacyKeepPhones.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phones, so we can send alerts to them.'**
+  String get privacyKeepPhones;
+
+  /// No description provided for @privacyNoTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not use analytics, advertising or tracking. Crash reports are not collected in this version.'**
+  String get privacyNoTracking;
+
+  /// No description provided for @privacyDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get privacyDelete;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteTitle;
+
+  /// No description provided for @deleteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes your account. For homes you own, all recordings on the hub are deleted and everyone you invited loses access. This cannot be undone.'**
+  String get deleteWarning;
+
+  /// No description provided for @deleteConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password to confirm.'**
+  String get deleteConfirmPassword;
+
+  /// No description provided for @deleteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get deleteButton;
+
+  /// No description provided for @deleteNeedsGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again with Google, then delete your account.'**
+  String get deleteNeedsGoogle;
+
+  /// No description provided for @deleteDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted.'**
+  String get deleteDone;
 }
 
 class _AppLocalizationsDelegate

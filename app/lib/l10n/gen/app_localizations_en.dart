@@ -1313,4 +1313,364 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lostAccess => 'You no longer have access to this home.';
+
+  @override
+  String get lockReason => 'Unlock Sconce';
+
+  @override
+  String get lockTitle => 'Sconce is locked';
+
+  @override
+  String get lockHintBio => 'Use your fingerprint or face, or enter your PIN';
+
+  @override
+  String get lockHintPin => 'Enter your PIN';
+
+  @override
+  String get lockUseBio => 'Use fingerprint or face';
+
+  @override
+  String get lockForgot => 'Forgot PIN? Sign in again';
+
+  @override
+  String get lockWrongPin => 'That PIN is not right.';
+
+  @override
+  String lockWait(int seconds) {
+    return 'Too many tries. Try again in $seconds s.';
+  }
+
+  @override
+  String get lockWaitShort => 'Too many tries. Wait a moment.';
+
+  @override
+  String get lockSetupTitle => 'Lock the app';
+
+  @override
+  String get lockSetupHead => 'Use your fingerprint or face to open Sconce';
+
+  @override
+  String get lockSetupHeadPin => 'Use a PIN to open Sconce';
+
+  @override
+  String get lockSetupBody =>
+      'Anyone who picks up your phone will not see your cameras.';
+
+  @override
+  String get lockTurnOn => 'Turn on';
+
+  @override
+  String get lockNotNow => 'Not now';
+
+  @override
+  String get lockChoosePin =>
+      'Choose a 4-digit PIN. You can use it if your fingerprint or face does not work.';
+
+  @override
+  String get lockRepeatPin => 'Enter the same PIN again.';
+
+  @override
+  String get lockPinsDiffer => 'The PINs did not match. Choose a PIN again.';
+
+  @override
+  String get lockCurrentPin => 'Enter your current PIN.';
+
+  @override
+  String get lockPinChanged => 'PIN changed';
+
+  @override
+  String get settingsProfile => 'Profile';
+
+  @override
+  String get settingsHub => 'Hub';
+
+  @override
+  String get settingsHubSub => 'Name, status, offline alerts';
+
+  @override
+  String get settingsSecurity => 'Security';
+
+  @override
+  String get settingsSecuritySub => 'App lock, password, signed-in phones';
+
+  @override
+  String get settingsPrivacy => 'Privacy';
+
+  @override
+  String get settingsPrivacySub => 'What we keep and where';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileName => 'Your name';
+
+  @override
+  String get profilePhone => 'Phone number';
+
+  @override
+  String get profilePhoneHint => 'For example +91 98765 43210';
+
+  @override
+  String get profileEmergency => 'Emergency contact';
+
+  @override
+  String get profileEmergencyHint =>
+      'Told by SMS if your hub cannot reach the internet (coming later).';
+
+  @override
+  String get profileEmergencyName => 'Their name';
+
+  @override
+  String get profileEmergencyPhone => 'Their phone number';
+
+  @override
+  String get profileBadPhone =>
+      'Enter the number with the country code, for example +91 98765 43210.';
+
+  @override
+  String get profileSaved => 'Saved';
+
+  @override
+  String get profileChangePhoto => 'Change photo';
+
+  @override
+  String get profileRemovePhoto => 'Remove photo';
+
+  @override
+  String get profilePhotoTooBig => 'That photo is too large. Choose another.';
+
+  @override
+  String get securityTitle => 'Security';
+
+  @override
+  String get securityLock => 'App lock';
+
+  @override
+  String get securityLockSub => 'Fingerprint, face or PIN to open Sconce';
+
+  @override
+  String get securityBio => 'Use fingerprint or face';
+
+  @override
+  String get securityChangePin => 'Change PIN';
+
+  @override
+  String get securityChangePassword => 'Change password';
+
+  @override
+  String get securityCurrentPassword => 'Current password';
+
+  @override
+  String get securityNewPassword => 'New password';
+
+  @override
+  String get securityPasswordChanged => 'Password changed';
+
+  @override
+  String get securitySignOutAll => 'Sign out of all phones';
+
+  @override
+  String get securitySignOutAllSub =>
+      'Ends every sign-in, including this one, within a minute';
+
+  @override
+  String get securitySignOutAllTitle => 'Sign out of all phones?';
+
+  @override
+  String get securitySignOutAllBody =>
+      'Every phone signed in to your account stops seeing your cameras and getting alerts. You will need to sign in again here too.';
+
+  @override
+  String camSettingsTitle(String name) {
+    return '$name';
+  }
+
+  @override
+  String get camSettingsNamePlace => 'Name and place';
+
+  @override
+  String get camSettingsAlerts => 'Alerts';
+
+  @override
+  String get camSettingsSignal => 'Wi-Fi signal';
+
+  @override
+  String get camSignalGood => 'Good';
+
+  @override
+  String get camSignalFair => 'Fair';
+
+  @override
+  String get camSignalPoor => 'Weak: move the camera or router closer';
+
+  @override
+  String get camSettingsPower => 'Power';
+
+  @override
+  String camPowerMains(int percent) {
+    return 'Mains · backup cell $percent%';
+  }
+
+  @override
+  String camPowerBattery(int percent) {
+    return 'On backup cell · $percent%';
+  }
+
+  @override
+  String get camSettingsFirmware => 'Software version';
+
+  @override
+  String get camSettingsRemove => 'Remove camera';
+
+  @override
+  String camRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get camRemoveBody =>
+      'The camera stops recording and alerting. Its past events stay until they are cleaned up. You can add it again by scanning its code.';
+
+  @override
+  String camRemoved(String name) {
+    return '$name removed';
+  }
+
+  @override
+  String get camRename => 'Save';
+
+  @override
+  String get hubSettingsTitle => 'Hub';
+
+  @override
+  String get hubSettingsName => 'Home name';
+
+  @override
+  String get hubSettingsStatus => 'Hub status';
+
+  @override
+  String get hubSettingsOffline => 'Tell me if the hub goes offline';
+
+  @override
+  String get hubSettingsOfflineSub => 'After 3 minutes without contact';
+
+  @override
+  String get hubSettingsReset =>
+      'To give this hub to someone else, press and hold the reset button on the hub for 10 seconds.';
+
+  @override
+  String get hubSettingsRelease => 'Remove hub from my account';
+
+  @override
+  String hubReleaseTitle(String home) {
+    return 'Remove $home?';
+  }
+
+  @override
+  String get hubReleaseBody =>
+      'All recordings on the hub are deleted, and everyone you invited loses access. This cannot be undone.';
+
+  @override
+  String get hubReleaseConfirm => 'Remove and delete recordings';
+
+  @override
+  String get hubReleased => 'The hub was removed from your account.';
+
+  @override
+  String get hubSettingsNameSaved => 'Name saved';
+
+  @override
+  String get hubStatusTitle2 => 'Hub status';
+
+  @override
+  String get hubStatusInternet => 'Internet';
+
+  @override
+  String get hubStatusSim => 'SIM';
+
+  @override
+  String hubStatusSimValue(String operator, int bars) {
+    return '$operator · signal $bars of 4';
+  }
+
+  @override
+  String get hubStatusNoSim => 'No SIM';
+
+  @override
+  String get hubStatusData => 'Mobile data this month';
+
+  @override
+  String hubStatusDataValue(String mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String get hubStatusPower => 'Power';
+
+  @override
+  String get hubStatusBackup => 'Backup battery';
+
+  @override
+  String get hubStatusStorage => 'Storage';
+
+  @override
+  String get hubStatusFirmware => 'Software version';
+
+  @override
+  String get hubStatusCameras => 'Cameras';
+
+  @override
+  String get hubStatusConnection => 'Your phone reaches it';
+
+  @override
+  String get privacyTitle => 'Privacy';
+
+  @override
+  String get privacyRecordingsHead => 'Your recordings stay at home';
+
+  @override
+  String get privacyRecordings =>
+      'Video, snapshots and clips stay on the memory card in your hub. Our servers pass video between your phone and your hub without being able to see it.';
+
+  @override
+  String get privacyKeepHead => 'What we keep';
+
+  @override
+  String get privacyKeepAccount =>
+      'Your account: name, email, phone number, photo and emergency contact.';
+
+  @override
+  String get privacyKeepHomes =>
+      'Which homes you belong to and your role in each.';
+
+  @override
+  String get privacyKeepPhones => 'Your phones, so we can send alerts to them.';
+
+  @override
+  String get privacyNoTracking =>
+      'We do not use analytics, advertising or tracking. Crash reports are not collected in this version.';
+
+  @override
+  String get privacyDelete => 'Delete my account';
+
+  @override
+  String get deleteTitle => 'Delete account';
+
+  @override
+  String get deleteWarning =>
+      'This deletes your account. For homes you own, all recordings on the hub are deleted and everyone you invited loses access. This cannot be undone.';
+
+  @override
+  String get deleteConfirmPassword => 'Enter your password to confirm.';
+
+  @override
+  String get deleteButton => 'Delete everything';
+
+  @override
+  String get deleteNeedsGoogle =>
+      'Sign in again with Google, then delete your account.';
+
+  @override
+  String get deleteDone => 'Your account was deleted.';
 }

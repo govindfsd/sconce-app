@@ -222,6 +222,8 @@ type myHub struct {
 	Online     bool       `json:"online"`
 	LastSeenAt *time.Time `json:"lastSeenAt"`
 	CertSHA256 string     `json:"certSha256"`
+	// NotifyHubOffline is this member's choice for the relay's "hub offline" alert.
+	NotifyHubOffline bool `json:"notifyHubOffline"`
 }
 
 func (r *Relay) myHubs(w http.ResponseWriter, req *http.Request) error {
@@ -231,7 +233,7 @@ func (r *Relay) myHubs(w http.ResponseWriter, req *http.Request) error {
 	out := []myHub{}
 	for _, h := range r.st.Hubs {
 		if m := h.Members[p.UID]; m != nil {
-			out = append(out, myHub{h.ID, h.Name, m.Role, r.conns[h.ID] != nil, h.LastSeenAt, h.CertSHA256})
+			out = append(out, myHub{h.ID, h.Name, m.Role, r.conns[h.ID] != nil, h.LastSeenAt, h.CertSHA256, m.NotifyHubOffline})
 		}
 	}
 	slices.SortFunc(out, func(a, b myHub) int { return strings.Compare(a.HubID, b.HubID) })
@@ -596,11 +598,17 @@ func (r *Relay) listInvites(w http.ResponseWriter, req *http.Request) error {
 	if _, _, err := r.hubAndRoleLocked(req.PathValue("hubId"), p.UID); err != nil {
 		return err
 	}
-	out := []inviteOut{}
+	var pending []*Invite
 	for _, inv := range r.st.Invites {
 		if inv.HubID == req.PathValue("hubId") && inv.Status == "pending" && time.Now().Before(inv.ExpiresAt) {
-			out = append(out, r.inviteOutLocked(inv))
+			pending = append(pending, inv)
 		}
+	}
+	// Oldest first, so the list does not reorder between refreshes.
+	slices.SortFunc(pending, func(a, b *Invite) int { return a.CreatedAt.Compare(b.CreatedAt) })
+	out := []inviteOut{}
+	for _, inv := range pending {
+		out = append(out, r.inviteOutLocked(inv))
 	}
 	api.WriteJSON(w, 200, api.Items[inviteOut]{Items: out})
 	return nil

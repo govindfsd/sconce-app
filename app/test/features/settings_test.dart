@@ -1,0 +1,284 @@
+// Widget tests for profile, security, camera and hub settings, hub status, privacy and
+// deleting the account.
+import 'dart:io';
+
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:sconce/app/providers.dart';
+import 'package:sconce/data/auth/auth_service.dart';
+import 'package:sconce/data/hub/hub_client.dart';
+import 'package:sconce/data/hub/hub_connection.dart';
+import 'package:sconce/data/hub/realtime.dart';
+import 'package:sconce/data/models/models.dart';
+import 'package:sconce/data/relay/relay_api.dart';
+import 'package:sconce/features/settings/profile_screen.dart';
+
+import 'app_test_helpers.dart';
+
+const hubId = 'HUB-1', camId = 'CAM-1';
+final jpegBytes = File('../mock_hub/internal/assets/media/frames/001.jpg').readAsBytesSync();
+
+class SettingsRelay extends RelayApi {
+  SettingsRelay(AuthService auth, {this.role = 'owner'}) : super(baseUrl: Uri.parse('http://relay.invalid'), auth: auth);
+  final String role;
+  Profile? profile;
+  final calls = <String>[];
+  bool released = false;
+
+  @override
+  Future<Profile> me() async => profile ??= Profile(uid: auth.currentUser!.uid, email: auth.currentUser!.email, displayName: 'Priya', emailVerified: true);
+  @override
+  Future<Profile> updateMe({String? displayName, String? phone, EmergencyContact? emergencyContact}) async {
+    calls.add('updateMe');
+    return profile = (await me()).copyWith(displayName: displayName ?? '', phone: phone ?? '', emergencyContact: emergencyContact);
+  }
+
+  @override
+  Future<List<int>> photo(String url) async => jpegBytes;
+
+  @override
+  Future<String> uploadPhoto(List<int> jpeg) async {
+    calls.add('photo:${jpeg.length}');
+    return 'http://relay.invalid/v1/photos/me.jpg';
+  }
+
+  @override
+  Future<List<MyHub>> myHubs() async => released ? [] : [MyHub(hubId: hubId, name: 'Kumar home', role: role, notifyHubOffline: true)];
+  @override
+  Future<void> signOutEverywhere() async => calls.add('signOutEverywhere');
+  @override
+  Future<void> removeDevice(String deviceId) async => calls.add('removeDevice');
+  @override
+  Future<void> deleteAccount() async => calls.add('deleteAccount');
+  @override
+  Future<void> releaseHub(String hubId) async {
+    calls.add('release');
+    released = true;
+  }
+
+  @override
+  Future<void> renameHub(String hubId, String name) async => calls.add('rename:$name');
+  @override
+  Future<void> setNotifyHubOffline(String hubId, bool on) async => calls.add('offline:$on');
+}
+
+class SettingsHubClient extends HubClient {
+  SettingsHubClient(RelayApi relay)
+      : super(
+          hubId: hubId,
+          pin: 'x',
+          connector: HubConnector(relayBase: Uri.parse('http://relay.invalid'), auth: relay.auth, discovery: FixedDiscovery({})),
+          tokens: HubTokens(relay, sid: 's'),
+        );
+  final calls = <String>[];
+  List<Camera> cams = const [
+    Camera(id: camId, name: 'Front door', place: 'front_door', online: true, armed: true, wifi: WifiLink(rssi: -80, quality: 'poor'), firmware: '0.1.0', battery: Battery(percent: 96)),
+  ];
+  @override
+  HubPath? get path => HubPath.remote;
+  @override
+  Future<Hub> hub() async => const Hub(
+        id: hubId,
+        name: 'Kumar home',
+        mode: 'away',
+        firmware: '0.1.0',
+        internet: Internet(path: 'sim', sim: SimInfo(present: true, signal: 2, operator: 'Jio', dataUsedThisMonthBytes: 182000000)),
+        power: Power(source: 'battery', batteryPercent: 80, minutesLeft: 95),
+      );
+  @override
+  Future<List<Camera>> cameras() async => cams;
+  @override
+  Future<List<int>> snapshot(String id, {int maxWidth = 640}) async => throw UnimplementedError();
+  @override
+  Future<Camera> updateCamera(String id, {String? name, String? place, String? placeLabel}) async {
+    calls.add('update:$name:$place');
+    cams = [cams.first.copyWith(name: name ?? cams.first.name, place: place ?? cams.first.place)];
+    return cams.first;
+  }
+
+  @override
+  Future<void> removeCamera(String id) async {
+    calls.add('remove:$id');
+    cams = [];
+  }
+
+  @override
+  Future<Hub> rename(String name) async {
+    calls.add('rename:$name');
+    return (await hub()).copyWith(name: name);
+  }
+
+  @override
+  Future<Storage> storage() async => const Storage(totalBytes: 125000000000, usedBytes: 41000000000, retention: Retention(estimatedDays: 23));
+}
+
+class QuietRealtime extends HubRealtime {
+  QuietRealtime(super.client);
+  @override
+  Stream<HubMessage> get messages => const Stream.empty();
+  @override
+  void start() {}
+  @override
+  Future<void> dispose() async {}
+}
+
+Future<(SettingsRelay, SettingsHubClient)> openSettings(WidgetTester tester, {String role = 'owner', List<int>? photo}) async {
+  phoneSize(tester);
+  late SettingsRelay relay;
+  late SettingsHubClient hub;
+  final overrides = <Override>[
+    relayApiProvider.overrideWith((ref) => relay = SettingsRelay(ref.watch(authServiceProvider), role: role)),
+    hubClientProvider.overrideWith((ref, id) async => hub = SettingsHubClient(ref.watch(relayApiProvider))),
+    hubRealtimeProvider.overrideWith((ref, id) async => QuietRealtime(await ref.watch(hubClientProvider(id).future))),
+    photoPickerProvider.overrideWithValue(() async => photo),
+  ];
+  final auth = await pumpApp(tester, overrides: overrides, hubsFromRelay: true);
+  await auth.signUp(email: 'priya@example.com', password: 'password1', displayName: 'Priya');
+  await settleUntil(tester, find.text('Front door'));
+  await tester.tap(find.text('Settings'));
+  await settleUntil(tester, find.byKey(const Key('settings-profile')));
+  return (relay, hub);
+}
+
+Future<void> open(WidgetTester tester, String key) async {
+  final f = find.byKey(Key(key));
+  await tester.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).last);
+  await tester.ensureVisible(f); // fully on screen, not under the navigation bar
+  await settle(tester, const Duration(milliseconds: 200));
+  await tester.tap(f);
+  await settle(tester, const Duration(milliseconds: 800));
+}
+
+Future<void> tapAndSettle(WidgetTester tester, Finder f) async {
+  await tester.ensureVisible(f);
+  await tester.tap(f);
+  await settle(tester);
+}
+
+void main() {
+  test('phone numbers', () {
+    expect(normalisePhone('98765 43210'), '+919876543210');
+    expect(normalisePhone('+91 98765-43210'), '+919876543210');
+    expect(normalisePhone(''), '');
+    expect(normalisePhone('12345'), isNull);
+  });
+
+  testWidgets('profile: name, phone, emergency contact, photo', (tester) async {
+    final (relay, _) = await openSettings(tester, photo: List.filled(2000, 1));
+    await open(tester, 'settings-profile');
+    await settleUntil(tester, find.byKey(const Key('profile-name')));
+    await tester.enterText(find.byKey(const Key('profile-phone')), '12345');
+    await tapAndSettle(tester, find.byKey(const Key('profile-save')));
+    expect(find.textContaining('Enter the number with the country code'), findsOneWidget);
+    expect(relay.calls, isNot(contains('updateMe')));
+
+    await tester.enterText(find.byKey(const Key('profile-phone')), '98765 43210');
+    await tester.enterText(find.byKey(const Key('emergency-name')), 'Ravi');
+    await tester.enterText(find.byKey(const Key('emergency-phone')), '91234 56789');
+    await tapAndSettle(tester, find.byKey(const Key('profile-save')));
+    expect(relay.profile!.phone, '+919876543210');
+    expect(relay.profile!.emergencyContact!.phone, '+919123456789');
+    await tapAndSettle(tester, find.byKey(const Key('change-photo')));
+    expect(relay.calls, contains('photo:2000'));
+  });
+
+  testWidgets('security: change password checks the current one; sign out of all phones', (tester) async {
+    final (relay, _) = await openSettings(tester);
+    await open(tester, 'settings-security');
+    await settleUntil(tester, find.byKey(const Key('change-password')));
+    await tapAndSettle(tester, find.byKey(const Key('change-password')));
+    await settleUntil(tester, find.byKey(const Key('current-password')));
+    await tester.enterText(find.byKey(const Key('current-password')), 'wrong one');
+    await tester.enterText(find.byKey(const Key('new-password')), 'new password 1');
+    await tapAndSettle(tester, find.byKey(const Key('save-password')));
+    expect(find.text('That password is not right.'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('current-password')), 'password1');
+    await tapAndSettle(tester, find.byKey(const Key('save-password')));
+    await settleUntil(tester, find.byKey(const Key('sign-out-all')));
+
+    await tapAndSettle(tester, find.byKey(const Key('sign-out-all')));
+    expect(find.text('Sign out of all phones?'), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(const Key('confirm')));
+    await settleUntil(tester, find.text('Keep an eye on home'));
+    expect(relay.calls, containsAllInOrder(['signOutEverywhere', 'removeDevice']));
+  });
+
+  testWidgets('camera settings: plain signal, rename, remove after confirming', (tester) async {
+    final (_, hub) = await openSettings(tester);
+    await open(tester, 'settings-camera-$camId');
+    await settleUntil(tester, find.byKey(const Key('cam-rename')));
+    expect(find.text('Weak: move the camera or router closer'), findsOneWidget);
+    expect(find.text('Mains · backup cell 96%'), findsOneWidget);
+
+    await tapAndSettle(tester, find.byKey(const Key('cam-rename')));
+    await tester.enterText(find.byKey(const Key('cam-name')), 'Main gate');
+    await tapAndSettle(tester, find.text('Gate'));
+    await tapAndSettle(tester, find.byKey(const Key('cam-save')));
+    expect(hub.calls, contains('update:Main gate:gate'));
+    await settleUntil(tester, find.text('Main gate'));
+
+    await tapAndSettle(tester, find.byKey(const Key('cam-remove')));
+    expect(find.textContaining('Its past events stay'), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(const Key('confirm')));
+    expect(hub.calls, contains('remove:$camId'));
+  });
+
+  testWidgets('hub settings and status: rename, offline alerts, status rows, release', (tester) async {
+    final (relay, hub) = await openSettings(tester);
+    await open(tester, 'settings-hub');
+    await settleUntil(tester, find.byKey(const Key('hub-name')));
+    await tapAndSettle(tester, find.byKey(const Key('hub-name')));
+    await tester.enterText(find.byKey(const Key('hub-name-field')), 'Amma house');
+    await tapAndSettle(tester, find.byKey(const Key('hub-name-save')));
+    expect(relay.calls, contains('rename:Amma house'));
+    expect(hub.calls, contains('rename:Amma house'));
+
+    await tapAndSettle(tester, find.byKey(const Key('hub-offline-alerts')));
+    expect(relay.calls, contains('offline:false'));
+
+    await tapAndSettle(tester, find.byKey(const Key('hub-status')));
+    await settleUntil(tester, find.text('Jio · signal 2 of 4'));
+    expect(find.text('182 MB'), findsOneWidget);
+    expect(find.text('On backup power, about 95 min left'), findsOneWidget);
+    expect(find.text('Through the internet'), findsOneWidget);
+    await tester.tap(find.byTooltip('Back').last);
+    await settle(tester, const Duration(milliseconds: 800));
+
+    await tapAndSettle(tester, find.byKey(const Key('hub-release')));
+    expect(find.textContaining('All recordings on the hub are deleted'), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(const Key('confirm')));
+    expect(relay.calls, contains('release'));
+    await settleUntil(tester, find.text("Let's set up your hub"));
+  });
+
+  testWidgets('an admin cannot release the hub; a viewer cannot rename or remove', (tester) async {
+    await openSettings(tester, role: 'viewer');
+    await open(tester, 'settings-hub');
+    await settleUntil(tester, find.byKey(const Key('hub-offline-alerts')));
+    expect(find.byKey(const Key('hub-release')), findsNothing);
+    await tester.tap(find.byTooltip('Back').last);
+    await settle(tester, const Duration(milliseconds: 800));
+    await open(tester, 'settings-camera-$camId');
+    await settleUntil(tester, find.byKey(const Key('cam-alerts')));
+    expect(find.byKey(const Key('cam-rename')), findsNothing);
+    expect(find.byKey(const Key('cam-remove')), findsNothing);
+  });
+
+  testWidgets('privacy says what is kept; delete account needs the password', (tester) async {
+    final (relay, _) = await openSettings(tester);
+    await open(tester, 'settings-privacy');
+    await settleUntil(tester, find.text('Your recordings stay at home'));
+    expect(find.textContaining('We do not use analytics'), findsOneWidget);
+    await open(tester, 'delete-account');
+    await settleUntil(tester, find.byKey(const Key('delete-password')));
+    await tester.enterText(find.byKey(const Key('delete-password')), 'nope');
+    await tapAndSettle(tester, find.byKey(const Key('delete-confirm')));
+    expect(find.text('That password is not right.'), findsOneWidget);
+    expect(relay.calls, isNot(contains('deleteAccount')));
+    await tester.enterText(find.byKey(const Key('delete-password')), 'password1');
+    await tapAndSettle(tester, find.byKey(const Key('delete-confirm')));
+    await settleUntil(tester, find.text('Keep an eye on home'));
+    expect(relay.calls, contains('deleteAccount'));
+  });
+}

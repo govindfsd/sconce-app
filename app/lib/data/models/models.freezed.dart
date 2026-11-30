@@ -7649,7 +7649,7 @@ $EmergencyContactCopyWith<$Res>? get emergencyContact {
 /// @nodoc
 mixin _$MyHub {
 
- String get hubId; String get name; String get role; bool get online; DateTime? get lastSeenAt; String get certSha256;
+ String get hubId; String get name; String get role; bool get online; DateTime? get lastSeenAt; String get certSha256; bool get notifyHubOffline;
 /// Create a copy of MyHub
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -7663,20 +7663,20 @@ $MyHubCopyWith<MyHub> get copyWith => _$MyHubCopyWithImpl<MyHub>(this as MyHub, 
 @override
 bool operator ==(Object other) {
   final _this = this as MyHub;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyHub&&(identical(other.hubId, _this.hubId) || other.hubId == _this.hubId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.online, _this.online) || other.online == _this.online)&&(identical(other.lastSeenAt, _this.lastSeenAt) || other.lastSeenAt == _this.lastSeenAt)&&(identical(other.certSha256, _this.certSha256) || other.certSha256 == _this.certSha256));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyHub&&(identical(other.hubId, _this.hubId) || other.hubId == _this.hubId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.online, _this.online) || other.online == _this.online)&&(identical(other.lastSeenAt, _this.lastSeenAt) || other.lastSeenAt == _this.lastSeenAt)&&(identical(other.certSha256, _this.certSha256) || other.certSha256 == _this.certSha256)&&(identical(other.notifyHubOffline, _this.notifyHubOffline) || other.notifyHubOffline == _this.notifyHubOffline));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as MyHub;
-  return Object.hash(runtimeType,_this.hubId,_this.name,_this.role,_this.online,_this.lastSeenAt,_this.certSha256);
+  return Object.hash(runtimeType,_this.hubId,_this.name,_this.role,_this.online,_this.lastSeenAt,_this.certSha256,_this.notifyHubOffline);
 }
 
 @override
 String toString() {
   final _this = this as MyHub;
-  return 'MyHub(hubId: ${_this.hubId}, name: ${_this.name}, role: ${_this.role}, online: ${_this.online}, lastSeenAt: ${_this.lastSeenAt}, certSha256: ${_this.certSha256})';
+  return 'MyHub(hubId: ${_this.hubId}, name: ${_this.name}, role: ${_this.role}, online: ${_this.online}, lastSeenAt: ${_this.lastSeenAt}, certSha256: ${_this.certSha256}, notifyHubOffline: ${_this.notifyHubOffline})';
 }
 
 
@@ -7687,7 +7687,7 @@ abstract mixin class $MyHubCopyWith<$Res>  {
   factory $MyHubCopyWith(MyHub value, $Res Function(MyHub) _then) = _$MyHubCopyWithImpl;
 @useResult
 $Res call({
- String hubId, String name, String role, bool online, DateTime? lastSeenAt, String certSha256
+ String hubId, String name, String role, bool online, DateTime? lastSeenAt, String certSha256, bool notifyHubOffline
 });
 
 
@@ -7704,7 +7704,7 @@ class _$MyHubCopyWithImpl<$Res>
 
 /// Create a copy of MyHub
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? hubId = null,Object? name = null,Object? role = null,Object? online = null,Object? lastSeenAt = freezed,Object? certSha256 = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? hubId = null,Object? name = null,Object? role = null,Object? online = null,Object? lastSeenAt = freezed,Object? certSha256 = null,Object? notifyHubOffline = null,}) {
   return _then(MyHub(
 hubId: null == hubId ? _self.hubId : hubId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -7712,7 +7712,8 @@ as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non
 as String,online: null == online ? _self.online : online // ignore: cast_nullable_to_non_nullable
 as bool,lastSeenAt: freezed == lastSeenAt ? _self.lastSeenAt : lastSeenAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,certSha256: null == certSha256 ? _self.certSha256 : certSha256 // ignore: cast_nullable_to_non_nullable
-as String,
+as String,notifyHubOffline: null == notifyHubOffline ? _self.notifyHubOffline : notifyHubOffline // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -7797,10 +7798,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String hubId,  String name,  String role,  bool online,  DateTime? lastSeenAt,  String certSha256)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String hubId,  String name,  String role,  bool online,  DateTime? lastSeenAt,  String certSha256,  bool notifyHubOffline)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MyHub() when $default != null:
-return $default(_that.hubId,_that.name,_that.role,_that.online,_that.lastSeenAt,_that.certSha256);case _:
+return $default(_that.hubId,_that.name,_that.role,_that.online,_that.lastSeenAt,_that.certSha256,_that.notifyHubOffline);case _:
   return orElse();
 
 }
@@ -7818,10 +7819,10 @@ return $default(_that.hubId,_that.name,_that.role,_that.online,_that.lastSeenAt,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String hubId,  String name,  String role,  bool online,  DateTime? lastSeenAt,  String certSha256)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String hubId,  String name,  String role,  bool online,  DateTime? lastSeenAt,  String certSha256,  bool notifyHubOffline)  $default,) {final _that = this;
 switch (_that) {
 case _MyHub():
-return $default(_that.hubId,_that.name,_that.role,_that.online,_that.lastSeenAt,_that.certSha256);case _:
+return $default(_that.hubId,_that.name,_that.role,_that.online,_that.lastSeenAt,_that.certSha256,_that.notifyHubOffline);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -7838,10 +7839,10 @@ return $default(_that.hubId,_that.name,_that.role,_that.online,_that.lastSeenAt,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String hubId,  String name,  String role,  bool online,  DateTime? lastSeenAt,  String certSha256)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String hubId,  String name,  String role,  bool online,  DateTime? lastSeenAt,  String certSha256,  bool notifyHubOffline)?  $default,) {final _that = this;
 switch (_that) {
 case _MyHub() when $default != null:
-return $default(_that.hubId,_that.name,_that.role,_that.online,_that.lastSeenAt,_that.certSha256);case _:
+return $default(_that.hubId,_that.name,_that.role,_that.online,_that.lastSeenAt,_that.certSha256,_that.notifyHubOffline);case _:
   return null;
 
 }
@@ -7853,7 +7854,7 @@ return $default(_that.hubId,_that.name,_that.role,_that.online,_that.lastSeenAt,
 @JsonSerializable()
 
 class _MyHub implements MyHub {
-  const _MyHub({required this.hubId, this.name = '', required this.role, this.online = false, this.lastSeenAt, this.certSha256 = ''});
+  const _MyHub({required this.hubId, this.name = '', required this.role, this.online = false, this.lastSeenAt, this.certSha256 = '', this.notifyHubOffline = true});
   factory _MyHub.fromJson(Map<String, dynamic> json) => _$MyHubFromJson(json);
 
 @override final  String hubId;
@@ -7862,6 +7863,7 @@ class _MyHub implements MyHub {
 @override@JsonKey() final  bool online;
 @override final  DateTime? lastSeenAt;
 @override@JsonKey() final  String certSha256;
+@override@JsonKey() final  bool notifyHubOffline;
 
 /// Create a copy of MyHub
 /// with the given fields replaced by the non-null parameter values.
@@ -7876,18 +7878,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MyHub&&(identical(other.hubId, hubId) || other.hubId == hubId)&&(identical(other.name, name) || other.name == name)&&(identical(other.role, role) || other.role == role)&&(identical(other.online, online) || other.online == online)&&(identical(other.lastSeenAt, lastSeenAt) || other.lastSeenAt == lastSeenAt)&&(identical(other.certSha256, certSha256) || other.certSha256 == certSha256));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MyHub&&(identical(other.hubId, hubId) || other.hubId == hubId)&&(identical(other.name, name) || other.name == name)&&(identical(other.role, role) || other.role == role)&&(identical(other.online, online) || other.online == online)&&(identical(other.lastSeenAt, lastSeenAt) || other.lastSeenAt == lastSeenAt)&&(identical(other.certSha256, certSha256) || other.certSha256 == certSha256)&&(identical(other.notifyHubOffline, notifyHubOffline) || other.notifyHubOffline == notifyHubOffline));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,hubId,name,role,online,lastSeenAt,certSha256);
+    return Object.hash(runtimeType,hubId,name,role,online,lastSeenAt,certSha256,notifyHubOffline);
 }
 
 @override
 String toString() {
-    return 'MyHub(hubId: $hubId, name: $name, role: $role, online: $online, lastSeenAt: $lastSeenAt, certSha256: $certSha256)';
+    return 'MyHub(hubId: $hubId, name: $name, role: $role, online: $online, lastSeenAt: $lastSeenAt, certSha256: $certSha256, notifyHubOffline: $notifyHubOffline)';
 }
 
 
@@ -7898,7 +7900,7 @@ abstract mixin class _$MyHubCopyWith<$Res> implements $MyHubCopyWith<$Res> {
   factory _$MyHubCopyWith(_MyHub value, $Res Function(_MyHub) _then) = __$MyHubCopyWithImpl;
 @override @useResult
 $Res call({
- String hubId, String name, String role, bool online, DateTime? lastSeenAt, String certSha256
+ String hubId, String name, String role, bool online, DateTime? lastSeenAt, String certSha256, bool notifyHubOffline
 });
 
 
@@ -7915,7 +7917,7 @@ class __$MyHubCopyWithImpl<$Res>
 
 /// Create a copy of MyHub
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? hubId = null,Object? name = null,Object? role = null,Object? online = null,Object? lastSeenAt = freezed,Object? certSha256 = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? hubId = null,Object? name = null,Object? role = null,Object? online = null,Object? lastSeenAt = freezed,Object? certSha256 = null,Object? notifyHubOffline = null,}) {
   return _then(_MyHub(
 hubId: null == hubId ? _self.hubId : hubId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -7923,7 +7925,8 @@ as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non
 as String,online: null == online ? _self.online : online // ignore: cast_nullable_to_non_nullable
 as bool,lastSeenAt: freezed == lastSeenAt ? _self.lastSeenAt : lastSeenAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,certSha256: null == certSha256 ? _self.certSha256 : certSha256 // ignore: cast_nullable_to_non_nullable
-as String,
+as String,notifyHubOffline: null == notifyHubOffline ? _self.notifyHubOffline : notifyHubOffline // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

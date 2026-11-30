@@ -62,6 +62,17 @@ abstract class AuthService {
 
   /// Phone sign-in costs money per SMS, so it sits behind a switch (off by default).
   bool get phoneSignInEnabled => false;
+
+  /// False for accounts that sign in with Google (no password to change or confirm).
+  bool get usesPassword;
+
+  Future<void> changePassword({required String current, required String next});
+
+  /// Confirms it is really this person before something drastic (deleting the account).
+  Future<void> reauthenticate(String password);
+
+  /// Deletes the sign-in account itself (after the relay deleted everything else).
+  Future<void> deleteUser();
 }
 
 bool looksLikeEmail(String s) => RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(s.trim());
@@ -164,4 +175,34 @@ class DevAuthService implements AuthService {
 
   @override
   bool get phoneSignInEnabled => false;
+
+  @override
+  bool get usesPassword => true;
+
+  @override
+  Future<void> reauthenticate(String password) async {
+    final u = _user;
+    if (u == null) throw const AuthError(AuthError.userNotFound);
+    final acc = (await _accounts())[u.email] as Map<String, dynamic>?;
+    if (acc == null || acc['hash'] != await _hash(u.email, password)) throw const AuthError(AuthError.wrongPassword);
+  }
+
+  @override
+  Future<void> changePassword({required String current, required String next}) async {
+    await reauthenticate(current);
+    if (next.length < 8) throw const AuthError(AuthError.weakPassword);
+    final u = _user!;
+    final accounts = await _accounts();
+    (accounts[u.email] as Map<String, dynamic>)['hash'] = await _hash(u.email, next);
+    await _store.write(_kAccounts, jsonEncode(accounts));
+  }
+
+  @override
+  Future<void> deleteUser() async {
+    final u = _user;
+    if (u == null) return;
+    final accounts = await _accounts()..remove(u.email);
+    await _store.write(_kAccounts, jsonEncode(accounts));
+    await _setUser(null);
+  }
 }

@@ -5,14 +5,43 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/theme.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../features/lock/app_lock.dart';
+import '../features/lock/lock_screens.dart';
 import 'router.dart';
 
-class SconceApp extends ConsumerWidget {
+class SconceApp extends ConsumerStatefulWidget {
   const SconceApp({super.key});
+  @override
+  ConsumerState<SconceApp> createState() => _SconceAppState();
+}
+
+class _SconceAppState extends ConsumerState<SconceApp> {
+  late final AppLifecycleListener _lifecycle = AppLifecycleListener(
+    onHide: () => ref.read(appLockProvider.notifier).appHidden(),
+    onShow: () => ref.read(appLockProvider.notifier).appShown(),
+  );
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void initState() {
+    super.initState();
+    _lifecycle; // start listening
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final locked = ref.watch(appLockProvider).value?.locked ?? false;
     return MaterialApp.router(
+      // The lock covers whatever screen is underneath, so the person lands where they were going.
+      builder: (context, child) => Stack(children: [
+        ?child,
+        if (locked) const Positioned.fill(child: LockScreen()),
+      ]),
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (c) => AppLocalizations.of(c).appName,
       theme: lightTheme,

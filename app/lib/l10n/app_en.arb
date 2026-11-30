@@ -620,5 +620,180 @@
   "invitedWrongEmail": "This invite is for a different email address. Sign in with the email it was sent to.",
   "invitedOpenTitle": "Opening your invite",
   "invitedNotFound": "This invite has expired or was cancelled. Ask for a new one.",
-  "lostAccess": "You no longer have access to this home."
+  "lostAccess": "You no longer have access to this home.",
+  "lockReason": "Unlock Sconce",
+  "lockTitle": "Sconce is locked",
+  "lockHintBio": "Use your fingerprint or face, or enter your PIN",
+  "lockHintPin": "Enter your PIN",
+  "lockUseBio": "Use fingerprint or face",
+  "lockForgot": "Forgot PIN? Sign in again",
+  "lockWrongPin": "That PIN is not right.",
+  "lockWait": "Too many tries. Try again in {seconds} s.",
+  "@lockWait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "lockWaitShort": "Too many tries. Wait a moment.",
+  "lockSetupTitle": "Lock the app",
+  "lockSetupHead": "Use your fingerprint or face to open Sconce",
+  "lockSetupHeadPin": "Use a PIN to open Sconce",
+  "lockSetupBody": "Anyone who picks up your phone will not see your cameras.",
+  "lockTurnOn": "Turn on",
+  "lockNotNow": "Not now",
+  "lockChoosePin": "Choose a 4-digit PIN. You can use it if your fingerprint or face does not work.",
+  "lockRepeatPin": "Enter the same PIN again.",
+  "lockPinsDiffer": "The PINs did not match. Choose a PIN again.",
+  "lockCurrentPin": "Enter your current PIN.",
+  "lockPinChanged": "PIN changed",
+  "settingsProfile": "Profile",
+  "settingsHub": "Hub",
+  "settingsHubSub": "Name, status, offline alerts",
+  "settingsSecurity": "Security",
+  "settingsSecuritySub": "App lock, password, signed-in phones",
+  "settingsPrivacy": "Privacy",
+  "settingsPrivacySub": "What we keep and where",
+  "profileTitle": "Profile",
+  "profileName": "Your name",
+  "profilePhone": "Phone number",
+  "profilePhoneHint": "For example +91 98765 43210",
+  "profileEmergency": "Emergency contact",
+  "profileEmergencyHint": "Told by SMS if your hub cannot reach the internet (coming later).",
+  "profileEmergencyName": "Their name",
+  "profileEmergencyPhone": "Their phone number",
+  "profileBadPhone": "Enter the number with the country code, for example +91 98765 43210.",
+  "profileSaved": "Saved",
+  "profileChangePhoto": "Change photo",
+  "profileRemovePhoto": "Remove photo",
+  "profilePhotoTooBig": "That photo is too large. Choose another.",
+  "securityTitle": "Security",
+  "securityLock": "App lock",
+  "securityLockSub": "Fingerprint, face or PIN to open Sconce",
+  "securityBio": "Use fingerprint or face",
+  "securityChangePin": "Change PIN",
+  "securityChangePassword": "Change password",
+  "securityCurrentPassword": "Current password",
+  "securityNewPassword": "New password",
+  "securityPasswordChanged": "Password changed",
+  "securitySignOutAll": "Sign out of all phones",
+  "securitySignOutAllSub": "Ends every sign-in, including this one, within a minute",
+  "securitySignOutAllTitle": "Sign out of all phones?",
+  "securitySignOutAllBody": "Every phone signed in to your account stops seeing your cameras and getting alerts. You will need to sign in again here too.",
+  "camSettingsTitle": "{name}",
+  "@camSettingsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "camSettingsNamePlace": "Name and place",
+  "camSettingsAlerts": "Alerts",
+  "camSettingsSignal": "Wi-Fi signal",
+  "camSignalGood": "Good",
+  "camSignalFair": "Fair",
+  "camSignalPoor": "Weak: move the camera or router closer",
+  "camSettingsPower": "Power",
+  "camPowerMains": "Mains · backup cell {percent}%",
+  "@camPowerMains": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "camPowerBattery": "On backup cell · {percent}%",
+  "@camPowerBattery": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "camSettingsFirmware": "Software version",
+  "camSettingsRemove": "Remove camera",
+  "camRemoveTitle": "Remove {name}?",
+  "@camRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "camRemoveBody": "The camera stops recording and alerting. Its past events stay until they are cleaned up. You can add it again by scanning its code.",
+  "camRemoved": "{name} removed",
+  "@camRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "camRename": "Save",
+  "hubSettingsTitle": "Hub",
+  "hubSettingsName": "Home name",
+  "hubSettingsStatus": "Hub status",
+  "hubSettingsOffline": "Tell me if the hub goes offline",
+  "hubSettingsOfflineSub": "After 3 minutes without contact",
+  "hubSettingsReset": "To give this hub to someone else, press and hold the reset button on the hub for 10 seconds.",
+  "hubSettingsRelease": "Remove hub from my account",
+  "hubReleaseTitle": "Remove {home}?",
+  "@hubReleaseTitle": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      }
+    }
+  },
+  "hubReleaseBody": "All recordings on the hub are deleted, and everyone you invited loses access. This cannot be undone.",
+  "hubReleaseConfirm": "Remove and delete recordings",
+  "hubReleased": "The hub was removed from your account.",
+  "hubSettingsNameSaved": "Name saved",
+  "hubStatusTitle2": "Hub status",
+  "hubStatusInternet": "Internet",
+  "hubStatusSim": "SIM",
+  "hubStatusSimValue": "{operator} · signal {bars} of 4",
+  "@hubStatusSimValue": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "bars": {
+        "type": "int"
+      }
+    }
+  },
+  "hubStatusNoSim": "No SIM",
+  "hubStatusData": "Mobile data this month",
+  "hubStatusDataValue": "{mb} MB",
+  "@hubStatusDataValue": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "hubStatusPower": "Power",
+  "hubStatusBackup": "Backup battery",
+  "hubStatusStorage": "Storage",
+  "hubStatusFirmware": "Software version",
+  "hubStatusCameras": "Cameras",
+  "hubStatusConnection": "Your phone reaches it",
+  "privacyTitle": "Privacy",
+  "privacyRecordingsHead": "Your recordings stay at home",
+  "privacyRecordings": "Video, snapshots and clips stay on the memory card in your hub. Our servers pass video between your phone and your hub without being able to see it.",
+  "privacyKeepHead": "What we keep",
+  "privacyKeepAccount": "Your account: name, email, phone number, photo and emergency contact.",
+  "privacyKeepHomes": "Which homes you belong to and your role in each.",
+  "privacyKeepPhones": "Your phones, so we can send alerts to them.",
+  "privacyNoTracking": "We do not use analytics, advertising or tracking. Crash reports are not collected in this version.",
+  "privacyDelete": "Delete my account",
+  "deleteTitle": "Delete account",
+  "deleteWarning": "This deletes your account. For homes you own, all recordings on the hub are deleted and everyone you invited loses access. This cannot be undone.",
+  "deleteConfirmPassword": "Enter your password to confirm.",
+  "deleteButton": "Delete everything",
+  "deleteNeedsGoogle": "Sign in again with Google, then delete your account.",
+  "deleteDone": "Your account was deleted."
 }

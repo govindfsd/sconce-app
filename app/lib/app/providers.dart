@@ -122,6 +122,7 @@ class PinStore {
   final SecureStore _store;
   Future<String?> get(String hubId) => _store.read('pin.$hubId');
   Future<void> set(String hubId, String sha) => _store.write('pin.$hubId', sha);
+  Future<void> clear(String hubId) => _store.delete('pin.$hubId');
 }
 
 final pinStoreProvider = Provider<PinStore>((ref) => PinStore(ref.watch(secureStoreProvider)));

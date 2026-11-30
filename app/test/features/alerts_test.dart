@@ -128,6 +128,8 @@ void main() {
   testWidgets('camera alerts: reason line follows the settings; a failed save is undone and explained', (tester) async {
     final client = await openSettings(tester);
     await tapAndSettle(tester, find.byKey(const Key('settings-camera-$camId')));
+    await settleUntil(tester, find.byKey(const Key('cam-alerts')));
+    await tapAndSettle(tester, find.byKey(const Key('cam-alerts')));
     await settleUntil(tester, find.text('This camera alerts right now.'));
 
     await tapAndSettle(tester, find.byKey(const Key('alerts-enabled')));
@@ -147,6 +149,8 @@ void main() {
   testWidgets('schedule: presets save; custom ranges are checked before saving', (tester) async {
     final client = await openSettings(tester);
     await tapAndSettle(tester, find.byKey(const Key('settings-camera-$camId')));
+    await settleUntil(tester, find.byKey(const Key('cam-alerts')));
+    await tapAndSettle(tester, find.byKey(const Key('cam-alerts')));
     await settleUntil(tester, find.byKey(const Key('schedule')));
     expect(find.text('All the time'), findsOneWidget);
 
@@ -177,6 +181,8 @@ void main() {
   testWidgets('a viewer sees settings but can only snooze', (tester) async {
     final client = await openSettings(tester, role: 'viewer');
     await tapAndSettle(tester, find.byKey(const Key('settings-camera-$camId')));
+    await settleUntil(tester, find.byKey(const Key('cam-alerts')));
+    await tapAndSettle(tester, find.byKey(const Key('cam-alerts')));
     await settleUntil(tester, find.byKey(const Key('alerts-enabled')));
     expect(find.textContaining('Only the owner or an admin'), findsOneWidget);
     expect(tester.widget<SwitchListTile>(find.byKey(const Key('alerts-enabled'))).onChanged, isNull);
@@ -201,6 +207,7 @@ void main() {
 
   testWidgets('sign out asks first, then returns to the welcome screen', (tester) async {
     await openSettings(tester);
+    await tester.scrollUntilVisible(find.byKey(const Key('sign-out')), 200, scrollable: find.byType(Scrollable).last);
     await tapAndSettle(tester, find.byKey(const Key('sign-out')));
     expect(find.text('Sign out of Sconce?'), findsOneWidget);
     await tapAndSettle(tester, find.byKey(const Key('confirm-sign-out')));

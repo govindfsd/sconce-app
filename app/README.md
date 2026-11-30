@@ -67,11 +67,18 @@ flutter test
 * `test/data/sharing_mock_test.dart`: two real accounts against the mock: invite by link, accept
   (pinning the hub from the link), someone else cannot use the invite, viewer limits, make admin,
   removal ending the person's live connection within seconds, leaving, cancelling an invite.
+* `test/data/settings_mock_test.dart`: profile and photo, hub name in both places, removing a
+  camera, and deleting the account (which releases and wipes the hub) against the mock.
+* `test/data/app_lock_test.dart`: PIN stored only as a salted hash; 5 wrong tries wait 30 s,
+  10 sign out.
 * `test/data/alert_status_test.dart`: the "alerts right now?" reason and schedule presets.
 * `test/features/`: widget tests for sign-in, home, hub and camera onboarding, live view, events
   (timeline, filters, event screen for owner and viewer, storage), and alert settings
   (notifications, quiet hours, camera alerts, schedule editor, modes, viewer, sign out), and
-  sharing (people, invite and share link, make admin, remove, viewer leaving, joining from home).
+  sharing (people, invite and share link, make admin, remove, viewer leaving, joining from home),
+  app lock (set up after the first sign-in, locked next start, wrong and right PIN, fingerprint,
+  relock after 2 minutes away, Not now, forgot PIN), and settings (profile, security, camera and
+  hub settings, hub status, privacy, deleting the account).
 
 ## Layout
 
@@ -128,6 +135,14 @@ with App Links / Universal Links set up (not done: it needs the domain and the a
 Until then the invited person signs in with the invited email, the invite shows on their home
 screen, and the app trusts the relay's copy of the fingerprint on first use (contract open item 6).
 
+## App lock
+
+On by default after the first sign-in on a phone (the person can choose "Not now"). Fingerprint or
+face first, a 4-digit PIN as fallback; the PIN is stored only as a salted PBKDF2 hash in the
+Keychain / Keystore. The lock covers the app on every cold start and after 2 minutes in the
+background; it sits above the router, so a notification's destination is still there afterwards.
+5 wrong PINs: wait 30 s. 10 wrong PINs or "Forgot PIN": sign in again.
+
 ## Not tried on real hardware yet
 
 * **WebRTC live view** (`features/live/webrtc_source.dart`): the hub side is tested in Go with a real
@@ -141,4 +156,4 @@ screen, and the app trusts the relay's copy of the fingerprint on first use (con
 
 ## Not done yet
 
-Profile, security, privacy and delete account in settings, app lock, Firebase sign-in and push (including opening an event from a notification), two-way talk (Phase 2).
+Firebase sign-in (email, Google, phone behind its switch) and push, including the notification itself and opening an event from it. Both need the Firebase project. Then Phase 2.

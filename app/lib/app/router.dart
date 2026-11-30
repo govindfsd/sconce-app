@@ -14,6 +14,12 @@ import '../features/live/live_screen.dart';
 import '../features/onboarding/camera_setup_screen.dart';
 import '../features/onboarding/hub_setup_screen.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../features/lock/app_lock.dart';
+import '../features/lock/lock_screens.dart';
+import '../features/settings/device_settings_screens.dart';
+import '../features/settings/privacy_screens.dart';
+import '../features/settings/profile_screen.dart';
+import '../features/settings/security_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/sharing/people_screen.dart';
 import 'providers.dart';
@@ -22,6 +28,7 @@ import 'providers.dart';
 class _AuthListenable extends ChangeNotifier {
   _AuthListenable(Ref ref) {
     ref.listen(authUserProvider, (_, _) => notifyListeners());
+    ref.listen(appLockProvider, (_, _) => notifyListeners());
   }
 }
 
@@ -39,6 +46,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (here.startsWith('/i/')) return null;
       if (user == null) return publicPaths.contains(here) ? null : '/welcome';
       if (!user.emailVerified) return here == '/verify' ? null : '/verify';
+      // First sign-in on this phone: offer to lock the app before anything else.
+      final lock = ref.read(appLockProvider).value;
+      if (lock != null && !lock.settings.asked && here != '/lock-setup') return '/lock-setup';
       if (publicPaths.contains(here) || here == '/verify') return '/home';
       return null;
     },
@@ -63,8 +73,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/settings/modes/:hubId', builder: (_, st) => ModesScreen(hubId: st.pathParameters['hubId']!)),
       GoRoute(
         path: '/settings/camera/:hubId/:cameraId',
+        builder: (_, st) => CameraSettingsScreen(hubId: st.pathParameters['hubId']!, cameraId: st.pathParameters['cameraId']!),
+      ),
+      GoRoute(
+        path: '/settings/camera/:hubId/:cameraId/alerts',
         builder: (_, st) => CameraAlertsScreen(hubId: st.pathParameters['hubId']!, cameraId: st.pathParameters['cameraId']!),
       ),
+      GoRoute(path: '/lock-setup', builder: (_, _) => const LockSetupScreen()),
+      GoRoute(path: '/settings/profile', builder: (_, _) => const ProfileScreen()),
+      GoRoute(path: '/settings/security', builder: (_, _) => const SecurityScreen()),
+      GoRoute(path: '/settings/security/pin', builder: (_, _) => const ChangePinScreen()),
+      GoRoute(path: '/settings/security/password', builder: (_, _) => const ChangePasswordScreen()),
+      GoRoute(path: '/settings/privacy', builder: (_, _) => const PrivacyScreen()),
+      GoRoute(path: '/settings/delete-account', builder: (_, _) => const DeleteAccountScreen()),
+      GoRoute(path: '/settings/hub/:hubId', builder: (_, st) => HubSettingsScreen(hubId: st.pathParameters['hubId']!)),
+      GoRoute(path: '/hub-status/:hubId', builder: (_, st) => HubStatusScreen(hubId: st.pathParameters['hubId']!)),
       GoRoute(
         path: '/settings/camera/:hubId/:cameraId/schedule',
         builder: (_, st) => ScheduleScreen(hubId: st.pathParameters['hubId']!, cameraId: st.pathParameters['cameraId']!),

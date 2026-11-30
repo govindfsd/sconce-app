@@ -10,12 +10,12 @@ import 'package:sconce/core/theme/theme.dart';
 import 'package:sconce/data/auth/auth_service.dart';
 import 'package:sconce/data/models/models.dart';
 import 'package:sconce/data/storage/secure_store.dart';
+import 'package:sconce/features/lock/app_lock.dart';
 import 'package:sconce/features/sharing/sharing_controller.dart';
 import 'package:sconce/l10n/gen/app_localizations.dart';
 
 final testConfig = AppConfig(relayUrl: Uri.parse('http://relay.invalid'), fixedHubs: {}, devAuth: true, useMdns: false, setupUrl: Uri.parse('https://hub.invalid'));
 
-/// The whole app with dev sign-in and a fixed list of hubs (no network).
 /// Invites for the signed-in account, held in memory.
 class MemoryInvites extends MyInvitesController {
   MemoryInvites(this.list);
@@ -39,8 +39,34 @@ class MemoryInvites extends MyInvitesController {
   }
 }
 
-Future<DevAuthService> pumpApp(WidgetTester tester, {List<MyHub> hubs = const [], List<Override> overrides = const [], MemoryInvites? invites}) async {
-  final store = MemorySecureStore();
+/// Fingerprint / face for tests.
+class FakeBiometrics implements Biometrics {
+  FakeBiometrics({this.has = true, this.succeeds = true});
+  bool has, succeeds;
+  int prompts = 0;
+  @override
+  Future<bool> available() async => has;
+  @override
+  Future<bool> authenticate(String reason) async {
+    prompts++;
+    return succeeds;
+  }
+}
+
+/// The whole app with dev sign-in and a fixed list of hubs (no network).
+/// [lockAsked] false shows the "lock the app" screen after signing in, as on a new phone.
+Future<DevAuthService> pumpApp(
+  WidgetTester tester, {
+  List<MyHub> hubs = const [],
+  List<Override> overrides = const [],
+  MemoryInvites? invites,
+  bool lockAsked = true,
+  MemorySecureStore? store,
+  Biometrics? biometrics,
+  bool hubsFromRelay = false,
+}) async {
+  store ??= MemorySecureStore();
+  if (lockAsked) store.data['lock.asked'] = '1';
   final auth = DevAuthService(store);
   await auth.init();
   await tester.pumpWidget(ProviderScope(
@@ -49,11 +75,13 @@ Future<DevAuthService> pumpApp(WidgetTester tester, {List<MyHub> hubs = const []
       secureStoreProvider.overrideWithValue(store),
       authServiceProvider.overrideWithValue(auth),
       installIdProvider.overrideWithValue('test-install'),
-      myHubsProvider.overrideWith((ref) async {
-        final u = await ref.watch(authUserProvider.future);
-        return u == null ? const [] : hubs;
-      }),
+      if (!hubsFromRelay)
+        myHubsProvider.overrideWith((ref) async {
+          final u = await ref.watch(authUserProvider.future);
+          return u == null ? const [] : hubs;
+        }),
       myInvitesProvider.overrideWith(() => invites ?? MemoryInvites([])),
+      biometricsProvider.overrideWithValue(biometrics ?? FakeBiometrics()),
       ...overrides,
     ],
     child: const SconceApp(),

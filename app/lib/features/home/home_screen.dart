@@ -71,6 +71,7 @@ class _HubHome extends ConsumerWidget {
               onMode: (m) => _setMode(context, ref, m),
               onCamera: (cam) => context.push('/live/$hubId/${cam.id}'),
               onAddCamera: () => context.push('/add-camera/$hubId'),
+              onHubStatus: () => context.push('/hub-status/$hubId'),
               header: [for (final inv in ref.watch(myInvitesProvider).value ?? const <Invite>[]) InviteCard(invite: inv)],
             ),
           ),
@@ -108,7 +109,10 @@ class HomeView extends StatelessWidget {
     required this.onCamera,
     required this.onAddCamera,
     this.header = const [],
+    this.onHubStatus,
   });
+
+  final VoidCallback? onHubStatus;
 
   /// Shown above everything else (invites to other homes).
   final List<Widget> header;
@@ -151,7 +155,12 @@ class HomeView extends StatelessWidget {
         if (state.cameras.isNotEmpty && canAdd)
           OutlinedButton.icon(onPressed: onAddCamera, icon: const Icon(Icons.add), label: Text(l.homeAddCamera)),
         const SizedBox(height: 16),
-        HubStatusCard(hub: state.hub, path: state.path),
+        InkWell(
+          key: const Key('hub-card'),
+          borderRadius: BorderRadius.circular(16),
+          onTap: onHubStatus,
+          child: HubStatusCard(hub: state.hub, path: state.path),
+        ),
       ],
     );
   }

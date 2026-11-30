@@ -466,6 +466,7 @@ _MyHub _$MyHubFromJson(Map<String, dynamic> json) => _MyHub(
       ? null
       : DateTime.parse(json['lastSeenAt'] as String),
   certSha256: json['certSha256'] as String? ?? '',
+  notifyHubOffline: json['notifyHubOffline'] as bool? ?? true,
 );
 
 Map<String, dynamic> _$MyHubToJson(_MyHub instance) => <String, dynamic>{
@@ -475,6 +476,7 @@ Map<String, dynamic> _$MyHubToJson(_MyHub instance) => <String, dynamic>{
   'online': instance.online,
   'lastSeenAt': instance.lastSeenAt?.toIso8601String(),
   'certSha256': instance.certSha256,
+  'notifyHubOffline': instance.notifyHubOffline,
 };
 
 _Member _$MemberFromJson(Map<String, dynamic> json) => _Member(

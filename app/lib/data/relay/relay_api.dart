@@ -61,6 +61,32 @@ class RelayApi {
         'phone': ?phone,
         if (emergencyContact != null) 'emergencyContact': emergencyContact.toJson(),
       })));
+  /// Uploads a profile photo (JPEG, at most 1 MB).
+  Future<String> uploadPhoto(List<int> jpeg) async {
+    final req = await _http.openUrl('PUT', _u('/me/photo')).timeout(const Duration(seconds: 15));
+    req.headers.set(HttpHeaders.authorizationHeader, 'Bearer ${await auth.idToken()}');
+    req.headers.contentType = ContentType('image', 'jpeg');
+    req.add(jpeg);
+    final res = await req.close().timeout(const Duration(seconds: 30));
+    final text = await utf8.decodeStream(res);
+    if (res.statusCode != 200) throw ApiError.fromResponse(res.statusCode, text);
+    return (jsonDecode(text) as Map<String, dynamic>)['photoUrl'] as String;
+  }
+
+  Future<void> deletePhoto() => _call('DELETE', '/me/photo');
+
+  /// A profile photo. Photos need sign-in, so they are fetched here rather than by an image widget.
+  Future<List<int>> photo(String url) async {
+    final u = Uri.parse(url);
+    if (u.host != baseUrl.host || u.port != baseUrl.port) throw ApiError(ApiError.badResponse);
+    final req = await _http.getUrl(u);
+    req.headers.set(HttpHeaders.authorizationHeader, 'Bearer ${await auth.idToken()}');
+    final res = await req.close();
+    final bytes = await res.fold<List<int>>(<int>[], (a, b) => a..addAll(b));
+    if (res.statusCode != 200) throw ApiError.fromResponse(res.statusCode, '');
+    return bytes;
+  }
+
   Future<void> registerDevice({required String deviceId, required String fcmToken, required String platform, String appVersion = ''}) =>
       _call('POST', '/me/devices', body: {'deviceId': deviceId, 'fcmToken': fcmToken, 'platform': platform, 'appVersion': appVersion});
   Future<void> removeDevice(String deviceId) => _call('DELETE', '/me/devices/$deviceId');
