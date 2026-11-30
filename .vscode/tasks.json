@@ -10,7 +10,7 @@
       "isBackground": true,
       "problemMatcher": {
         "owner": "go",
-        "pattern": { "regexp": "^__never__$" },
+        "pattern": { "regexp": "^mockhub-error: (.*):(\\d+): (.*)$", "file": 1, "line": 2, "message": 3 },
         "background": { "activesBegin": true, "beginsPattern": "^Sconce mock hub", "endsPattern": "listening on" }
       }
     }
