@@ -1,0 +1,49 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:sconce/app/app.dart';
+import 'package:sconce/app/providers.dart';
+import 'package:sconce/core/theme/theme.dart';
+import 'package:sconce/data/auth/auth_service.dart';
+import 'package:sconce/data/models/models.dart';
+import 'package:sconce/data/storage/secure_store.dart';
+import 'package:sconce/l10n/gen/app_localizations.dart';
+
+final testConfig = AppConfig(relayUrl: Uri.parse('http://relay.invalid'), fixedHubs: {}, devAuth: true, useMdns: false);
+
+/// The whole app with dev sign-in and a fixed list of hubs (no network).
+Future<DevAuthService> pumpApp(WidgetTester tester, {List<MyHub> hubs = const []}) async {
+  final store = MemorySecureStore();
+  final auth = DevAuthService(store);
+  await auth.init();
+  await tester.pumpWidget(ProviderScope(
+    overrides: [
+      appConfigProvider.overrideWithValue(testConfig),
+      secureStoreProvider.overrideWithValue(store),
+      authServiceProvider.overrideWithValue(auth),
+      installIdProvider.overrideWithValue('test-install'),
+      myHubsProvider.overrideWith((ref) async {
+        final u = await ref.watch(authUserProvider.future);
+        return u == null ? const [] : hubs;
+      }),
+    ],
+    child: const SconceApp(),
+  ));
+  await tester.pumpAndSettle();
+  return auth;
+}
+
+/// A single widget inside the app's theme and strings.
+Widget wrap(Widget child, {Brightness brightness = Brightness.light}) => MaterialApp(
+      theme: brightness == Brightness.light ? lightTheme : darkTheme,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(body: child),
+    );
