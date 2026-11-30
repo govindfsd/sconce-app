@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "dev.sconce.sconce"
-    compileSdk = flutter.compileSdkVersion
+    // 37: permission_handler_android is compiled against it. The minimum stays Android 8 (API 26).
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
