@@ -1,0 +1,34 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Android emulator: it reaches this computer as 10.0.2.2, which the app uses by default.
+      "name": "Sconce (emulator + mock)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "app",
+      "program": "lib/main.dart",
+      "preLaunchTask": "mock hub",
+      "toolArgs": ["--dart-define=SETUP_BLUETOOTH=false"]
+    },
+    {
+      // A real phone on the same Wi-Fi as this computer. You are asked for the computer's
+      // address (the mock prints it, e.g. 192.168.1.20).
+      "name": "Sconce (phone + mock)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "app",
+      "program": "lib/main.dart",
+      "preLaunchTask": "mock hub",
+      "toolArgs": [
+        "--dart-define=RELAY_URL=http://${input:pcAddress}:8080",
+        "--dart-define=LOCAL_HUBS=HUB-DEV001=${input:pcAddress}:8443",
+        "--dart-define=SETUP_URL=https://${input:pcAddress}:8443",
+        "--dart-define=SETUP_BLUETOOTH=false"
+      ]
+    }
+  ],
+  "inputs": [
+    { "id": "pcAddress", "type": "promptString", "description": "This computer's Wi-Fi address (the mock prints it)", "default": "192.168.1.20" }
+  ]
+}

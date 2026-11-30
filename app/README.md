@@ -5,6 +5,11 @@ whether that is the mock, a hub on the home network, or a hub through the relay.
 
 ## Run it against the mock hub
 
+**In VS Code:** open the repository folder (not `app/`), pick **Sconce (emulator + mock)** or
+**Sconce (phone + mock)** in Run and Debug, and press F5. It starts the mock hub first.
+
+**From a terminal:**
+
 1. Start the mock (see `../mock_hub/README.md`):
 
    ```bash
@@ -20,7 +25,7 @@ whether that is the mock, a hub on the home network, or a hub through the relay.
    On a **real phone** on the same Wi-Fi, use the computer's LAN address (the mock prints it):
 
    ```bash
-   flutter run --dart-define=RELAY_URL=http://192.168.1.20:8080 --dart-define=LOCAL_HUBS=HUB-DEV001=192.168.1.20:8443
+   flutter run --dart-define=RELAY_URL=http://192.168.1.20:8080 --dart-define=LOCAL_HUBS=HUB-DEV001=192.168.1.20:8443 --dart-define=SETUP_URL=https://192.168.1.20:8443
    ```
 
    Leave out `LOCAL_HUBS` to let the app find the hub by mDNS, or set it to nothing to force the relay path.
