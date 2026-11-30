@@ -11,6 +11,8 @@ import '../../core/widgets/state_views.dart';
 import '../../data/hub/hub_connection.dart';
 import '../../data/models/models.dart' hide Clip;
 import '../../l10n/gen/app_localizations.dart';
+import '../sharing/people_screen.dart' show InviteCard;
+import '../sharing/sharing_controller.dart';
 import 'home_controller.dart';
 
 /// Picks the hub and shows its home. With no hub yet, offers to add one.
@@ -25,16 +27,24 @@ class HomeScreen extends ConsumerWidget {
       loading: () => const Scaffold(body: LoadingView()),
       error: (e, _) => Scaffold(body: ErrorView(error: e, onRetry: () => ref.invalidate(myHubsProvider))),
       data: (list) {
+        final invites = ref.watch(myInvitesProvider).value ?? const [];
         if (list.isEmpty) {
+          final empty = EmptyView(
+            icon: Icons.router_outlined,
+            title: l.homeEmptyTitle,
+            body: l.homeEmptyBody,
+            action: l.homeAddHub,
+            onAction: () => context.push('/add-hub'),
+          );
           return Scaffold(
             appBar: AppBar(title: Text(l.appName)),
-            body: EmptyView(
-              icon: Icons.router_outlined,
-              title: l.homeEmptyTitle,
-              body: l.homeEmptyBody,
-              action: l.homeAddHub,
-              onAction: () => context.push('/add-hub'),
-            ),
+            body: invites.isEmpty
+                ? empty
+                : ListView(padding: const EdgeInsets.all(16), children: [
+                    // Invited family members see their invite first.
+                    for (final inv in invites) Padding(padding: const EdgeInsets.only(bottom: 12), child: InviteCard(invite: inv)),
+                    empty,
+                  ]),
           );
         }
         return _HubHome(hubId: list.first.hubId, title: list.first.name);
@@ -61,6 +71,7 @@ class _HubHome extends ConsumerWidget {
               onMode: (m) => _setMode(context, ref, m),
               onCamera: (cam) => context.push('/live/$hubId/${cam.id}'),
               onAddCamera: () => context.push('/add-camera/$hubId'),
+              header: [for (final inv in ref.watch(myInvitesProvider).value ?? const <Invite>[]) InviteCard(invite: inv)],
             ),
           ),
         AsyncError(:final error) => ErrorView(error: error, onRetry: () => ref.invalidate(homeProvider(hubId))),
@@ -96,7 +107,11 @@ class HomeView extends StatelessWidget {
     required this.onMode,
     required this.onCamera,
     required this.onAddCamera,
+    this.header = const [],
   });
+
+  /// Shown above everything else (invites to other homes).
+  final List<Widget> header;
 
   final HomeState state;
   final Uint8List? Function(Camera) snapshot;
@@ -112,6 +127,7 @@ class HomeView extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       physics: const AlwaysScrollableScrollPhysics(),
       children: [
+        for (final h in header) Padding(padding: const EdgeInsets.only(bottom: 12), child: h),
         ModeSelector(mode: state.hub.mode, enabled: state.canChangeMode, onChanged: onMode),
         const SizedBox(height: 16),
         if (state.cameras.isEmpty)

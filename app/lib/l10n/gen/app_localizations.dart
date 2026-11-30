@@ -2175,6 +2175,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a camera first.'**
   String get modesNoCameras;
+
+  /// No description provided for @settingsPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get settingsPeople;
+
+  /// No description provided for @settingsPeopleSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see this home'**
+  String get settingsPeopleSub;
+
+  /// No description provided for @peopleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get peopleTitle;
+
+  /// No description provided for @peopleIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone here can watch the cameras and get alerts.'**
+  String get peopleIntro;
+
+  /// No description provided for @peopleYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String peopleYou(String name);
+
+  /// No description provided for @roleOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get roleOwner;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleAdmin;
+
+  /// No description provided for @roleViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewer'**
+  String get roleViewer;
+
+  /// No description provided for @roleAdminHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Can watch, get alerts and change settings'**
+  String get roleAdminHint;
+
+  /// No description provided for @roleViewerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Can watch and get alerts'**
+  String get roleViewerHint;
+
+  /// No description provided for @peopleInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get peopleInvited;
+
+  /// No description provided for @peopleInvitedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited · link works until {date}'**
+  String peopleInvitedUntil(String date);
+
+  /// No description provided for @peopleInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone'**
+  String get peopleInvite;
+
+  /// No description provided for @peopleMakeAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Make admin'**
+  String get peopleMakeAdmin;
+
+  /// No description provided for @peopleMakeViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Make viewer'**
+  String get peopleMakeViewer;
+
+  /// No description provided for @peopleRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from this home'**
+  String get peopleRemove;
+
+  /// No description provided for @peopleRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String peopleRemoveTitle(String name);
+
+  /// No description provided for @peopleRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They stop seeing the cameras and getting alerts straight away.'**
+  String get peopleRemoveBody;
+
+  /// No description provided for @peopleRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} no longer has access'**
+  String peopleRemoved(String name);
+
+  /// No description provided for @peopleLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this home'**
+  String get peopleLeave;
+
+  /// No description provided for @peopleLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {home}?'**
+  String peopleLeaveTitle(String home);
+
+  /// No description provided for @peopleLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You stop seeing the cameras and getting alerts. Someone will need to invite you again.'**
+  String get peopleLeaveBody;
+
+  /// No description provided for @peopleCancelInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invite'**
+  String get peopleCancelInvite;
+
+  /// No description provided for @peopleShareAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Share link again'**
+  String get peopleShareAgain;
+
+  /// No description provided for @inviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone'**
+  String get inviteTitle;
+
+  /// No description provided for @inviteEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Their email'**
+  String get inviteEmail;
+
+  /// No description provided for @inviteEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They must sign in with this email to join.'**
+  String get inviteEmailHint;
+
+  /// No description provided for @inviteRole.
+  ///
+  /// In en, this message translates to:
+  /// **'What can they do?'**
+  String get inviteRole;
+
+  /// No description provided for @inviteShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share invite'**
+  String get inviteShare;
+
+  /// No description provided for @inviteHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens WhatsApp, SMS or email on your phone with a link to join.'**
+  String get inviteHow;
+
+  /// No description provided for @inviteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you to see the cameras at {home} on Sconce. Install the app, sign in with {email}, then open this link: {link}'**
+  String inviteMessage(String name, String home, String email, String link);
+
+  /// No description provided for @inviteAlreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is already in your home.'**
+  String get inviteAlreadyMember;
+
+  /// No description provided for @inviteTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many invites today. Try again tomorrow.'**
+  String get inviteTooMany;
+
+  /// No description provided for @inviteCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite created. Share the link with them.'**
+  String get inviteCreated;
+
+  /// No description provided for @invitedCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you to {home}'**
+  String invitedCardTitle(String name, String home);
+
+  /// No description provided for @invitedCardBodyViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be able to watch the cameras and get alerts.'**
+  String get invitedCardBodyViewer;
+
+  /// No description provided for @invitedCardBodyAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be able to watch, get alerts and change settings.'**
+  String get invitedCardBodyAdmin;
+
+  /// No description provided for @invitedJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get invitedJoin;
+
+  /// No description provided for @invitedDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get invitedDecline;
+
+  /// No description provided for @invitedJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined {home}'**
+  String invitedJoined(String home);
+
+  /// No description provided for @invitedWrongEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite is for a different email address. Sign in with the email it was sent to.'**
+  String get invitedWrongEmail;
+
+  /// No description provided for @invitedOpenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening your invite'**
+  String get invitedOpenTitle;
+
+  /// No description provided for @invitedNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite has expired or was cancelled. Ask for a new one.'**
+  String get invitedNotFound;
+
+  /// No description provided for @lostAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'You no longer have access to this home.'**
+  String get lostAccess;
 }
 
 class _AppLocalizationsDelegate

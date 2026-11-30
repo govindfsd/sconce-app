@@ -54,6 +54,14 @@ class SettingsScreen extends ConsumerWidget {
                   onTap: () => context.push('/settings/notifications/$hubId'),
                 ),
                 ListTile(
+                  key: const Key('settings-people'),
+                  leading: const Icon(Icons.group_outlined),
+                  title: Text(l.settingsPeople),
+                  subtitle: Text(l.settingsPeopleSub),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/settings/people/$hubId'),
+                ),
+                ListTile(
                   key: const Key('settings-modes'),
                   leading: const Icon(Icons.tune),
                   title: Text(l.settingsModes),

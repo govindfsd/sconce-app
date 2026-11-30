@@ -1157,4 +1157,160 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modesNoCameras => 'Add a camera first.';
+
+  @override
+  String get settingsPeople => 'People';
+
+  @override
+  String get settingsPeopleSub => 'Who can see this home';
+
+  @override
+  String get peopleTitle => 'People';
+
+  @override
+  String get peopleIntro =>
+      'Everyone here can watch the cameras and get alerts.';
+
+  @override
+  String peopleYou(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String get roleOwner => 'Owner';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get roleViewer => 'Viewer';
+
+  @override
+  String get roleAdminHint => 'Can watch, get alerts and change settings';
+
+  @override
+  String get roleViewerHint => 'Can watch and get alerts';
+
+  @override
+  String get peopleInvited => 'Invited';
+
+  @override
+  String peopleInvitedUntil(String date) {
+    return 'Invited · link works until $date';
+  }
+
+  @override
+  String get peopleInvite => 'Invite someone';
+
+  @override
+  String get peopleMakeAdmin => 'Make admin';
+
+  @override
+  String get peopleMakeViewer => 'Make viewer';
+
+  @override
+  String get peopleRemove => 'Remove from this home';
+
+  @override
+  String peopleRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get peopleRemoveBody =>
+      'They stop seeing the cameras and getting alerts straight away.';
+
+  @override
+  String peopleRemoved(String name) {
+    return '$name no longer has access';
+  }
+
+  @override
+  String get peopleLeave => 'Leave this home';
+
+  @override
+  String peopleLeaveTitle(String home) {
+    return 'Leave $home?';
+  }
+
+  @override
+  String get peopleLeaveBody =>
+      'You stop seeing the cameras and getting alerts. Someone will need to invite you again.';
+
+  @override
+  String get peopleCancelInvite => 'Cancel invite';
+
+  @override
+  String get peopleShareAgain => 'Share link again';
+
+  @override
+  String get inviteTitle => 'Invite someone';
+
+  @override
+  String get inviteEmail => 'Their email';
+
+  @override
+  String get inviteEmailHint => 'They must sign in with this email to join.';
+
+  @override
+  String get inviteRole => 'What can they do?';
+
+  @override
+  String get inviteShare => 'Share invite';
+
+  @override
+  String get inviteHow =>
+      'Opens WhatsApp, SMS or email on your phone with a link to join.';
+
+  @override
+  String inviteMessage(String name, String home, String email, String link) {
+    return '$name invited you to see the cameras at $home on Sconce. Install the app, sign in with $email, then open this link: $link';
+  }
+
+  @override
+  String get inviteAlreadyMember => 'This person is already in your home.';
+
+  @override
+  String get inviteTooMany => 'Too many invites today. Try again tomorrow.';
+
+  @override
+  String get inviteCreated => 'Invite created. Share the link with them.';
+
+  @override
+  String invitedCardTitle(String name, String home) {
+    return '$name invited you to $home';
+  }
+
+  @override
+  String get invitedCardBodyViewer =>
+      'You will be able to watch the cameras and get alerts.';
+
+  @override
+  String get invitedCardBodyAdmin =>
+      'You will be able to watch, get alerts and change settings.';
+
+  @override
+  String get invitedJoin => 'Join';
+
+  @override
+  String get invitedDecline => 'Decline';
+
+  @override
+  String invitedJoined(String home) {
+    return 'You joined $home';
+  }
+
+  @override
+  String get invitedWrongEmail =>
+      'This invite is for a different email address. Sign in with the email it was sent to.';
+
+  @override
+  String get invitedOpenTitle => 'Opening your invite';
+
+  @override
+  String get invitedNotFound =>
+      'This invite has expired or was cancelled. Ask for a new one.';
+
+  @override
+  String get lostAccess => 'You no longer have access to this home.';
 }

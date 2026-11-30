@@ -508,5 +508,117 @@
   "modesAwayHint": "When everyone is out.",
   "modesNightHint": "When everyone is asleep.",
   "modesNow": "Now",
-  "modesNoCameras": "Add a camera first."
+  "modesNoCameras": "Add a camera first.",
+  "settingsPeople": "People",
+  "settingsPeopleSub": "Who can see this home",
+  "peopleTitle": "People",
+  "peopleIntro": "Everyone here can watch the cameras and get alerts.",
+  "peopleYou": "{name} (you)",
+  "@peopleYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roleOwner": "Owner",
+  "roleAdmin": "Admin",
+  "roleViewer": "Viewer",
+  "roleAdminHint": "Can watch, get alerts and change settings",
+  "roleViewerHint": "Can watch and get alerts",
+  "peopleInvited": "Invited",
+  "peopleInvitedUntil": "Invited · link works until {date}",
+  "@peopleInvitedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleInvite": "Invite someone",
+  "peopleMakeAdmin": "Make admin",
+  "peopleMakeViewer": "Make viewer",
+  "peopleRemove": "Remove from this home",
+  "peopleRemoveTitle": "Remove {name}?",
+  "@peopleRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleRemoveBody": "They stop seeing the cameras and getting alerts straight away.",
+  "peopleRemoved": "{name} no longer has access",
+  "@peopleRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleLeave": "Leave this home",
+  "peopleLeaveTitle": "Leave {home}?",
+  "@peopleLeaveTitle": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleLeaveBody": "You stop seeing the cameras and getting alerts. Someone will need to invite you again.",
+  "peopleCancelInvite": "Cancel invite",
+  "peopleShareAgain": "Share link again",
+  "inviteTitle": "Invite someone",
+  "inviteEmail": "Their email",
+  "inviteEmailHint": "They must sign in with this email to join.",
+  "inviteRole": "What can they do?",
+  "inviteShare": "Share invite",
+  "inviteHow": "Opens WhatsApp, SMS or email on your phone with a link to join.",
+  "inviteMessage": "{name} invited you to see the cameras at {home} on Sconce. Install the app, sign in with {email}, then open this link: {link}",
+  "@inviteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "home": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteAlreadyMember": "This person is already in your home.",
+  "inviteTooMany": "Too many invites today. Try again tomorrow.",
+  "inviteCreated": "Invite created. Share the link with them.",
+  "invitedCardTitle": "{name} invited you to {home}",
+  "@invitedCardTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "home": {
+        "type": "String"
+      }
+    }
+  },
+  "invitedCardBodyViewer": "You will be able to watch the cameras and get alerts.",
+  "invitedCardBodyAdmin": "You will be able to watch, get alerts and change settings.",
+  "invitedJoin": "Join",
+  "invitedDecline": "Decline",
+  "invitedJoined": "You joined {home}",
+  "@invitedJoined": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      }
+    }
+  },
+  "invitedWrongEmail": "This invite is for a different email address. Sign in with the email it was sent to.",
+  "invitedOpenTitle": "Opening your invite",
+  "invitedNotFound": "This invite has expired or was cancelled. Ask for a new one.",
+  "lostAccess": "You no longer have access to this home."
 }

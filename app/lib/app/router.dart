@@ -15,6 +15,7 @@ import '../features/onboarding/camera_setup_screen.dart';
 import '../features/onboarding/hub_setup_screen.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/sharing/people_screen.dart';
 import 'providers.dart';
 
 /// Bridges the sign-in stream to go_router so redirects re-run when it changes.
@@ -34,6 +35,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final user = ref.read(authUserProvider).value;
       final here = state.matchedLocation;
+      // An invite link is remembered even before signing in.
+      if (here.startsWith('/i/')) return null;
       if (user == null) return publicPaths.contains(here) ? null : '/welcome';
       if (!user.emailVerified) return here == '/verify' ? null : '/verify';
       if (publicPaths.contains(here) || here == '/verify') return '/home';
@@ -54,6 +57,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(path: '/settings/notifications/:hubId', builder: (_, st) => NotificationSettingsScreen(hubId: st.pathParameters['hubId']!)),
+      GoRoute(path: '/settings/people/:hubId', builder: (_, st) => PeopleScreen(hubId: st.pathParameters['hubId']!)),
+      GoRoute(path: '/settings/people/:hubId/invite', builder: (_, st) => InviteScreen(hubId: st.pathParameters['hubId']!)),
+      GoRoute(path: '/i/:inviteId', builder: (_, st) => InviteLinkScreen(link: st.uri)),
       GoRoute(path: '/settings/modes/:hubId', builder: (_, st) => ModesScreen(hubId: st.pathParameters['hubId']!)),
       GoRoute(
         path: '/settings/camera/:hubId/:cameraId',

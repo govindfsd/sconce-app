@@ -64,10 +64,14 @@ flutter test
   arriving live, important, delete, clip playback through the gateway with seeking, storage.
 * `test/data/alerts_mock_test.dart`: every alert setting changed through the app's controllers
   changes which pushes the mock sends (types, quiet hours, camera off, schedule, snooze, modes).
+* `test/data/sharing_mock_test.dart`: two real accounts against the mock: invite by link, accept
+  (pinning the hub from the link), someone else cannot use the invite, viewer limits, make admin,
+  removal ending the person's live connection within seconds, leaving, cancelling an invite.
 * `test/data/alert_status_test.dart`: the "alerts right now?" reason and schedule presets.
 * `test/features/`: widget tests for sign-in, home, hub and camera onboarding, live view, events
   (timeline, filters, event screen for owner and viewer, storage), and alert settings
-  (notifications, quiet hours, camera alerts, schedule editor, modes, viewer, sign out).
+  (notifications, quiet hours, camera alerts, schedule editor, modes, viewer, sign out), and
+  sharing (people, invite and share link, make admin, remove, viewer leaving, joining from home).
 
 ## Layout
 
@@ -115,6 +119,15 @@ hub token. While an event is open the app runs a small server on `127.0.0.1` (`C
 random secret in the path; it forwards each request, including Range for seeking, through the
 pinned hub connection. Download and Share fetch the clip the same way into a temporary file.
 
+## Invite links
+
+An invite is shared through the phone's share sheet as `https://<relay>/i/<inviteId>#fp=<hub fingerprint>`.
+The part after `#` never reaches a server, so an invited phone that opens the link pins the hub
+certificate it got from the inviting phone. Opening the link straight into the app needs a domain
+with App Links / Universal Links set up (not done: it needs the domain and the app identifiers).
+Until then the invited person signs in with the invited email, the invite shows on their home
+screen, and the app trusts the relay's copy of the fingerprint on first use (contract open item 6).
+
 ## Not tried on real hardware yet
 
 * **WebRTC live view** (`features/live/webrtc_source.dart`): the hub side is tested in Go with a real
@@ -128,4 +141,4 @@ pinned hub connection. Download and Share fetch the clip the same way into a tem
 
 ## Not done yet
 
-Sharing, profile and the rest of settings, app lock, Firebase sign-in and push (including opening an event from a notification), two-way talk (Phase 2).
+Profile, security, privacy and delete account in settings, app lock, Firebase sign-in and push (including opening an event from a notification), two-way talk (Phase 2).

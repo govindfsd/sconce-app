@@ -10,12 +10,36 @@ import 'package:sconce/core/theme/theme.dart';
 import 'package:sconce/data/auth/auth_service.dart';
 import 'package:sconce/data/models/models.dart';
 import 'package:sconce/data/storage/secure_store.dart';
+import 'package:sconce/features/sharing/sharing_controller.dart';
 import 'package:sconce/l10n/gen/app_localizations.dart';
 
 final testConfig = AppConfig(relayUrl: Uri.parse('http://relay.invalid'), fixedHubs: {}, devAuth: true, useMdns: false, setupUrl: Uri.parse('https://hub.invalid'));
 
 /// The whole app with dev sign-in and a fixed list of hubs (no network).
-Future<DevAuthService> pumpApp(WidgetTester tester, {List<MyHub> hubs = const [], List<Override> overrides = const []}) async {
+/// Invites for the signed-in account, held in memory.
+class MemoryInvites extends MyInvitesController {
+  MemoryInvites(this.list);
+  final List<Invite> list;
+  final accepted = <String>[];
+  @override
+  Future<List<Invite>> build() async => List.of(list);
+  @override
+  Future<MyHub> accept(String inviteId) async {
+    accepted.add(inviteId);
+    final inv = list.firstWhere((i) => i.id == inviteId);
+    list.remove(inv);
+    ref.invalidateSelf();
+    return MyHub(hubId: inv.hubId, name: inv.hubName, role: inv.role);
+  }
+
+  @override
+  Future<void> decline(String inviteId) async {
+    list.removeWhere((i) => i.id == inviteId);
+    ref.invalidateSelf();
+  }
+}
+
+Future<DevAuthService> pumpApp(WidgetTester tester, {List<MyHub> hubs = const [], List<Override> overrides = const [], MemoryInvites? invites}) async {
   final store = MemorySecureStore();
   final auth = DevAuthService(store);
   await auth.init();
@@ -29,6 +53,7 @@ Future<DevAuthService> pumpApp(WidgetTester tester, {List<MyHub> hubs = const []
         final u = await ref.watch(authUserProvider.future);
         return u == null ? const [] : hubs;
       }),
+      myInvitesProvider.overrideWith(() => invites ?? MemoryInvites([])),
       ...overrides,
     ],
     child: const SconceApp(),
