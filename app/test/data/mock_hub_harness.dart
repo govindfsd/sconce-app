@@ -4,6 +4,13 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:sconce/data/auth/auth_service.dart';
+import 'package:sconce/data/hub/hub_client.dart';
+import 'package:sconce/data/hub/hub_connection.dart';
+import 'package:sconce/data/relay/relay_api.dart';
+import 'package:sconce/data/setup/setup_client.dart';
+import 'package:sconce/data/storage/secure_store.dart';
+
 class MockHub {
   MockHub._(this._proc, this.hubPort, this.relayPort, this.debugPort, this._dir);
 
@@ -98,5 +105,48 @@ class MockHub {
     try {
       await _dir.delete(recursive: true);
     } catch (_) {}
+  }
+}
+
+/// A claimed hub with one online camera, ready for feature tests.
+class ClaimedHub {
+  ClaimedHub(this.auth, this.store, this.hubId, this.pin, this.cameraId);
+  final DevAuthService auth;
+  final MemorySecureStore store;
+  final String hubId, pin, cameraId;
+}
+
+extension MockHubSetup on MockHub {
+  Future<ClaimedHub> claimWithCamera({String email = 'owner@example.com'}) async {
+    final st = await state();
+    final store = MemorySecureStore();
+    final auth = DevAuthService(store);
+    await auth.init();
+    await auth.signUp(email: email, password: 'password1', displayName: 'Owner');
+    final relay = RelayApi(baseUrl: this.relay, auth: auth);
+    final qr = HubQr.parse(st['qr'] as String)!;
+    final t = HttpSetupTransport(hubBase);
+    final s = SetupSession(qr, t);
+    await s.handshake();
+    await s.sendWifi(ssid: 'Kumar Home', password: 'correct-horse');
+    final done = await s.watch(every: const Duration(milliseconds: 50)).last;
+    await t.close();
+    await relay.claim(hubId: qr.hubId, claimCode: qr.claimCode, setupNonce: done.setupNonce!, name: 'Home');
+    await store.write('pin.${qr.hubId}', s.certSha256!);
+    final client = HubClient(
+      hubId: qr.hubId,
+      pin: s.certSha256!,
+      tokens: HubTokens(relay, sid: 'setup'),
+      connector: HubConnector(relayBase: this.relay, auth: auth, discovery: FixedDiscovery({qr.hubId: LocalAddress('127.0.0.1', hubPort)})),
+    );
+    final camQr = CameraQr.parse(((st['factoryCameras'] as List).first as Map)['qr'] as String)!;
+    await client.adopt(cameraId: camQr.cameraId, adoptionKey: camQr.adoptionKey, name: 'Front door', place: 'front_door');
+    for (var i = 0; i < 100; i++) {
+      if ((await client.camera(camQr.cameraId)).online) break;
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    }
+    await client.close();
+    relay.close();
+    return ClaimedHub(auth, store, qr.hubId, s.certSha256!, camQr.cameraId);
   }
 }

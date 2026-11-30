@@ -590,4 +590,83 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get liveFailed => 'The video did not start.';
+
+  @override
+  String get liveReconnecting => 'Reconnecting…';
+
+  @override
+  String get livePaused => 'Paused';
+
+  @override
+  String get liveSnapshot => 'Snapshot';
+
+  @override
+  String get liveRecord => 'Record 15 s';
+
+  @override
+  String get liveRecording => 'Recording…';
+
+  @override
+  String get liveFullScreen => 'Full screen';
+
+  @override
+  String get liveExitFullScreen => 'Exit full screen';
+
+  @override
+  String get liveSaved => 'Saved to your photos';
+
+  @override
+  String get liveSaveDenied =>
+      'Sconce cannot save to your photos. Allow it in your phone\'s settings.';
+
+  @override
+  String get liveClipSaved => 'Clip saved to your photos';
+
+  @override
+  String get liveBusy =>
+      'Two live views are already open. Try again in a moment.';
+
+  @override
+  String get liveCameraOffline => 'This camera is offline. Check it has power.';
+
+  @override
+  String get liveQuality => 'Picture quality';
+
+  @override
+  String get liveQualityLow => 'Low';
+
+  @override
+  String get liveQualityMedium => 'Medium';
+
+  @override
+  String get liveQualityHigh => 'High';
+
+  @override
+  String liveQualityPerMinute(String quality, String mb) {
+    return '$quality · about $mb MB a minute';
+  }
+
+  @override
+  String get liveQualityNote =>
+      'On mobile data we start at Low. Your choice is remembered for Wi-Fi and mobile data separately.';
+
+  @override
+  String liveMobileData(String mb) {
+    return 'On mobile data · about $mb MB a minute';
+  }
+
+  @override
+  String liveDataUsed(String mb) {
+    return '$mb MB used while watching';
+  }
+
+  @override
+  String get liveSnapshotsOnly =>
+      'Slow connection: showing a new picture every 2 seconds.';
+
+  @override
+  String get liveTryFullVideo => 'Try video again';
+
+  @override
+  String get liveSlow => 'Slow connection';
 }

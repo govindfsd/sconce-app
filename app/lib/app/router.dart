@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/account/auth_screens.dart';
 import '../features/home/home_screen.dart';
+import '../features/live/live_screen.dart';
 import '../features/onboarding/camera_setup_screen.dart';
 import '../features/onboarding/hub_setup_screen.dart';
 import 'providers.dart';
@@ -39,19 +40,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/home', builder: (_, _) => const HomeScreen()),
       GoRoute(path: '/add-hub', builder: (_, _) => const HubSetupScreen()),
       GoRoute(path: '/add-camera/:hubId', builder: (_, st) => CameraSetupScreen(hubId: st.pathParameters['hubId']!)),
-      // Built next: live view.
-      GoRoute(path: '/live/:hubId/:cameraId', builder: (_, _) => const _NotBuiltYet('Live view')),
+      GoRoute(path: '/live/:hubId/:cameraId', builder: (_, st) => LiveScreen(hubId: st.pathParameters['hubId']!, cameraId: st.pathParameters['cameraId']!)),
     ],
   );
 });
-
-/// Development placeholder for screens that are not built yet. Not shipped.
-class _NotBuiltYet extends StatelessWidget {
-  const _NotBuiltYet(this.name);
-  final String name;
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(name)),
-        body: const Center(child: Padding(padding: EdgeInsets.all(24), child: Text('This screen is being built.'))),
-      );
-}

@@ -234,5 +234,52 @@
   "camGoHome": "Go to home",
   "liveVideo": "Live video",
   "liveConnecting": "Connecting to the camera…",
-  "liveFailed": "The video did not start."
+  "liveFailed": "The video did not start.",
+  "liveReconnecting": "Reconnecting…",
+  "livePaused": "Paused",
+  "liveSnapshot": "Snapshot",
+  "liveRecord": "Record 15 s",
+  "liveRecording": "Recording…",
+  "liveFullScreen": "Full screen",
+  "liveExitFullScreen": "Exit full screen",
+  "liveSaved": "Saved to your photos",
+  "liveSaveDenied": "Sconce cannot save to your photos. Allow it in your phone's settings.",
+  "liveClipSaved": "Clip saved to your photos",
+  "liveBusy": "Two live views are already open. Try again in a moment.",
+  "liveCameraOffline": "This camera is offline. Check it has power.",
+  "liveQuality": "Picture quality",
+  "liveQualityLow": "Low",
+  "liveQualityMedium": "Medium",
+  "liveQualityHigh": "High",
+  "liveQualityPerMinute": "{quality} · about {mb} MB a minute",
+  "@liveQualityPerMinute": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      },
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "liveQualityNote": "On mobile data we start at Low. Your choice is remembered for Wi-Fi and mobile data separately.",
+  "liveMobileData": "On mobile data · about {mb} MB a minute",
+  "@liveMobileData": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "liveDataUsed": "{mb} MB used while watching",
+  "@liveDataUsed": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "liveSnapshotsOnly": "Slow connection: showing a new picture every 2 seconds.",
+  "liveTryFullVideo": "Try video again",
+  "liveSlow": "Slow connection"
 }

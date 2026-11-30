@@ -57,7 +57,10 @@ flutter test
   mock: temporary Wi-Fi, wrong then right password, claim, naming, camera adoption, MJPEG frames
   for aiming, notification permission and push registration.
 * `test/data/mjpeg_ble_test.dart`: MJPEG parsing and the Bluetooth setup frame format.
-* `test/features/`: widget tests for sign-in, home, and hub and camera onboarding.
+* `test/data/live_mock_test.dart`: live view against the mock: first picture in under 3 s at home,
+  quality and data meter, snapshot and clip saved, pause, stream stopped on leaving, Low on mobile
+  data, WebRTC failure falling back to pictures, two-views limit, camera going offline.
+* `test/features/`: widget tests for sign-in, home, hub and camera onboarding, and live view.
 
 ## Layout
 
@@ -88,8 +91,20 @@ becomes one relay tunnel, and the app's own TLS runs through it to the hub. Both
 an `HttpClient` that trusts only the hub's pinned certificate, so the relay sees only
 encrypted bytes. Screens never see any of this.
 
+## How live view works
+
+At home the app plays the hub's MJPEG stream directly. Through the relay it uses WebRTC (the hub
+turns the camera's MJPEG into H.264); if WebRTC does not connect within 10 s it falls back to a new
+picture every 2 s and says so. The stream stops when the screen closes or the app goes to the
+background, and the hub also stops it after 15 s without a heartbeat, so SIM data is never wasted.
+On mobile data it starts at Low and shows MB a minute and MB used. A stalled stream keeps the last
+picture with "Reconnecting…" and reconnects by itself. "Record 15 s" asks the hub to record a clip,
+then downloads it and saves it to the phone with the snapshot button's photos.
+
 ## Not tried on real hardware yet
 
+* **WebRTC live view** (`features/live/webrtc_source.dart`): the hub side is tested in Go with a real
+  WebRTC client; the phone side needs a device build.
 * **Bluetooth hub setup** (`data/setup/ble_setup_transport.dart`): the frame format and encryption
   are tested; the Bluetooth link itself needs a hub image with Bluetooth.
 * **Joining the hub's temporary Wi-Fi** (`PlatformTempWifi`): needs a phone, and on iOS the Hotspot
@@ -99,4 +114,4 @@ encrypted bytes. Screens never see any of this.
 
 ## Not done yet
 
-Live view screen, events, alert settings, sharing, settings, app lock, Firebase sign-in and push.
+Events, alert settings, sharing, settings, app lock, Firebase sign-in and push, two-way talk (Phase 2).

@@ -1149,6 +1149,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The video did not start.'**
   String get liveFailed;
+
+  /// No description provided for @liveReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting…'**
+  String get liveReconnecting;
+
+  /// No description provided for @livePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get livePaused;
+
+  /// No description provided for @liveSnapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Snapshot'**
+  String get liveSnapshot;
+
+  /// No description provided for @liveRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record 15 s'**
+  String get liveRecord;
+
+  /// No description provided for @liveRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording…'**
+  String get liveRecording;
+
+  /// No description provided for @liveFullScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get liveFullScreen;
+
+  /// No description provided for @liveExitFullScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit full screen'**
+  String get liveExitFullScreen;
+
+  /// No description provided for @liveSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your photos'**
+  String get liveSaved;
+
+  /// No description provided for @liveSaveDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Sconce cannot save to your photos. Allow it in your phone\'s settings.'**
+  String get liveSaveDenied;
+
+  /// No description provided for @liveClipSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Clip saved to your photos'**
+  String get liveClipSaved;
+
+  /// No description provided for @liveBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Two live views are already open. Try again in a moment.'**
+  String get liveBusy;
+
+  /// No description provided for @liveCameraOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'This camera is offline. Check it has power.'**
+  String get liveCameraOffline;
+
+  /// No description provided for @liveQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture quality'**
+  String get liveQuality;
+
+  /// No description provided for @liveQualityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get liveQualityLow;
+
+  /// No description provided for @liveQualityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get liveQualityMedium;
+
+  /// No description provided for @liveQualityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get liveQualityHigh;
+
+  /// No description provided for @liveQualityPerMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'{quality} · about {mb} MB a minute'**
+  String liveQualityPerMinute(String quality, String mb);
+
+  /// No description provided for @liveQualityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'On mobile data we start at Low. Your choice is remembered for Wi-Fi and mobile data separately.'**
+  String get liveQualityNote;
+
+  /// No description provided for @liveMobileData.
+  ///
+  /// In en, this message translates to:
+  /// **'On mobile data · about {mb} MB a minute'**
+  String liveMobileData(String mb);
+
+  /// No description provided for @liveDataUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{mb} MB used while watching'**
+  String liveDataUsed(String mb);
+
+  /// No description provided for @liveSnapshotsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow connection: showing a new picture every 2 seconds.'**
+  String get liveSnapshotsOnly;
+
+  /// No description provided for @liveTryFullVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Try video again'**
+  String get liveTryFullVideo;
+
+  /// No description provided for @liveSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow connection'**
+  String get liveSlow;
 }
 
 class _AppLocalizationsDelegate

@@ -8,6 +8,8 @@
 	<array>
 		<string>_sconce._tcp</string>
 	</array>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>To save snapshots and clips from your cameras to your photos.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>To scan the code on your hub or camera.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
