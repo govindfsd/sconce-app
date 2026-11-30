@@ -7,6 +7,7 @@ import '../core/theme/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../features/lock/app_lock.dart';
 import '../features/lock/lock_screens.dart';
+import '../features/notifications/notice_banner.dart';
 import 'router.dart';
 
 class SconceApp extends ConsumerStatefulWidget {
@@ -40,6 +41,8 @@ class _SconceAppState extends ConsumerState<SconceApp> {
       // The lock covers whatever screen is underneath, so the person lands where they were going.
       builder: (context, child) => Stack(children: [
         ?child,
+        // Alerts show over every screen, but never over the lock.
+        if (!locked) const Positioned(top: 0, left: 0, right: 0, child: NoticeBanner()),
         if (locked) const Positioned.fill(child: LockScreen()),
       ]),
       debugShowCheckedModeBanner: false,

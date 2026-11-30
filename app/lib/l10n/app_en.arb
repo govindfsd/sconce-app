@@ -795,5 +795,38 @@
   "deleteConfirmPassword": "Enter your password to confirm.",
   "deleteButton": "Delete everything",
   "deleteNeedsGoogle": "Sign in again with Google, then delete your account.",
-  "deleteDone": "Your account was deleted."
+  "deleteDone": "Your account was deleted.",
+  "noticeTitle": "{camera} · {what}",
+  "@noticeTitle": {
+    "placeholders": {
+      "camera": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeAt": "at {time}",
+  "@noticeAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeViewLive": "View live",
+  "noticeSnooze": "Snooze 30 min",
+  "noticeSnoozed": "{camera} snoozed for 30 minutes",
+  "@noticeSnoozed": {
+    "placeholders": {
+      "camera": {
+        "type": "String"
+      }
+    }
+  },
+  "noticeHubOffline": "Your hub is offline",
+  "noticeHubOfflineBody": "Check it has power and internet.",
+  "noticeHubOnline": "Your hub is back online",
+  "noticeDismiss": "Dismiss"
 }

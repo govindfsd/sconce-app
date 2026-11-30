@@ -10,6 +10,7 @@ import '../../data/errors.dart';
 import '../../data/hub/hub_client.dart';
 import '../../data/models/models.dart';
 import '../../data/setup/setup_client.dart';
+import '../notifications/push.dart';
 import 'onboarding_providers.dart';
 import 'setup_platform.dart';
 
@@ -212,12 +213,12 @@ class CameraSetupController extends Notifier<CameraSetupState> {
     _s = state.copy(step: CameraStep.done);
   }
 
-  /// Registers this phone for pushes. Development: a `dev-` token, delivered by the mock's
-  /// push stream. Firebase replaces this with the real FCM token.
+  /// Registers this phone for pushes, right after notifications were allowed (the app also
+  /// registers at every start). The token comes from the push receiver: FCM, or the mock's.
   Future<void> _registerForPush() async {
     try {
       final id = ref.read(installIdProvider);
-      await ref.read(relayApiProvider).registerDevice(deviceId: id, fcmToken: 'dev-$id', platform: _platform());
+      await ref.read(relayApiProvider).registerDevice(deviceId: id, fcmToken: await ref.read(pushReceiverProvider).token(id), platform: _platform());
     } catch (_) {
       // Registration is retried at every app start; never block setup on it.
     }

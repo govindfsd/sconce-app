@@ -318,7 +318,7 @@ void main() {
     await tester.tap(find.byKey(const Key('allow-notifications')));
     await pumpUntil(tester, find.text('Gate is watching.'));
     expect(gate.requested, contains(AppPermission.notifications));
-    expect(relay.devices, ['test-install']);
+    expect(relay.devices, contains('test-install'));
     expect(find.textContaining('Away mode'), findsOneWidget);
   });
 

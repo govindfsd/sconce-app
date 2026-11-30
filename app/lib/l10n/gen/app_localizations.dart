@@ -3093,6 +3093,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account was deleted.'**
   String get deleteDone;
+
+  /// No description provided for @noticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{camera} · {what}'**
+  String noticeTitle(String camera, String what);
+
+  /// No description provided for @noticeAt.
+  ///
+  /// In en, this message translates to:
+  /// **'at {time}'**
+  String noticeAt(String time);
+
+  /// No description provided for @noticeViewLive.
+  ///
+  /// In en, this message translates to:
+  /// **'View live'**
+  String get noticeViewLive;
+
+  /// No description provided for @noticeSnooze.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze 30 min'**
+  String get noticeSnooze;
+
+  /// No description provided for @noticeSnoozed.
+  ///
+  /// In en, this message translates to:
+  /// **'{camera} snoozed for 30 minutes'**
+  String noticeSnoozed(String camera);
+
+  /// No description provided for @noticeHubOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hub is offline'**
+  String get noticeHubOffline;
+
+  /// No description provided for @noticeHubOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check it has power and internet.'**
+  String get noticeHubOfflineBody;
+
+  /// No description provided for @noticeHubOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hub is back online'**
+  String get noticeHubOnline;
+
+  /// No description provided for @noticeDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get noticeDismiss;
 }
 
 class _AppLocalizationsDelegate

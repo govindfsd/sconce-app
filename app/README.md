@@ -79,6 +79,31 @@ flutter test
   app lock (set up after the first sign-in, locked next start, wrong and right PIN, fingerprint,
   relock after 2 minutes away, Not now, forgot PIN), and settings (profile, security, camera and
   hub settings, hub status, privacy, deleting the account).
+* `test/data/push_decode_test.dart`: decrypting alerts with the home key, fetching a new key once
+  after rotation, refusing tampered or unknown messages.
+
+### End-to-end test
+
+The Phase 1 journey through the real screens: sign up, add the hub (sticker, temporary Wi-Fi, home
+Wi-Fi, claim, name), add a camera (scan, name, aim with live video, allow alerts), receive an
+encrypted alert with its picture, open the event and its clip, then live view. The journey is
+`test/e2e/e2e_flow.dart`; two runners use it.
+
+```bash
+flutter test test/e2e/e2e_mock_test.dart   # here: starts the Go mock, uses the real network
+```
+
+```bash
+tool/e2e_device.sh                          # Android emulator (reaches this computer as 10.0.2.2)
+```
+
+```bash
+tool/e2e_device.sh 192.168.1.20             # a real phone on the same Wi-Fi as this computer
+```
+
+The device script starts a fresh mock and runs `integration_test/e2e_test.dart` on the device
+(`DEVICE=<id>` picks one). Camera scans and permission answers are supplied by the test, so it
+checks the app rather than the phone's own dialogs.
 
 ## Layout
 
@@ -153,6 +178,14 @@ background; it sits above the router, so a notification's destination is still t
   Configuration capability enabled in Xcode.
 * **Giving a camera its Wi-Fi** needs the camera firmware's Bluetooth provisioning agreed (contract
   section 8). Until then `CAMERA_PROVISIONING=dev` is the only working mode.
+
+## Alerts while the app is open
+
+Until Firebase is set up, alerts reach the app over the mock relay's development push stream
+(`DevPushReceiver` in `features/notifications/push.dart`). Each alert is decrypted on the phone with
+the home key and shown as a banner at the top of the app: tap for the event, or View live / Snooze.
+System notifications when the app is closed come with Firebase Cloud Messaging, through the same
+`PushReceiver` interface and the same decryption.
 
 ## Not done yet
 

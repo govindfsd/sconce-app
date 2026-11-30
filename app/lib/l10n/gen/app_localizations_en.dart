@@ -1673,4 +1673,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteDone => 'Your account was deleted.';
+
+  @override
+  String noticeTitle(String camera, String what) {
+    return '$camera · $what';
+  }
+
+  @override
+  String noticeAt(String time) {
+    return 'at $time';
+  }
+
+  @override
+  String get noticeViewLive => 'View live';
+
+  @override
+  String get noticeSnooze => 'Snooze 30 min';
+
+  @override
+  String noticeSnoozed(String camera) {
+    return '$camera snoozed for 30 minutes';
+  }
+
+  @override
+  String get noticeHubOffline => 'Your hub is offline';
+
+  @override
+  String get noticeHubOfflineBody => 'Check it has power and internet.';
+
+  @override
+  String get noticeHubOnline => 'Your hub is back online';
+
+  @override
+  String get noticeDismiss => 'Dismiss';
 }

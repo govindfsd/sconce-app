@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +13,7 @@ import 'package:sconce/data/auth/auth_service.dart';
 import 'package:sconce/data/models/models.dart';
 import 'package:sconce/data/storage/secure_store.dart';
 import 'package:sconce/features/lock/app_lock.dart';
+import 'package:sconce/features/notifications/push.dart';
 import 'package:sconce/features/sharing/sharing_controller.dart';
 import 'package:sconce/l10n/gen/app_localizations.dart';
 
@@ -39,6 +42,20 @@ class MemoryInvites extends MyInvitesController {
   }
 }
 
+/// Pushes for tests: [send] delivers a data message as FCM or the mock would.
+class FakePushReceiver implements PushReceiver {
+  final _c = StreamController<Map<String, String>>.broadcast();
+  void send(Map<String, String> data) => _c.add(data);
+  @override
+  Stream<Map<String, String>> get messages => _c.stream;
+  @override
+  void start() {}
+  @override
+  Future<void> stop() async {}
+  @override
+  Future<String> token(String installId) async => 'test-$installId';
+}
+
 /// Fingerprint / face for tests.
 class FakeBiometrics implements Biometrics {
   FakeBiometrics({this.has = true, this.succeeds = true});
@@ -64,6 +81,7 @@ Future<DevAuthService> pumpApp(
   MemorySecureStore? store,
   Biometrics? biometrics,
   bool hubsFromRelay = false,
+  PushReceiver? push,
 }) async {
   store ??= MemorySecureStore();
   if (lockAsked) store.data['lock.asked'] = '1';
@@ -82,6 +100,7 @@ Future<DevAuthService> pumpApp(
         }),
       myInvitesProvider.overrideWith(() => invites ?? MemoryInvites([])),
       biometricsProvider.overrideWithValue(biometrics ?? FakeBiometrics()),
+      pushReceiverProvider.overrideWithValue(push ?? FakePushReceiver()),
       ...overrides,
     ],
     child: const SconceApp(),
