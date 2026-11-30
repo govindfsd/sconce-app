@@ -62,8 +62,12 @@ flutter test
   data, WebRTC failure falling back to pictures, two-views limit, camera going offline.
 * `test/data/events_mock_test.dart`: events against the mock: paging, every filter, new events
   arriving live, important, delete, clip playback through the gateway with seeking, storage.
-* `test/features/`: widget tests for sign-in, home, hub and camera onboarding, live view, and
-  events (timeline, filters, event screen for owner and viewer, storage).
+* `test/data/alerts_mock_test.dart`: every alert setting changed through the app's controllers
+  changes which pushes the mock sends (types, quiet hours, camera off, schedule, snooze, modes).
+* `test/data/alert_status_test.dart`: the "alerts right now?" reason and schedule presets.
+* `test/features/`: widget tests for sign-in, home, hub and camera onboarding, live view, events
+  (timeline, filters, event screen for owner and viewer, storage), and alert settings
+  (notifications, quiet hours, camera alerts, schedule editor, modes, viewer, sign out).
 
 ## Layout
 
@@ -124,4 +128,4 @@ pinned hub connection. Download and Share fetch the clip the same way into a tem
 
 ## Not done yet
 
-Alert settings, sharing, settings, app lock, Firebase sign-in and push (including opening an event from a notification), two-way talk (Phase 2).
+Sharing, profile and the rest of settings, app lock, Firebase sign-in and push (including opening an event from a notification), two-way talk (Phase 2).

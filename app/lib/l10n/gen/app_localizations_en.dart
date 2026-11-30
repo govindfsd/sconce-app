@@ -894,4 +894,267 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get storageWhere =>
       'Your recordings stay on the memory card in your hub, at home. They are not stored on the internet.';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsNotificationsSub =>
+      'What you are told about, and quiet hours';
+
+  @override
+  String get settingsModes => 'Home, Away and Night';
+
+  @override
+  String get settingsModesSub => 'Which cameras alert in each mode';
+
+  @override
+  String get settingsCameras => 'Cameras';
+
+  @override
+  String get settingsCameraSub => 'Alerts, sensitivity and times';
+
+  @override
+  String get settingsSignOut => 'Sign out';
+
+  @override
+  String get settingsSignOutTitle => 'Sign out of Sconce?';
+
+  @override
+  String get settingsSignOutBody =>
+      'You will stop getting alerts on this phone until you sign in again.';
+
+  @override
+  String get settingsSaveFailed =>
+      'That change was not saved. Check your connection and try again.';
+
+  @override
+  String get settingsOnlyAdmins =>
+      'Only the owner or an admin can change these settings.';
+
+  @override
+  String get notifTitle => 'Notifications';
+
+  @override
+  String get notifIntro =>
+      'These choices are yours. They do not change what others in your home are told.';
+
+  @override
+  String get notifMotion => 'Movement';
+
+  @override
+  String get notifPerson => 'Person';
+
+  @override
+  String get notifTamper => 'Camera moved or covered';
+
+  @override
+  String get notifCameraOffline => 'Camera offline';
+
+  @override
+  String get notifCameraBattery => 'Camera battery low';
+
+  @override
+  String get notifHubBattery => 'Hub on backup power';
+
+  @override
+  String get notifHubInternet => 'Hub lost home internet';
+
+  @override
+  String get notifStorage => 'Storage problem';
+
+  @override
+  String get notifQuietHours => 'Quiet hours';
+
+  @override
+  String get notifQuietHoursSub =>
+      'No movement or person alerts during these hours';
+
+  @override
+  String get notifQuietFrom => 'From';
+
+  @override
+  String get notifQuietTo => 'To';
+
+  @override
+  String get notifQuietStillAlerts =>
+      'Even during quiet hours you are still told if a camera is moved, covered or goes offline, or if the hub loses power or internet.';
+
+  @override
+  String camAlertsTitle(String name) {
+    return '$name alerts';
+  }
+
+  @override
+  String get camAlertsSwitch => 'Alerts from this camera';
+
+  @override
+  String get camAlertsSensitivity => 'Sensitivity';
+
+  @override
+  String get camAlertsSensitivityHint =>
+      'Lower it if leaves or passing cars cause alerts.';
+
+  @override
+  String get camSensLow => 'Low';
+
+  @override
+  String get camSensMedium => 'Medium';
+
+  @override
+  String get camSensHigh => 'High';
+
+  @override
+  String get camAlertsWhen => 'When';
+
+  @override
+  String get camAlertsSnooze => 'Snooze for me';
+
+  @override
+  String get camAlertsSnoozeHint =>
+      'Only you stop getting alerts from this camera for a while.';
+
+  @override
+  String get camSnoozeOff => 'Off';
+
+  @override
+  String get camSnooze30 => '30 minutes';
+
+  @override
+  String get camSnooze60 => '1 hour';
+
+  @override
+  String get camSnooze120 => '2 hours';
+
+  @override
+  String get camSnooze480 => '8 hours';
+
+  @override
+  String camSnoozedUntil(String time) {
+    return 'Until $time';
+  }
+
+  @override
+  String get statusOn => 'This camera alerts right now.';
+
+  @override
+  String get statusOffline => 'This camera is offline, so it cannot alert.';
+
+  @override
+  String get statusSwitchedOff => 'Alerts from this camera are off.';
+
+  @override
+  String statusNotInMode(String mode) {
+    return 'Not alerting now: this camera is not chosen for $mode mode.';
+  }
+
+  @override
+  String get statusOutsideSchedule =>
+      'Not alerting now: outside the times you chose.';
+
+  @override
+  String statusSnoozed(String time) {
+    return 'You snoozed this camera until $time.';
+  }
+
+  @override
+  String get schedAlways => 'All the time';
+
+  @override
+  String get schedNight => 'Every night, 10 pm to 6 am';
+
+  @override
+  String get schedWeekdays => 'Weekdays, 9 am to 6 pm';
+
+  @override
+  String get schedCustom => 'Choose times';
+
+  @override
+  String get schedTitle => 'When to alert';
+
+  @override
+  String get schedIntro =>
+      'This camera alerts only during these times. Times are in India time.';
+
+  @override
+  String get schedAddRange => 'Add another time';
+
+  @override
+  String get schedRemove => 'Remove';
+
+  @override
+  String get schedFrom => 'From';
+
+  @override
+  String get schedTo => 'To';
+
+  @override
+  String get schedOvernight => 'Ends the next morning';
+
+  @override
+  String get schedNoDays => 'Choose at least one day.';
+
+  @override
+  String get schedSameTimes => 'Start and end cannot be the same.';
+
+  @override
+  String schedSummaryCustom(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count time ranges',
+      one: '1 time range',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dayMon => 'Mon';
+
+  @override
+  String get dayTue => 'Tue';
+
+  @override
+  String get dayWed => 'Wed';
+
+  @override
+  String get dayThu => 'Thu';
+
+  @override
+  String get dayFri => 'Fri';
+
+  @override
+  String get daySat => 'Sat';
+
+  @override
+  String get daySun => 'Sun';
+
+  @override
+  String get modesTitle => 'Home, Away and Night';
+
+  @override
+  String get modesIntro =>
+      'Choose which cameras alert in each mode. Events are recorded in every mode.';
+
+  @override
+  String get modesHomeHint =>
+      'When someone is at home, for example during the day.';
+
+  @override
+  String get modesAwayHint => 'When everyone is out.';
+
+  @override
+  String get modesNightHint => 'When everyone is asleep.';
+
+  @override
+  String get modesNow => 'Now';
+
+  @override
+  String get modesNoCameras => 'Add a camera first.';
 }

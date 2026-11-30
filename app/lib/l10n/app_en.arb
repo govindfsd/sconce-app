@@ -395,5 +395,118 @@
   "storageHealth": "Memory card",
   "storageHealthGood": "Working normally",
   "storageHealthFailing": "Failing: replace the memory card soon",
-  "storageWhere": "Your recordings stay on the memory card in your hub, at home. They are not stored on the internet."
+  "storageWhere": "Your recordings stay on the memory card in your hub, at home. They are not stored on the internet.",
+  "navSettings": "Settings",
+  "settingsTitle": "Settings",
+  "settingsNotifications": "Notifications",
+  "settingsNotificationsSub": "What you are told about, and quiet hours",
+  "settingsModes": "Home, Away and Night",
+  "settingsModesSub": "Which cameras alert in each mode",
+  "settingsCameras": "Cameras",
+  "settingsCameraSub": "Alerts, sensitivity and times",
+  "settingsSignOut": "Sign out",
+  "settingsSignOutTitle": "Sign out of Sconce?",
+  "settingsSignOutBody": "You will stop getting alerts on this phone until you sign in again.",
+  "settingsSaveFailed": "That change was not saved. Check your connection and try again.",
+  "settingsOnlyAdmins": "Only the owner or an admin can change these settings.",
+  "notifTitle": "Notifications",
+  "notifIntro": "These choices are yours. They do not change what others in your home are told.",
+  "notifMotion": "Movement",
+  "notifPerson": "Person",
+  "notifTamper": "Camera moved or covered",
+  "notifCameraOffline": "Camera offline",
+  "notifCameraBattery": "Camera battery low",
+  "notifHubBattery": "Hub on backup power",
+  "notifHubInternet": "Hub lost home internet",
+  "notifStorage": "Storage problem",
+  "notifQuietHours": "Quiet hours",
+  "notifQuietHoursSub": "No movement or person alerts during these hours",
+  "notifQuietFrom": "From",
+  "notifQuietTo": "To",
+  "notifQuietStillAlerts": "Even during quiet hours you are still told if a camera is moved, covered or goes offline, or if the hub loses power or internet.",
+  "camAlertsTitle": "{name} alerts",
+  "@camAlertsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "camAlertsSwitch": "Alerts from this camera",
+  "camAlertsSensitivity": "Sensitivity",
+  "camAlertsSensitivityHint": "Lower it if leaves or passing cars cause alerts.",
+  "camSensLow": "Low",
+  "camSensMedium": "Medium",
+  "camSensHigh": "High",
+  "camAlertsWhen": "When",
+  "camAlertsSnooze": "Snooze for me",
+  "camAlertsSnoozeHint": "Only you stop getting alerts from this camera for a while.",
+  "camSnoozeOff": "Off",
+  "camSnooze30": "30 minutes",
+  "camSnooze60": "1 hour",
+  "camSnooze120": "2 hours",
+  "camSnooze480": "8 hours",
+  "camSnoozedUntil": "Until {time}",
+  "@camSnoozedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "statusOn": "This camera alerts right now.",
+  "statusOffline": "This camera is offline, so it cannot alert.",
+  "statusSwitchedOff": "Alerts from this camera are off.",
+  "statusNotInMode": "Not alerting now: this camera is not chosen for {mode} mode.",
+  "@statusNotInMode": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "statusOutsideSchedule": "Not alerting now: outside the times you chose.",
+  "statusSnoozed": "You snoozed this camera until {time}.",
+  "@statusSnoozed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "schedAlways": "All the time",
+  "schedNight": "Every night, 10 pm to 6 am",
+  "schedWeekdays": "Weekdays, 9 am to 6 pm",
+  "schedCustom": "Choose times",
+  "schedTitle": "When to alert",
+  "schedIntro": "This camera alerts only during these times. Times are in India time.",
+  "schedAddRange": "Add another time",
+  "schedRemove": "Remove",
+  "schedFrom": "From",
+  "schedTo": "To",
+  "schedOvernight": "Ends the next morning",
+  "schedNoDays": "Choose at least one day.",
+  "schedSameTimes": "Start and end cannot be the same.",
+  "schedSummaryCustom": "{count, plural, =1{1 time range} other{{count} time ranges}}",
+  "@schedSummaryCustom": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dayMon": "Mon",
+  "dayTue": "Tue",
+  "dayWed": "Wed",
+  "dayThu": "Thu",
+  "dayFri": "Fri",
+  "daySat": "Sat",
+  "daySun": "Sun",
+  "modesTitle": "Home, Away and Night",
+  "modesIntro": "Choose which cameras alert in each mode. Events are recorded in every mode.",
+  "modesHomeHint": "When someone is at home, for example during the day.",
+  "modesAwayHint": "When everyone is out.",
+  "modesNightHint": "When everyone is asleep.",
+  "modesNow": "Now",
+  "modesNoCameras": "Add a camera first."
 }

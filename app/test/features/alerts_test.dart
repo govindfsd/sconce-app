@@ -1,0 +1,209 @@
+// Widget tests for alert settings (the brief asks for these): notifications and quiet hours,
+// a camera's alerts and the reason line, the schedule editor, modes, viewers, sign out.
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:sconce/app/providers.dart';
+import 'package:sconce/data/errors.dart';
+import 'package:sconce/data/hub/hub_client.dart';
+import 'package:sconce/data/hub/hub_connection.dart';
+import 'package:sconce/data/hub/realtime.dart';
+import 'package:sconce/data/models/models.dart';
+import 'package:sconce/data/relay/relay_api.dart';
+
+import 'app_test_helpers.dart';
+
+const hubId = 'HUB-1', camId = 'CAM-1';
+
+class SettingsHub extends HubClient {
+  SettingsHub(RelayApi relay, {this.person = false})
+      : super(
+          hubId: hubId,
+          pin: 'x',
+          connector: HubConnector(relayBase: Uri.parse('http://relay.invalid'), auth: relay.auth, discovery: FixedDiscovery({})),
+          tokens: HubTokens(relay, sid: 's'),
+        );
+  final bool person;
+  NotificationPrefs prefs = NotificationPrefs(types: {for (final t in notificationTypes) t: true});
+  Alerts alertsValue = const Alerts();
+  Modes modesValue = const Modes(away: ModeList(cameraIds: [camId]), night: ModeList(cameraIds: [camId]));
+  final snoozed = <int>[];
+  final modeWrites = <(String, List<String>)>[];
+  bool failAlerts = false;
+
+  @override
+  HubPath? get path => HubPath.local;
+  @override
+  Future<Hub> hub() async => Hub(id: hubId, name: 'Home', mode: 'away', features: Features(person: person));
+  @override
+  Future<List<Camera>> cameras() async => const [Camera(id: camId, name: 'Front door', online: true, armed: true)];
+  @override
+  Future<Camera> camera(String id) async => const Camera(id: camId, name: 'Front door', online: true, armed: true);
+  @override
+  Future<List<int>> snapshot(String id, {int maxWidth = 640}) async => throw ApiError('CAMERA_OFFLINE');
+  @override
+  Future<NotificationPrefs> notificationPrefs() async => prefs;
+  @override
+  Future<NotificationPrefs> setNotificationPrefs(NotificationPrefs p) async => prefs = p;
+  @override
+  Future<Alerts> alerts(String id) async => alertsValue;
+  @override
+  Future<Alerts> setAlerts(String id, Alerts a) async {
+    if (failAlerts) throw ApiError(ApiError.network);
+    return alertsValue = a;
+  }
+
+  @override
+  Future<Modes> modes() async => modesValue;
+  @override
+  Future<void> setModeCameras(String mode, List<String> cameraIds) async => modeWrites.add((mode, cameraIds));
+  @override
+  Future<List<Snooze>> snoozes() async => const [];
+  @override
+  Future<DateTime?> snooze(String id, int minutes) async {
+    snoozed.add(minutes);
+    return minutes == 0 ? null : DateTime.now().add(Duration(minutes: minutes));
+  }
+}
+
+class QuietRealtime extends HubRealtime {
+  QuietRealtime(super.client);
+  @override
+  Stream<HubMessage> get messages => const Stream.empty();
+  @override
+  void start() {}
+  @override
+  Future<void> dispose() async {}
+}
+
+Future<SettingsHub> openSettings(WidgetTester tester, {String role = 'owner', bool person = false}) async {
+  phoneSize(tester);
+  late SettingsHub client;
+  final overrides = <Override>[
+    hubClientProvider.overrideWith((ref, id) async => client = SettingsHub(ref.watch(relayApiProvider), person: person)),
+    hubRealtimeProvider.overrideWith((ref, id) async => QuietRealtime(await ref.watch(hubClientProvider(id).future))),
+  ];
+  final auth = await pumpApp(tester, hubs: [MyHub(hubId: hubId, name: 'Home', role: role)], overrides: overrides);
+  await auth.signUp(email: 'priya@example.com', password: 'password1', displayName: 'Priya');
+  await settleUntil(tester, find.text('Front door'));
+  await tester.tap(find.text('Settings'));
+  await settleUntil(tester, find.byKey(const Key('settings-notifications')));
+  return client;
+}
+
+Future<void> tapAndSettle(WidgetTester tester, Finder f) async {
+  await tester.ensureVisible(f);
+  await tester.tap(f);
+  await settle(tester);
+}
+
+bool switchValue(WidgetTester tester, String key) => tester.widget<SwitchListTile>(find.byKey(Key(key))).value;
+
+void main() {
+  testWidgets('notifications: types switch off and on; quiet hours explain what still alerts', (tester) async {
+    final client = await openSettings(tester);
+    await tapAndSettle(tester, find.byKey(const Key('settings-notifications')));
+    await settleUntil(tester, find.byKey(const Key('type-motion')));
+    expect(find.byKey(const Key('type-person')), findsNothing); // hub cannot tell people apart
+    expect(find.textContaining('do not change what others'), findsOneWidget);
+
+    await tapAndSettle(tester, find.byKey(const Key('type-motion')));
+    expect(client.prefs.types['motion'], isFalse);
+    expect(switchValue(tester, 'type-motion'), isFalse);
+
+    expect(find.byKey(const Key('quiet-from')), findsNothing);
+    await tapAndSettle(tester, find.byKey(const Key('quiet-hours')));
+    expect(client.prefs.quietHours.enabled, isTrue);
+    expect(find.byKey(const Key('quiet-from')), findsOneWidget);
+    await tester.scrollUntilVisible(find.textContaining('Even during quiet hours you are still told'), 200, scrollable: find.byType(Scrollable).last);
+    expect(find.textContaining('Even during quiet hours you are still told'), findsOneWidget);
+  });
+
+  testWidgets('notifications: Person shows when the hub can tell people apart', (tester) async {
+    await openSettings(tester, person: true);
+    await tapAndSettle(tester, find.byKey(const Key('settings-notifications')));
+    await settleUntil(tester, find.byKey(const Key('type-person')));
+  });
+
+  testWidgets('camera alerts: reason line follows the settings; a failed save is undone and explained', (tester) async {
+    final client = await openSettings(tester);
+    await tapAndSettle(tester, find.byKey(const Key('settings-camera-$camId')));
+    await settleUntil(tester, find.text('This camera alerts right now.'));
+
+    await tapAndSettle(tester, find.byKey(const Key('alerts-enabled')));
+    expect(client.alertsValue.enabled, isFalse);
+    expect(find.text('Alerts from this camera are off.'), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(const Key('alerts-enabled')));
+
+    await tapAndSettle(tester, find.text('High'));
+    expect(client.alertsValue.sensitivity, 'high');
+
+    client.failAlerts = true;
+    await tapAndSettle(tester, find.byKey(const Key('alerts-enabled')));
+    expect(switchValue(tester, 'alerts-enabled'), isTrue); // put back
+    expect(find.text('That change was not saved. Check your connection and try again.'), findsWidgets);
+  });
+
+  testWidgets('schedule: presets save; custom ranges are checked before saving', (tester) async {
+    final client = await openSettings(tester);
+    await tapAndSettle(tester, find.byKey(const Key('settings-camera-$camId')));
+    await settleUntil(tester, find.byKey(const Key('schedule')));
+    expect(find.text('All the time'), findsOneWidget);
+
+    await tapAndSettle(tester, find.byKey(const Key('schedule')));
+    await tapAndSettle(tester, find.byKey(const Key('preset-night')));
+    await tapAndSettle(tester, find.byKey(const Key('schedule-save')));
+    expect(client.alertsValue.schedule.enabled, isTrue);
+    expect(client.alertsValue.schedule.windows.single.start, '22:00');
+    await settleUntil(tester, find.text('Every night, 10 pm to 6 am'));
+
+    await tapAndSettle(tester, find.byKey(const Key('schedule')));
+    await tapAndSettle(tester, find.byKey(const Key('preset-custom')));
+    // Untick every day: the range is explained and Save is off.
+    for (final d in ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']) {
+      await tapAndSettle(tester, find.byKey(Key('day-$d')).first);
+    }
+    expect(find.text('Choose at least one day.'), findsOneWidget);
+    expect(tester.widget<FilledButton>(find.byKey(const Key('schedule-save'))).onPressed, isNull);
+    await tapAndSettle(tester, find.byKey(const Key('day-sat')).first);
+    await tapAndSettle(tester, find.byKey(const Key('add-range')));
+    expect(find.byKey(const Key('window-1')), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(const Key('schedule-save')));
+    expect(client.alertsValue.schedule.windows.length, 2);
+    expect(client.alertsValue.schedule.windows.first.days, ['sat']);
+    await settleUntil(tester, find.text('2 time ranges'));
+  });
+
+  testWidgets('a viewer sees settings but can only snooze', (tester) async {
+    final client = await openSettings(tester, role: 'viewer');
+    await tapAndSettle(tester, find.byKey(const Key('settings-camera-$camId')));
+    await settleUntil(tester, find.byKey(const Key('alerts-enabled')));
+    expect(find.textContaining('Only the owner or an admin'), findsOneWidget);
+    expect(tester.widget<SwitchListTile>(find.byKey(const Key('alerts-enabled'))).onChanged, isNull);
+    await tapAndSettle(tester, find.byKey(const Key('snooze')));
+    await tapAndSettle(tester, find.byKey(const Key('snooze-30')));
+    expect(client.snoozed, [30]);
+    await settleUntil(tester, find.textContaining('You snoozed this camera until'));
+  });
+
+  testWidgets('modes: choose cameras per mode; the current mode is marked', (tester) async {
+    final client = await openSettings(tester);
+    await tapAndSettle(tester, find.byKey(const Key('settings-modes')));
+    await settleUntil(tester, find.byKey(const Key('mode-away-$camId')));
+    expect(find.text('Now'), findsOneWidget);
+    expect(switchValue(tester, 'mode-home-$camId'), isFalse);
+    expect(switchValue(tester, 'mode-away-$camId'), isTrue);
+    await tapAndSettle(tester, find.byKey(const Key('mode-away-$camId')));
+    expect(client.modeWrites.single.$1, 'away');
+    expect(client.modeWrites.single.$2, isEmpty);
+    expect(switchValue(tester, 'mode-away-$camId'), isFalse);
+  });
+
+  testWidgets('sign out asks first, then returns to the welcome screen', (tester) async {
+    await openSettings(tester);
+    await tapAndSettle(tester, find.byKey(const Key('sign-out')));
+    expect(find.text('Sign out of Sconce?'), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(const Key('confirm-sign-out')));
+    await settleUntil(tester, find.text('Keep an eye on home'));
+  });
+}

@@ -1707,6 +1707,474 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your recordings stay on the memory card in your hub, at home. They are not stored on the internet.'**
   String get storageWhere;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsNotificationsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'What you are told about, and quiet hours'**
+  String get settingsNotificationsSub;
+
+  /// No description provided for @settingsModes.
+  ///
+  /// In en, this message translates to:
+  /// **'Home, Away and Night'**
+  String get settingsModes;
+
+  /// No description provided for @settingsModesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Which cameras alert in each mode'**
+  String get settingsModesSub;
+
+  /// No description provided for @settingsCameras.
+  ///
+  /// In en, this message translates to:
+  /// **'Cameras'**
+  String get settingsCameras;
+
+  /// No description provided for @settingsCameraSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts, sensitivity and times'**
+  String get settingsCameraSub;
+
+  /// No description provided for @settingsSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get settingsSignOut;
+
+  /// No description provided for @settingsSignOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of Sconce?'**
+  String get settingsSignOutTitle;
+
+  /// No description provided for @settingsSignOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will stop getting alerts on this phone until you sign in again.'**
+  String get settingsSignOutBody;
+
+  /// No description provided for @settingsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That change was not saved. Check your connection and try again.'**
+  String get settingsSaveFailed;
+
+  /// No description provided for @settingsOnlyAdmins.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner or an admin can change these settings.'**
+  String get settingsOnlyAdmins;
+
+  /// No description provided for @notifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifTitle;
+
+  /// No description provided for @notifIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'These choices are yours. They do not change what others in your home are told.'**
+  String get notifIntro;
+
+  /// No description provided for @notifMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement'**
+  String get notifMotion;
+
+  /// No description provided for @notifPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Person'**
+  String get notifPerson;
+
+  /// No description provided for @notifTamper.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera moved or covered'**
+  String get notifTamper;
+
+  /// No description provided for @notifCameraOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera offline'**
+  String get notifCameraOffline;
+
+  /// No description provided for @notifCameraBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera battery low'**
+  String get notifCameraBattery;
+
+  /// No description provided for @notifHubBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub on backup power'**
+  String get notifHubBattery;
+
+  /// No description provided for @notifHubInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub lost home internet'**
+  String get notifHubInternet;
+
+  /// No description provided for @notifStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage problem'**
+  String get notifStorage;
+
+  /// No description provided for @notifQuietHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get notifQuietHours;
+
+  /// No description provided for @notifQuietHoursSub.
+  ///
+  /// In en, this message translates to:
+  /// **'No movement or person alerts during these hours'**
+  String get notifQuietHoursSub;
+
+  /// No description provided for @notifQuietFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get notifQuietFrom;
+
+  /// No description provided for @notifQuietTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get notifQuietTo;
+
+  /// No description provided for @notifQuietStillAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Even during quiet hours you are still told if a camera is moved, covered or goes offline, or if the hub loses power or internet.'**
+  String get notifQuietStillAlerts;
+
+  /// No description provided for @camAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} alerts'**
+  String camAlertsTitle(String name);
+
+  /// No description provided for @camAlertsSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts from this camera'**
+  String get camAlertsSwitch;
+
+  /// No description provided for @camAlertsSensitivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitivity'**
+  String get camAlertsSensitivity;
+
+  /// No description provided for @camAlertsSensitivityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower it if leaves or passing cars cause alerts.'**
+  String get camAlertsSensitivityHint;
+
+  /// No description provided for @camSensLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get camSensLow;
+
+  /// No description provided for @camSensMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get camSensMedium;
+
+  /// No description provided for @camSensHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get camSensHigh;
+
+  /// No description provided for @camAlertsWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get camAlertsWhen;
+
+  /// No description provided for @camAlertsSnooze.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze for me'**
+  String get camAlertsSnooze;
+
+  /// No description provided for @camAlertsSnoozeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you stop getting alerts from this camera for a while.'**
+  String get camAlertsSnoozeHint;
+
+  /// No description provided for @camSnoozeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get camSnoozeOff;
+
+  /// No description provided for @camSnooze30.
+  ///
+  /// In en, this message translates to:
+  /// **'30 minutes'**
+  String get camSnooze30;
+
+  /// No description provided for @camSnooze60.
+  ///
+  /// In en, this message translates to:
+  /// **'1 hour'**
+  String get camSnooze60;
+
+  /// No description provided for @camSnooze120.
+  ///
+  /// In en, this message translates to:
+  /// **'2 hours'**
+  String get camSnooze120;
+
+  /// No description provided for @camSnooze480.
+  ///
+  /// In en, this message translates to:
+  /// **'8 hours'**
+  String get camSnooze480;
+
+  /// No description provided for @camSnoozedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {time}'**
+  String camSnoozedUntil(String time);
+
+  /// No description provided for @statusOn.
+  ///
+  /// In en, this message translates to:
+  /// **'This camera alerts right now.'**
+  String get statusOn;
+
+  /// No description provided for @statusOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'This camera is offline, so it cannot alert.'**
+  String get statusOffline;
+
+  /// No description provided for @statusSwitchedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts from this camera are off.'**
+  String get statusSwitchedOff;
+
+  /// No description provided for @statusNotInMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Not alerting now: this camera is not chosen for {mode} mode.'**
+  String statusNotInMode(String mode);
+
+  /// No description provided for @statusOutsideSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Not alerting now: outside the times you chose.'**
+  String get statusOutsideSchedule;
+
+  /// No description provided for @statusSnoozed.
+  ///
+  /// In en, this message translates to:
+  /// **'You snoozed this camera until {time}.'**
+  String statusSnoozed(String time);
+
+  /// No description provided for @schedAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'All the time'**
+  String get schedAlways;
+
+  /// No description provided for @schedNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Every night, 10 pm to 6 am'**
+  String get schedNight;
+
+  /// No description provided for @schedWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekdays, 9 am to 6 pm'**
+  String get schedWeekdays;
+
+  /// No description provided for @schedCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose times'**
+  String get schedCustom;
+
+  /// No description provided for @schedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When to alert'**
+  String get schedTitle;
+
+  /// No description provided for @schedIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'This camera alerts only during these times. Times are in India time.'**
+  String get schedIntro;
+
+  /// No description provided for @schedAddRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another time'**
+  String get schedAddRange;
+
+  /// No description provided for @schedRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get schedRemove;
+
+  /// No description provided for @schedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get schedFrom;
+
+  /// No description provided for @schedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get schedTo;
+
+  /// No description provided for @schedOvernight.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends the next morning'**
+  String get schedOvernight;
+
+  /// No description provided for @schedNoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day.'**
+  String get schedNoDays;
+
+  /// No description provided for @schedSameTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Start and end cannot be the same.'**
+  String get schedSameTimes;
+
+  /// No description provided for @schedSummaryCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 time range} other{{count} time ranges}}'**
+  String schedSummaryCustom(int count);
+
+  /// No description provided for @dayMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get dayMon;
+
+  /// No description provided for @dayTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get dayTue;
+
+  /// No description provided for @dayWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get dayWed;
+
+  /// No description provided for @dayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get dayThu;
+
+  /// No description provided for @dayFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get dayFri;
+
+  /// No description provided for @daySat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get daySat;
+
+  /// No description provided for @daySun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get daySun;
+
+  /// No description provided for @modesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home, Away and Night'**
+  String get modesTitle;
+
+  /// No description provided for @modesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which cameras alert in each mode. Events are recorded in every mode.'**
+  String get modesIntro;
+
+  /// No description provided for @modesHomeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone is at home, for example during the day.'**
+  String get modesHomeHint;
+
+  /// No description provided for @modesAwayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When everyone is out.'**
+  String get modesAwayHint;
+
+  /// No description provided for @modesNightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When everyone is asleep.'**
+  String get modesNightHint;
+
+  /// No description provided for @modesNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get modesNow;
+
+  /// No description provided for @modesNoCameras.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a camera first.'**
+  String get modesNoCameras;
 }
 
 class _AppLocalizationsDelegate

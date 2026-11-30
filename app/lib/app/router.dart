@@ -3,6 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/account/auth_screens.dart';
+import '../features/alerts/camera_alerts_screen.dart';
+import '../features/alerts/modes_screen.dart';
+import '../features/alerts/notification_settings_screen.dart';
 import '../features/events/event_detail_screen.dart';
 import '../features/events/events_screen.dart';
 import '../features/events/storage_screen.dart';
@@ -11,6 +14,7 @@ import '../features/live/live_screen.dart';
 import '../features/onboarding/camera_setup_screen.dart';
 import '../features/onboarding/hub_setup_screen.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../features/settings/settings_screen.dart';
 import 'providers.dart';
 
 /// Bridges the sign-in stream to go_router so redirects re-run when it changes.
@@ -46,7 +50,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           StatefulShellBranch(routes: [GoRoute(path: '/home', builder: (_, _) => const HomeScreen())]),
           StatefulShellBranch(routes: [GoRoute(path: '/events', builder: (_, _) => const EventsScreen())]),
+          StatefulShellBranch(routes: [GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen())]),
         ],
+      ),
+      GoRoute(path: '/settings/notifications/:hubId', builder: (_, st) => NotificationSettingsScreen(hubId: st.pathParameters['hubId']!)),
+      GoRoute(path: '/settings/modes/:hubId', builder: (_, st) => ModesScreen(hubId: st.pathParameters['hubId']!)),
+      GoRoute(
+        path: '/settings/camera/:hubId/:cameraId',
+        builder: (_, st) => CameraAlertsScreen(hubId: st.pathParameters['hubId']!, cameraId: st.pathParameters['cameraId']!),
+      ),
+      GoRoute(
+        path: '/settings/camera/:hubId/:cameraId/schedule',
+        builder: (_, st) => ScheduleScreen(hubId: st.pathParameters['hubId']!, cameraId: st.pathParameters['cameraId']!),
       ),
       GoRoute(path: '/event/:hubId/:eventId', builder: (_, st) => EventDetailScreen(hubId: st.pathParameters['hubId']!, eventId: st.pathParameters['eventId']!)),
       GoRoute(path: '/storage/:hubId', builder: (_, st) => StorageScreen(hubId: st.pathParameters['hubId']!)),
@@ -73,6 +88,7 @@ class AppShell extends StatelessWidget {
         destinations: [
           NavigationDestination(icon: const Icon(Icons.home_outlined), selectedIcon: const Icon(Icons.home), label: l.navHome),
           NavigationDestination(icon: const Icon(Icons.event_note_outlined), selectedIcon: const Icon(Icons.event_note), label: l.navEvents),
+          NavigationDestination(icon: const Icon(Icons.settings_outlined), selectedIcon: const Icon(Icons.settings), label: l.navSettings),
         ],
       ),
     );
