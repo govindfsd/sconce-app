@@ -4,6 +4,20 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/models/models.dart';
 import '../../l10n/gen/app_localizations.dart';
 
+String labelText(AppLocalizations l, String label) => switch (label) {
+      'person' => l.labelPerson,
+      'vehicle' => l.labelVehicle,
+      'animal' => l.labelAnimal,
+      _ => label,
+    };
+
+/// What happened, using what the hub recognised when it could ("Vehicle" rather than "Movement").
+String eventWhat(AppLocalizations l, String type, List<String> labels) {
+  final known = labels.where((x) => const {'person', 'vehicle', 'animal'}.contains(x)).toList();
+  if (type == 'motion' && known.isNotEmpty) return known.map((x) => labelText(l, x)).join(', ');
+  return eventTypeText(l, type);
+}
+
 String eventTypeText(AppLocalizations l, String type) => switch (type) {
       'motion' => l.evMotion,
       'person' => l.evPerson,

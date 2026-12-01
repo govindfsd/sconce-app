@@ -93,6 +93,7 @@ func (h *Hub) debugEvent(w http.ResponseWriter, r *http.Request) error {
 		Type     string      `json:"type"`
 		CameraID string      `json:"cameraId"`
 		At       *[2]float64 `json:"at"` // where the movement was, fractions of the picture
+		Labels   []string    `json:"labels"`
 	}
 	if err := api.ReadJSON(r, &body); err != nil {
 		return err
@@ -100,7 +101,7 @@ func (h *Hub) debugEvent(w http.ResponseWriter, r *http.Request) error {
 	if body.Type == "" {
 		body.Type = "motion"
 	}
-	e, err := h.RaiseEvent(body.Type, body.CameraID, body.At)
+	e, err := h.RaiseEvent(body.Type, body.CameraID, body.At, body.Labels...)
 	if errors.Is(err, ErrOutsideZones) {
 		api.WriteJSON(w, 200, map[string]string{"ignored": err.Error()})
 		return nil
@@ -271,6 +272,8 @@ Certificate SHA-256: <code>{{.CertSHA256}}</code></p>
 <p><button onclick="post('/debug/events',{type:'motion'})">Motion</button>
 <button onclick="post('/debug/events',{type:'person'})">Person</button>
 <button onclick="post('/debug/events',{type:'tamper'})">Tamper</button>
+<button onclick="post('/debug/events',{type:'motion',labels:['vehicle']})">Vehicle</button>
+<button onclick="post('/debug/events',{type:'motion',labels:['animal']})">Animal</button>
 <button onclick="post('/debug/hub',{power:'battery'})">Hub on battery</button>
 <button onclick="post('/debug/hub',{power:'mains'})">Mains back</button>
 <button onclick="post('/debug/hub',{internetPath:'sim'})">Broadband down (SIM)</button>

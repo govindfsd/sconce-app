@@ -149,6 +149,7 @@ class SettingsHubClient extends HubClient {
   Future<({List<HubEvent> items, String? next})> events({
     List<String>? cameraIds,
     List<String>? types,
+    List<String>? labels,
     DateTime? from,
     DateTime? to,
     bool importantOnly = false,

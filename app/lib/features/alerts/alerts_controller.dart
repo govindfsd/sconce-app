@@ -81,11 +81,14 @@ Future<void> _refreshOn(Ref ref, String hubId, Set<String> types, void Function(
 // Notifications (per member)
 
 class NotificationsState {
-  const NotificationsState({required this.prefs, required this.personDetection});
+  const NotificationsState({required this.prefs, required this.personDetection, this.labels = const []});
   final NotificationPrefs prefs;
   final bool personDetection;
 
-  NotificationsState withPrefs(NotificationPrefs p) => NotificationsState(prefs: p, personDetection: personDetection);
+  /// What the hub can recognise (Phase 3); empty hides the label choices.
+  final List<String> labels;
+
+  NotificationsState withPrefs(NotificationPrefs p) => NotificationsState(prefs: p, personDetection: personDetection, labels: labels);
 }
 
 class NotificationsController extends AsyncNotifier<NotificationsState> {
@@ -97,7 +100,7 @@ class NotificationsController extends AsyncNotifier<NotificationsState> {
   Future<NotificationsState> build() async {
     _client = await ref.watch(hubClientProvider(hubId).future);
     final (prefs, hub) = await (_client.notificationPrefs(), _client.hub()).wait;
-    return NotificationsState(prefs: prefs, personDetection: hub.features.person);
+    return NotificationsState(prefs: prefs, personDetection: hub.features.person, labels: hub.features.labels);
   }
 
   /// Shows the change at once; puts it back and rethrows if the hub refuses.
@@ -116,6 +119,11 @@ class NotificationsController extends AsyncNotifier<NotificationsState> {
   Future<void> setType(String type, bool on) {
     final p = state.requireValue.prefs;
     return _save(p.copyWith(types: {...p.types, type: on}));
+  }
+
+  Future<void> setLabel(String label, bool on) {
+    final p = state.requireValue.prefs;
+    return _save(p.copyWith(labels: {...p.labels, label: on}));
   }
 
   Future<void> setQuietHours(QuietHours q) => _save(state.requireValue.prefs.copyWith(quietHours: q));

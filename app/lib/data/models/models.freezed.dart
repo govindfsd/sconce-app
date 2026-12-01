@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Features {
 
- bool get person; bool get ble; bool get talk; bool get siren; bool get zones;
+ bool get person; bool get ble; bool get talk; bool get siren; bool get zones;/// What the hub can recognise in movement: person, vehicle, animal (Phase 3).
+ List<String> get labels;
 /// Create a copy of Features
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +31,20 @@ $FeaturesCopyWith<Features> get copyWith => _$FeaturesCopyWithImpl<Features>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as Features;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Features&&(identical(other.person, _this.person) || other.person == _this.person)&&(identical(other.ble, _this.ble) || other.ble == _this.ble)&&(identical(other.talk, _this.talk) || other.talk == _this.talk)&&(identical(other.siren, _this.siren) || other.siren == _this.siren)&&(identical(other.zones, _this.zones) || other.zones == _this.zones));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Features&&(identical(other.person, _this.person) || other.person == _this.person)&&(identical(other.ble, _this.ble) || other.ble == _this.ble)&&(identical(other.talk, _this.talk) || other.talk == _this.talk)&&(identical(other.siren, _this.siren) || other.siren == _this.siren)&&(identical(other.zones, _this.zones) || other.zones == _this.zones)&&const DeepCollectionEquality().equals(other.labels, _this.labels));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Features;
-  return Object.hash(runtimeType,_this.person,_this.ble,_this.talk,_this.siren,_this.zones);
+  return Object.hash(runtimeType,_this.person,_this.ble,_this.talk,_this.siren,_this.zones,const DeepCollectionEquality().hash(_this.labels));
 }
 
 @override
 String toString() {
   final _this = this as Features;
-  return 'Features(person: ${_this.person}, ble: ${_this.ble}, talk: ${_this.talk}, siren: ${_this.siren}, zones: ${_this.zones})';
+  return 'Features(person: ${_this.person}, ble: ${_this.ble}, talk: ${_this.talk}, siren: ${_this.siren}, zones: ${_this.zones}, labels: ${_this.labels})';
 }
 
 
@@ -54,7 +55,7 @@ abstract mixin class $FeaturesCopyWith<$Res>  {
   factory $FeaturesCopyWith(Features value, $Res Function(Features) _then) = _$FeaturesCopyWithImpl;
 @useResult
 $Res call({
- bool person, bool ble, bool talk, bool siren, bool zones
+ bool person, bool ble, bool talk, bool siren, bool zones, List<String> labels
 });
 
 
@@ -71,14 +72,15 @@ class _$FeaturesCopyWithImpl<$Res>
 
 /// Create a copy of Features
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? person = null,Object? ble = null,Object? talk = null,Object? siren = null,Object? zones = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? person = null,Object? ble = null,Object? talk = null,Object? siren = null,Object? zones = null,Object? labels = null,}) {
   return _then(Features(
 person: null == person ? _self.person : person // ignore: cast_nullable_to_non_nullable
 as bool,ble: null == ble ? _self.ble : ble // ignore: cast_nullable_to_non_nullable
 as bool,talk: null == talk ? _self.talk : talk // ignore: cast_nullable_to_non_nullable
 as bool,siren: null == siren ? _self.siren : siren // ignore: cast_nullable_to_non_nullable
 as bool,zones: null == zones ? _self.zones : zones // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,labels: null == labels ? _self.labels : labels // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -163,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool person,  bool ble,  bool talk,  bool siren,  bool zones)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool person,  bool ble,  bool talk,  bool siren,  bool zones,  List<String> labels)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Features() when $default != null:
-return $default(_that.person,_that.ble,_that.talk,_that.siren,_that.zones);case _:
+return $default(_that.person,_that.ble,_that.talk,_that.siren,_that.zones,_that.labels);case _:
   return orElse();
 
 }
@@ -184,10 +186,10 @@ return $default(_that.person,_that.ble,_that.talk,_that.siren,_that.zones);case 
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool person,  bool ble,  bool talk,  bool siren,  bool zones)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool person,  bool ble,  bool talk,  bool siren,  bool zones,  List<String> labels)  $default,) {final _that = this;
 switch (_that) {
 case _Features():
-return $default(_that.person,_that.ble,_that.talk,_that.siren,_that.zones);case _:
+return $default(_that.person,_that.ble,_that.talk,_that.siren,_that.zones,_that.labels);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +206,10 @@ return $default(_that.person,_that.ble,_that.talk,_that.siren,_that.zones);case 
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool person,  bool ble,  bool talk,  bool siren,  bool zones)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool person,  bool ble,  bool talk,  bool siren,  bool zones,  List<String> labels)?  $default,) {final _that = this;
 switch (_that) {
 case _Features() when $default != null:
-return $default(_that.person,_that.ble,_that.talk,_that.siren,_that.zones);case _:
+return $default(_that.person,_that.ble,_that.talk,_that.siren,_that.zones,_that.labels);case _:
   return null;
 
 }
@@ -219,7 +221,7 @@ return $default(_that.person,_that.ble,_that.talk,_that.siren,_that.zones);case 
 @JsonSerializable()
 
 class _Features implements Features {
-  const _Features({this.person = false, this.ble = false, this.talk = false, this.siren = false, this.zones = false});
+  const _Features({this.person = false, this.ble = false, this.talk = false, this.siren = false, this.zones = false,  List<String> labels = const <String>[]}): _labels = labels;
   factory _Features.fromJson(Map<String, dynamic> json) => _$FeaturesFromJson(json);
 
 @override@JsonKey() final  bool person;
@@ -227,6 +229,15 @@ class _Features implements Features {
 @override@JsonKey() final  bool talk;
 @override@JsonKey() final  bool siren;
 @override@JsonKey() final  bool zones;
+/// What the hub can recognise in movement: person, vehicle, animal (Phase 3).
+ final  List<String> _labels;
+/// What the hub can recognise in movement: person, vehicle, animal (Phase 3).
+@override@JsonKey() List<String> get labels {
+  if (_labels is EqualUnmodifiableListView) return _labels;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_labels);
+}
+
 
 /// Create a copy of Features
 /// with the given fields replaced by the non-null parameter values.
@@ -241,18 +252,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Features&&(identical(other.person, person) || other.person == person)&&(identical(other.ble, ble) || other.ble == ble)&&(identical(other.talk, talk) || other.talk == talk)&&(identical(other.siren, siren) || other.siren == siren)&&(identical(other.zones, zones) || other.zones == zones));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Features&&(identical(other.person, person) || other.person == person)&&(identical(other.ble, ble) || other.ble == ble)&&(identical(other.talk, talk) || other.talk == talk)&&(identical(other.siren, siren) || other.siren == siren)&&(identical(other.zones, zones) || other.zones == zones)&&const DeepCollectionEquality().equals(other.labels, _labels));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,person,ble,talk,siren,zones);
+    return Object.hash(runtimeType,person,ble,talk,siren,zones,const DeepCollectionEquality().hash(_labels));
 }
 
 @override
 String toString() {
-    return 'Features(person: $person, ble: $ble, talk: $talk, siren: $siren, zones: $zones)';
+    return 'Features(person: $person, ble: $ble, talk: $talk, siren: $siren, zones: $zones, labels: $labels)';
 }
 
 
@@ -263,7 +274,7 @@ abstract mixin class _$FeaturesCopyWith<$Res> implements $FeaturesCopyWith<$Res>
   factory _$FeaturesCopyWith(_Features value, $Res Function(_Features) _then) = __$FeaturesCopyWithImpl;
 @override @useResult
 $Res call({
- bool person, bool ble, bool talk, bool siren, bool zones
+ bool person, bool ble, bool talk, bool siren, bool zones, List<String> labels
 });
 
 
@@ -280,14 +291,15 @@ class __$FeaturesCopyWithImpl<$Res>
 
 /// Create a copy of Features
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? person = null,Object? ble = null,Object? talk = null,Object? siren = null,Object? zones = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? person = null,Object? ble = null,Object? talk = null,Object? siren = null,Object? zones = null,Object? labels = null,}) {
   return _then(_Features(
 person: null == person ? _self.person : person // ignore: cast_nullable_to_non_nullable
 as bool,ble: null == ble ? _self.ble : ble // ignore: cast_nullable_to_non_nullable
 as bool,talk: null == talk ? _self.talk : talk // ignore: cast_nullable_to_non_nullable
 as bool,siren: null == siren ? _self.siren : siren // ignore: cast_nullable_to_non_nullable
 as bool,zones: null == zones ? _self.zones : zones // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,labels: null == labels ? _self._labels : labels // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -8193,7 +8205,8 @@ as String,
 /// @nodoc
 mixin _$NotificationPrefs {
 
- Map<String, bool> get types; QuietHours get quietHours;
+ Map<String, bool> get types; QuietHours get quietHours;/// Which recognised things alert (person, vehicle, animal); missing means yes.
+ Map<String, bool> get labels;
 /// Create a copy of NotificationPrefs
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -8207,20 +8220,20 @@ $NotificationPrefsCopyWith<NotificationPrefs> get copyWith => _$NotificationPref
 @override
 bool operator ==(Object other) {
   final _this = this as NotificationPrefs;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationPrefs&&const DeepCollectionEquality().equals(other.types, _this.types)&&(identical(other.quietHours, _this.quietHours) || other.quietHours == _this.quietHours));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationPrefs&&const DeepCollectionEquality().equals(other.types, _this.types)&&(identical(other.quietHours, _this.quietHours) || other.quietHours == _this.quietHours)&&const DeepCollectionEquality().equals(other.labels, _this.labels));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as NotificationPrefs;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.types),_this.quietHours);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.types),_this.quietHours,const DeepCollectionEquality().hash(_this.labels));
 }
 
 @override
 String toString() {
   final _this = this as NotificationPrefs;
-  return 'NotificationPrefs(types: ${_this.types}, quietHours: ${_this.quietHours})';
+  return 'NotificationPrefs(types: ${_this.types}, quietHours: ${_this.quietHours}, labels: ${_this.labels})';
 }
 
 
@@ -8231,7 +8244,7 @@ abstract mixin class $NotificationPrefsCopyWith<$Res>  {
   factory $NotificationPrefsCopyWith(NotificationPrefs value, $Res Function(NotificationPrefs) _then) = _$NotificationPrefsCopyWithImpl;
 @useResult
 $Res call({
- Map<String, bool> types, QuietHours quietHours
+ Map<String, bool> types, QuietHours quietHours, Map<String, bool> labels
 });
 
 
@@ -8248,11 +8261,12 @@ class _$NotificationPrefsCopyWithImpl<$Res>
 
 /// Create a copy of NotificationPrefs
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? types = null,Object? quietHours = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? types = null,Object? quietHours = null,Object? labels = null,}) {
   return _then(NotificationPrefs(
 types: null == types ? _self.types : types // ignore: cast_nullable_to_non_nullable
 as Map<String, bool>,quietHours: null == quietHours ? _self.quietHours : quietHours // ignore: cast_nullable_to_non_nullable
-as QuietHours,
+as QuietHours,labels: null == labels ? _self.labels : labels // ignore: cast_nullable_to_non_nullable
+as Map<String, bool>,
   ));
 }
 /// Create a copy of NotificationPrefs
@@ -8346,10 +8360,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Map<String, bool> types,  QuietHours quietHours)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Map<String, bool> types,  QuietHours quietHours,  Map<String, bool> labels)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NotificationPrefs() when $default != null:
-return $default(_that.types,_that.quietHours);case _:
+return $default(_that.types,_that.quietHours,_that.labels);case _:
   return orElse();
 
 }
@@ -8367,10 +8381,10 @@ return $default(_that.types,_that.quietHours);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Map<String, bool> types,  QuietHours quietHours)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Map<String, bool> types,  QuietHours quietHours,  Map<String, bool> labels)  $default,) {final _that = this;
 switch (_that) {
 case _NotificationPrefs():
-return $default(_that.types,_that.quietHours);case _:
+return $default(_that.types,_that.quietHours,_that.labels);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -8387,10 +8401,10 @@ return $default(_that.types,_that.quietHours);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Map<String, bool> types,  QuietHours quietHours)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Map<String, bool> types,  QuietHours quietHours,  Map<String, bool> labels)?  $default,) {final _that = this;
 switch (_that) {
 case _NotificationPrefs() when $default != null:
-return $default(_that.types,_that.quietHours);case _:
+return $default(_that.types,_that.quietHours,_that.labels);case _:
   return null;
 
 }
@@ -8402,7 +8416,7 @@ return $default(_that.types,_that.quietHours);case _:
 @JsonSerializable()
 
 class _NotificationPrefs implements NotificationPrefs {
-  const _NotificationPrefs({ Map<String, bool> types = const <String, bool>{}, this.quietHours = const QuietHours()}): _types = types;
+  const _NotificationPrefs({ Map<String, bool> types = const <String, bool>{}, this.quietHours = const QuietHours(),  Map<String, bool> labels = const <String, bool>{}}): _types = types,_labels = labels;
   factory _NotificationPrefs.fromJson(Map<String, dynamic> json) => _$NotificationPrefsFromJson(json);
 
  final  Map<String, bool> _types;
@@ -8413,6 +8427,15 @@ class _NotificationPrefs implements NotificationPrefs {
 }
 
 @override@JsonKey() final  QuietHours quietHours;
+/// Which recognised things alert (person, vehicle, animal); missing means yes.
+ final  Map<String, bool> _labels;
+/// Which recognised things alert (person, vehicle, animal); missing means yes.
+@override@JsonKey() Map<String, bool> get labels {
+  if (_labels is EqualUnmodifiableMapView) return _labels;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_labels);
+}
+
 
 /// Create a copy of NotificationPrefs
 /// with the given fields replaced by the non-null parameter values.
@@ -8427,18 +8450,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationPrefs&&const DeepCollectionEquality().equals(other.types, _types)&&(identical(other.quietHours, quietHours) || other.quietHours == quietHours));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationPrefs&&const DeepCollectionEquality().equals(other.types, _types)&&(identical(other.quietHours, quietHours) || other.quietHours == quietHours)&&const DeepCollectionEquality().equals(other.labels, _labels));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_types),quietHours);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_types),quietHours,const DeepCollectionEquality().hash(_labels));
 }
 
 @override
 String toString() {
-    return 'NotificationPrefs(types: $types, quietHours: $quietHours)';
+    return 'NotificationPrefs(types: $types, quietHours: $quietHours, labels: $labels)';
 }
 
 
@@ -8449,7 +8472,7 @@ abstract mixin class _$NotificationPrefsCopyWith<$Res> implements $NotificationP
   factory _$NotificationPrefsCopyWith(_NotificationPrefs value, $Res Function(_NotificationPrefs) _then) = __$NotificationPrefsCopyWithImpl;
 @override @useResult
 $Res call({
- Map<String, bool> types, QuietHours quietHours
+ Map<String, bool> types, QuietHours quietHours, Map<String, bool> labels
 });
 
 
@@ -8466,11 +8489,12 @@ class __$NotificationPrefsCopyWithImpl<$Res>
 
 /// Create a copy of NotificationPrefs
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? types = null,Object? quietHours = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? types = null,Object? quietHours = null,Object? labels = null,}) {
   return _then(_NotificationPrefs(
 types: null == types ? _self._types : types // ignore: cast_nullable_to_non_nullable
 as Map<String, bool>,quietHours: null == quietHours ? _self.quietHours : quietHours // ignore: cast_nullable_to_non_nullable
-as QuietHours,
+as QuietHours,labels: null == labels ? _self._labels : labels // ignore: cast_nullable_to_non_nullable
+as Map<String, bool>,
   ));
 }
 

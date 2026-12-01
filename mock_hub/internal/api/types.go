@@ -5,11 +5,12 @@ import "time"
 // ---- Hub API (section 7) ----
 
 type Features struct {
-	Person bool `json:"person"`
-	BLE    bool `json:"ble"`
-	Talk   bool `json:"talk"`
-	Siren  bool `json:"siren"`
-	Zones  bool `json:"zones"`
+	Person bool     `json:"person"`
+	Labels []string `json:"labels"` // what the hub can recognise, e.g. person, vehicle, animal
+	BLE    bool     `json:"ble"`
+	Talk   bool     `json:"talk"`
+	Siren  bool     `json:"siren"`
+	Zones  bool     `json:"zones"`
 }
 
 type Limits struct {
@@ -158,7 +159,12 @@ type QuietHours struct {
 type NotificationPrefs struct {
 	Types      map[string]bool `json:"types"`
 	QuietHours QuietHours      `json:"quietHours"`
+	// Labels: which recognised things alert (person, vehicle, animal). Missing means yes.
+	Labels map[string]bool `json:"labels"`
 }
+
+// Labels the hub may recognise (Phase 3); features.labels says which this hub can.
+var Labels = []string{"person", "vehicle", "animal"}
 
 // NotificationTypes are the user-switchable types (section 7.3).
 var NotificationTypes = []string{"motion", "person", "tamper", "camera_offline", "camera_battery_low",
@@ -192,7 +198,8 @@ func DefaultNotificationPrefs() NotificationPrefs {
 	for _, n := range NotificationTypes {
 		t[n] = true
 	}
-	return NotificationPrefs{Types: t, QuietHours: QuietHours{Enabled: false, Start: "23:00", End: "06:00"}}
+	return NotificationPrefs{Types: t, QuietHours: QuietHours{Enabled: false, Start: "23:00", End: "06:00"},
+		Labels: map[string]bool{"person": true, "vehicle": true, "animal": false}}
 }
 
 type Snooze struct {

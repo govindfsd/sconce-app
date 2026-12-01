@@ -1,6 +1,6 @@
 # Sconce hub and relay API contract
 
-Version: **v1 draft 5** (2026-12-01). Status: proposal for the hub team.
+Version: **v1 draft 6** (2026-12-01). Status: proposal for the hub team.
 
 This document covers the app↔hub API, the app↔relay API, the hub↔relay control link
 and the pairing sequences. Camera↔hub traffic (firmware protocol) is out of scope.
@@ -427,7 +427,8 @@ is visible to this member.
 ```json
 { "id": "HUB-7Q3K9X", "name": "Home", "apiVersion": 1, "firmware": "0.1.0",
   "timezone": "Asia/Kolkata",
-  "features": { "person": false, "ble": true, "talk": false, "siren": false, "zones": false },
+  "features": { "person": false, "ble": true, "talk": false, "siren": false, "zones": false,
+                "labels": [] },
   "limits": { "maxCameras": 3, "maxLiveSessions": 2 },
   "mode": "away",
   "internet": { "path": "broadband", "relayConnected": true,
@@ -530,7 +531,8 @@ Per-user notification settings:
 { "types": { "motion": true, "person": true, "tamper": true, "camera_offline": true,
              "camera_battery_low": true, "hub_on_battery": true, "hub_internet_lost": true,
              "storage_low": true, "sim_data_high": true, "everyone_left": true, "auto_mode": true },
-  "quietHours": { "enabled": false, "start": "23:00", "end": "06:00" } }
+  "quietHours": { "enabled": false, "start": "23:00", "end": "06:00" },
+  "labels": { "person": true, "vehicle": true, "animal": false } }
 ```
 
 **Push payload.** For each alert the hub sends `notify` to the relay. `data` is the FCM data
@@ -541,7 +543,8 @@ message (all strings):
   "keyId": "k3", "enc": "<base64(nonce12 ‖ AES-256-GCM ciphertext+tag)>", "blobId": "blob_…" }
 ```
 * `enc` decrypts (home key `keyId`, AAD = `hubId|eventId`) to
-  `{"type":"motion","cameraId":"CAM-…","cameraName":"Front door","startedAt":"…"}`.
+  `{"type":"motion","labels":["vehicle"],"cameraId":"CAM-…","cameraName":"Front door","startedAt":"…"}`
+  (`labels` only when the hub recognised something).
 * `blob` (in `notify`, base64) is the thumbnail: JPEG ≤ 40 KB, ≤ 480 px wide, encrypted the
   same way with AAD = `hubId|eventId|thumb`. The relay stores it for 24 h and puts `blobId` in `data`.
 * The relay sends to every device of each recipient, high priority, with a visible fallback
@@ -580,12 +583,15 @@ Event object:
 | `everyone_left` | – | – | – | every taking-part phone left; asks to switch to Away (§7.12) |
 | `auto_mode` | – | – | – | the hub changed the mode by location (§7.12) |
 
-`labels` may contain `person`, `vehicle`, `animal` in later versions; the app ignores unknown ones.
+`labels` (Phase 3): what the hub recognised in the movement, from `features.labels` (any of
+`person`, `vehicle`, `animal`; empty when it could not tell, or when the hub cannot classify at
+all). Only `motion` events carry labels (`person` events keep `["person"]`). The app ignores
+labels it does not know.
 `alerted`: whether any notification was sent. `endedAt` is `null` while ongoing.
 
 | method | path | role | notes |
 |---|---|---|---|
-| GET | `/events` | any | filters: `cameraId` (repeatable), `type` (comma list), `from`, `to`, `important=true`. Paged |
+| GET | `/events` | any | filters: `cameraId` (repeatable), `type` (comma list), `label` (comma list: events with any of them), `from`, `to`, `important=true`. Paged |
 | GET | `/events/{id}` | any | |
 | PATCH | `/events/{id}` | admin | `{important}`. `IMPORTANT_LIMIT` |
 | DELETE | `/events/{id}` | admin | deletes the clip and thumbnail too |
@@ -880,6 +886,8 @@ armed(C, t) = NOT C.privacy
 ```
 type is "manual"                                      → no
 U.types[E.type] is false                              → no
+E.labels not empty AND no label L in E.labels with
+  U.labels[L] true or missing                         → no
 E.type ∈ {motion, person, tamper} AND NOT armed(cam)  → no
 E.cameraId snoozed by U until after t                 → no
 U quiet hours contain t AND E.type ∈ {motion, person, storage_low, camera_battery_low,
@@ -895,6 +903,8 @@ otherwise                                             → yes
   and the next day from 00:00 to `end`. Quiet hours use the same rule on every day.
 * Events are always recorded, armed or not. Arming controls alerts, not recording.
 * `person` events exist only when `features.person` is true; otherwise movement is `motion`.
+* Labels (Phase 3) narrow motion alerts only when the hub recognised something: movement it
+  could not name still alerts as `motion`. Animals are off by default (pets).
 
 ---
 
@@ -926,6 +936,8 @@ otherwise                                             → yes
 ## Changelog
 
 * v1 draft 1 – first proposal.
+* v1 draft 6 (Phase 3) – labels: `features.labels`, event `labels`, `label` filter, member
+  `labels` choices and the rule in §9.
 * v1 draft 5 (Phase 2) – privacy mode: camera `privacy`, `CAMERA_PRIVATE`, `live.ended`
   reason `privacy`. Activity zones in the alert settings (`zones`). Sound (§7.6a): live
   `audio`, talk turn, siren, recorded messages, camera `sound` and `talking`. Activity log

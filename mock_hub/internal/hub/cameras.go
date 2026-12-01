@@ -87,7 +87,7 @@ func (h *Hub) hubViewLocked() api.Hub {
 	path := h.sim.internetPath
 	return api.Hub{
 		ID: h.cfg.HubID, Name: name, APIVersion: 1, Firmware: h.hubFirmwareLocked(), Timezone: h.cfg.Timezone,
-		Features:    api.Features{Person: h.cfg.Person, BLE: h.cfg.BLE},
+		Features:    api.Features{Person: h.cfg.Person, BLE: h.cfg.BLE, Labels: h.labelsFeature()},
 		Limits:      api.Limits{MaxCameras: h.cfg.MaxCameras, MaxLiveSessions: h.cfg.MaxLiveSessions},
 		Mode:        h.st.Mode,
 		Internet:    api.Internet{Path: path, RelayConnected: h.sim.relayConnected, SIM: sim},

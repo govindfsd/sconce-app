@@ -2450,4 +2450,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get gridHintRemote =>
       'Away from home, pictures refresh every 10 seconds to save data. Tap a camera for live video.';
+
+  @override
+  String get labelPerson => 'Person';
+
+  @override
+  String get labelVehicle => 'Vehicle';
+
+  @override
+  String get labelAnimal => 'Animal';
+
+  @override
+  String get notifLabelsTitle => 'What movement alerts you';
+
+  @override
+  String get notifLabelsHint =>
+      'Your hub can tell what moved. Movement it cannot name still alerts.';
+
+  @override
+  String get notifLabelAnimalHint =>
+      'Off at first: pets and street dogs cause many alerts.';
 }

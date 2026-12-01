@@ -18,11 +18,13 @@ type fixtureCase struct {
 		Alerts api.Alerts `json:"alerts"`
 	} `json:"camera"`
 	Event struct {
-		Type     string  `json:"type"`
-		CameraID *string `json:"cameraId"`
+		Type     string   `json:"type"`
+		CameraID *string  `json:"cameraId"`
+		Labels   []string `json:"labels"`
 	} `json:"event"`
 	User struct {
 		Types      map[string]bool `json:"types"`
+		Labels     map[string]bool `json:"labels"`
 		QuietHours api.QuietHours  `json:"quietHours"`
 		Snoozes    []api.Snooze    `json:"snoozes"`
 	} `json:"user"`
@@ -91,8 +93,8 @@ func TestFixtures(t *testing.T) {
 			if fc.Event.CameraID != nil {
 				cam = *fc.Event.CameraID
 			}
-			prefs := api.NotificationPrefs{Types: fc.User.Types, QuietHours: fc.User.QuietHours}
-			notify := ShouldNotify(fc.Event.Type, cam, armed, prefs, fc.User.Snoozes, fc.Now, loc)
+			prefs := api.NotificationPrefs{Types: fc.User.Types, QuietHours: fc.User.QuietHours, Labels: fc.User.Labels}
+			notify := ShouldNotify(fc.Event.Type, fc.Event.Labels, cam, armed, prefs, fc.User.Snoozes, fc.Now, loc)
 			if notify != c.Expect.Notify {
 				t.Errorf("notify = %v, want %v", notify, c.Expect.Notify)
 			}

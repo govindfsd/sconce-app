@@ -12,6 +12,9 @@ _Features _$FeaturesFromJson(Map<String, dynamic> json) => _Features(
   talk: json['talk'] as bool? ?? false,
   siren: json['siren'] as bool? ?? false,
   zones: json['zones'] as bool? ?? false,
+  labels:
+      (json['labels'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
 );
 
 Map<String, dynamic> _$FeaturesToJson(_Features instance) => <String, dynamic>{
@@ -20,6 +23,7 @@ Map<String, dynamic> _$FeaturesToJson(_Features instance) => <String, dynamic>{
   'talk': instance.talk,
   'siren': instance.siren,
   'zones': instance.zones,
+  'labels': instance.labels,
 };
 
 _Limits _$LimitsFromJson(Map<String, dynamic> json) => _Limits(
@@ -508,12 +512,18 @@ _NotificationPrefs _$NotificationPrefsFromJson(Map<String, dynamic> json) =>
       quietHours: json['quietHours'] == null
           ? const QuietHours()
           : QuietHours.fromJson(json['quietHours'] as Map<String, dynamic>),
+      labels:
+          (json['labels'] as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(k, e as bool),
+          ) ??
+          const <String, bool>{},
     );
 
 Map<String, dynamic> _$NotificationPrefsToJson(_NotificationPrefs instance) =>
     <String, dynamic>{
       'types': instance.types,
       'quietHours': instance.quietHours.toJson(),
+      'labels': instance.labels,
     };
 
 _Snooze _$SnoozeFromJson(Map<String, dynamic> json) => _Snooze(

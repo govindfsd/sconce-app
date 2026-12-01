@@ -34,7 +34,8 @@ class SettingsHub extends HubClient {
   @override
   HubPath? get path => HubPath.local;
   @override
-  Future<Hub> hub() async => Hub(id: hubId, name: 'Home', mode: 'away', features: Features(person: person));
+  Future<Hub> hub() async => Hub(id: hubId, name: 'Home', mode: 'away', features: Features(person: person, labels: labels));
+  List<String> labels = const [];
   @override
   Future<List<Camera>> cameras() async => const [Camera(id: camId, name: 'Front door', online: true, armed: true)];
   @override
@@ -117,6 +118,23 @@ void main() {
     expect(find.byKey(const Key('quiet-from')), findsOneWidget);
     await tester.scrollUntilVisible(find.textContaining('Even during quiet hours you are still told'), 200, scrollable: find.byType(Scrollable).last);
     expect(find.textContaining('Even during quiet hours you are still told'), findsOneWidget);
+  });
+
+  testWidgets('labels: the hub recognises things; animals start off; choices save', (tester) async {
+    late SettingsHub client;
+    final c0 = await openSettings(tester);
+    client = c0;
+    client.labels = const ['person', 'vehicle', 'animal'];
+    client.prefs = client.prefs.copyWith(labels: const {'person': true, 'vehicle': true, 'animal': false});
+    await tapAndSettle(tester, find.byKey(const Key('settings-notifications')));
+    await settleUntil(tester, find.byKey(const Key('type-motion')));
+    await tester.scrollUntilVisible(find.byKey(const Key('label-animal')), 200, scrollable: find.byType(Scrollable).last);
+    await settle(tester);
+    expect(find.text('What movement alerts you'), findsOneWidget);
+    expect(tester.widget<SwitchListTile>(find.byKey(const Key('label-animal'))).value, isFalse);
+    expect(find.textContaining('pets and street dogs'), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(const Key('label-vehicle')));
+    expect(client.prefs.labels['vehicle'], isFalse);
   });
 
   testWidgets('notifications: Person shows when the hub can tell people apart', (tester) async {

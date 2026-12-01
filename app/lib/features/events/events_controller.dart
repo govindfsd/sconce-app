@@ -14,7 +14,13 @@ import '../../data/models/models.dart';
 import '../live/live_controller.dart' show tempDirProvider;
 
 /// What the timeline shows. Groups match the customer's words, not the event types.
-enum TypeGroup { all, motion, person, camera, hub, manual }
+enum TypeGroup { all, motion, person, vehicle, animal, camera, hub, manual }
+
+/// Groups found by what the hub recognised rather than by type (Phase 3 labels).
+const typeGroupLabels = <TypeGroup, List<String>>{
+  TypeGroup.vehicle: ['vehicle'],
+  TypeGroup.animal: ['animal'],
+};
 
 const typeGroupTypes = <TypeGroup, List<String>>{
   TypeGroup.motion: ['motion'],
@@ -83,6 +89,7 @@ class EventsState {
     this.moreError,
     this.reloading = false,
     this.personDetection = false,
+    this.labels = const [],
   });
   final List<HubEvent> items;
   final String? next;
@@ -99,6 +106,9 @@ class EventsState {
 
   /// The hub can tell people from other movement (contract `features.person`).
   final bool personDetection;
+
+  /// What the hub can recognise (Phase 3).
+  final List<String> labels;
 
   bool get hasMore => next != null;
   bool get canEdit => role == 'owner' || role == 'admin';
@@ -124,6 +134,7 @@ class EventsState {
         moreError: clearMoreError ? null : (moreError ?? this.moreError),
         reloading: reloading ?? this.reloading,
         personDetection: personDetection,
+        labels: labels,
       );
 }
 
@@ -144,14 +155,19 @@ class EventsController extends AsyncNotifier<EventsState> {
     ref.onDispose(sub.cancel);
     final (cams, hub, page) = await (_client.cameras(), _client.hub(), _load(_filter, null)).wait;
     final cameras = {for (final c in cams) c.id: c.name};
-    return EventsState(items: page.items, next: page.next, filter: _filter, role: role, cameras: cameras, personDetection: hub.features.person);
+    _labels = hub.features.labels;
+    return EventsState(items: page.items, next: page.next, filter: _filter, role: role, cameras: cameras, personDetection: hub.features.person, labels: _labels);
   }
+
+  List<String> _labels = const [];
 
   Future<({List<HubEvent> items, String? next})> _load(EventFilter f, String? cursor) {
     final (from, to) = f.window(clock.now());
     return _client.events(
       cameraIds: f.cameraId == null ? null : [f.cameraId!],
-      types: typeGroupTypes[f.group],
+      // Hubs that recognise people put them on motion events too: find them by label.
+      types: f.group == TypeGroup.person && _labels.contains('person') ? null : typeGroupTypes[f.group],
+      labels: f.group == TypeGroup.person && _labels.contains('person') ? const ['person'] : typeGroupLabels[f.group],
       from: from,
       to: to,
       importantOnly: f.importantOnly,

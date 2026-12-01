@@ -48,11 +48,13 @@ void main() {
         expect(isArmed, expectMap['armed'], reason: 'armed');
         final notify = shouldNotify(
           type: ev['type'] as String,
+          labels: ((ev['labels'] as List?) ?? const []).cast<String>(),
           cameraId: ev['cameraId'] as String?,
           isArmed: isArmed,
           prefs: NotificationPrefs(
             types: (user['types'] as Map<String, dynamic>).cast<String, bool>(),
             quietHours: QuietHours.fromJson(user['quietHours'] as Map<String, dynamic>),
+            labels: ((user['labels'] as Map?) ?? const {}).cast<String, bool>(),
           ),
           snoozes: (user['snoozes'] as List).map((s) => Snooze.fromJson(s as Map<String, dynamic>)).toList(),
           at: now,

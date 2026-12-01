@@ -16,7 +16,7 @@ import '../sharing/people_screen.dart' show InviteCard;
 import '../sharing/sharing_controller.dart';
 import 'home_controller.dart';
 import 'shortcuts.dart';
-import '../events/event_text.dart' show eventTypeText;
+import '../events/event_text.dart' show eventWhat;
 
 /// Picks the hub and shows its home. With no hub yet, offers to add one.
 class HomeScreen extends ConsumerWidget {
@@ -76,7 +76,7 @@ class _HubHome extends ConsumerWidget {
           final e = (await c.events(limit: 1)).items.firstOrNull;
           if (e != null) {
             at = e.startedAt;
-            what = eventTypeText(l, e.type);
+            what = eventWhat(l, e.type, e.labels);
           }
         } catch (_) {}
         await syncHomeWidget(home: v.hub.name, mode: v.hub.mode, modeLabel: modeName(l, v.hub.mode), lastAt: at, lastText: what, l: l);

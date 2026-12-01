@@ -162,7 +162,7 @@ class EventRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
-    final parts = [eventTypeText(l, event.type), timeText(context, event.startedAt), if (event.clip.available) l.evSeconds(event.clip.durationS)];
+    final parts = [eventWhat(l, event.type, event.labels), timeText(context, event.startedAt), if (event.clip.available) l.evSeconds(event.clip.durationS)];
     Widget thumb;
     if (event.thumbnail) {
       final img = ref.watch(thumbnailProvider((hubId, event.id))).value;
@@ -225,7 +225,9 @@ class FilterBar extends ConsumerWidget {
     final groups = <(TypeGroup, String)>[
       (TypeGroup.all, l.eventsAllKinds),
       (TypeGroup.motion, l.eventsGroupMotion),
-      if (person) (TypeGroup.person, l.eventsGroupPerson),
+      if (person || state.labels.contains('person')) (TypeGroup.person, l.eventsGroupPerson),
+      if (state.labels.contains('vehicle')) (TypeGroup.vehicle, l.labelVehicle),
+      if (state.labels.contains('animal')) (TypeGroup.animal, l.labelAnimal),
       (TypeGroup.camera, l.eventsGroupCamera),
       (TypeGroup.hub, l.eventsGroupHub),
       (TypeGroup.manual, l.eventsGroupManual),

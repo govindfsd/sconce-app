@@ -4305,6 +4305,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Away from home, pictures refresh every 10 seconds to save data. Tap a camera for live video.'**
   String get gridHintRemote;
+
+  /// No description provided for @labelPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Person'**
+  String get labelPerson;
+
+  /// No description provided for @labelVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get labelVehicle;
+
+  /// No description provided for @labelAnimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal'**
+  String get labelAnimal;
+
+  /// No description provided for @notifLabelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What movement alerts you'**
+  String get notifLabelsTitle;
+
+  /// No description provided for @notifLabelsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hub can tell what moved. Movement it cannot name still alerts.'**
+  String get notifLabelsHint;
+
+  /// No description provided for @notifLabelAnimalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Off at first: pets and street dogs cause many alerts.'**
+  String get notifLabelAnimalHint;
 }
 
 class _AppLocalizationsDelegate

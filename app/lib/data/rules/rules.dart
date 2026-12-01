@@ -55,8 +55,12 @@ bool armed({
 }
 
 /// Whether a member is told about an event of [type] from [cameraId] (null for hub events).
+/// Movement the hub recognised alerts when any of its labels is wanted (missing counts as yes).
+bool labelsWanted(List<String> labels, Map<String, bool> want) => labels.any((l) => want[l] ?? true);
+
 bool shouldNotify({
   required String type,
+  List<String> labels = const [],
   required String? cameraId,
   required bool isArmed,
   required NotificationPrefs prefs,
@@ -65,6 +69,7 @@ bool shouldNotify({
   required HubZone zone,
 }) {
   if (type == 'manual' || prefs.types[type] != true) return false;
+  if (labels.isNotEmpty && !labelsWanted(labels, prefs.labels)) return false;
   if (securityTypes.contains(type) && !isArmed) return false;
   if (cameraId != null && snoozes.any((s) => s.cameraId == cameraId && s.snoozedUntil.isAfter(at))) return false;
   if (prefs.quietHours.enabled && quietTypes.contains(type)) {

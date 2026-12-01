@@ -92,7 +92,7 @@ SystemNoticeContent systemNoticeContent(Notice? n, AppLocalizations l, {Map<Stri
     case EventNotice():
       return SystemNoticeContent(
         id: idOf('${n.hubId}|${n.eventId}'),
-        title: l.noticeTitle(n.cameraName ?? l.evHub, eventTypeText(l, n.type)),
+        title: l.noticeTitle(n.cameraName ?? l.evHub, eventWhat(l, n.type, n.labels)),
         body: l.noticeAt(_time(n.startedAt, l.localeName)),
         channel: NoticeChannel.alerts,
         payload: NotificationTarget(route: '/event/${n.hubId}/${n.eventId}', hubId: n.hubId, cameraId: n.cameraId).toJson(),

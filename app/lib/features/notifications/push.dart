@@ -33,8 +33,12 @@ class EventNotice extends Notice {
     required this.cameraName,
     required this.startedAt,
     this.thumbnail,
+    this.labels = const [],
   }) : super(hubId);
   final String eventId, type;
+
+  /// What the hub recognised (Phase 3): person, vehicle, animal.
+  final List<String> labels;
   final String? cameraId, cameraName;
   final DateTime startedAt;
   final Uint8List? thumbnail;
@@ -185,6 +189,7 @@ Future<Notice?> decodePush(Map<String, String> data, {required HomeKeys keys, re
           hubId: hubId,
           eventId: eventId,
           type: content['type'] as String? ?? 'motion',
+          labels: ((content['labels'] as List?) ?? const []).whereType<String>().toList(),
           cameraId: content['cameraId'] as String?,
           cameraName: content['cameraName'] as String?,
           startedAt: DateTime.tryParse(content['startedAt'] as String? ?? '') ?? DateTime.now(),

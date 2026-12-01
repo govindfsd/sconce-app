@@ -73,7 +73,7 @@ var ErrOutsideZones = errors.New("movement outside the activity zones")
 
 // RaiseEvent makes an event as if the camera saw it. at, when set, is where the movement was
 // (fractions of the picture); movement outside the camera's activity zones makes no event.
-func (h *Hub) RaiseEvent(typ, cameraID string, at *[2]float64) (*api.Event, error) {
+func (h *Hub) RaiseEvent(typ, cameraID string, at *[2]float64, labels ...string) (*api.Event, error) {
 	kind, ok := EventTypes[typ]
 	if !ok {
 		return nil, api.Validation("type", "Unknown event type "+typ+".")
@@ -109,7 +109,12 @@ func (h *Hub) RaiseEvent(typ, cameraID string, at *[2]float64) (*api.Event, erro
 			return nil, ErrOutsideZones
 		}
 	}
-	return h.createEventLocked(typ, cam, 0), nil
+	for _, l := range labels {
+		if !slices.Contains(h.cfg.Labels, l) {
+			return nil, api.Validation("labels", "This hub does not recognise "+l+".")
+		}
+	}
+	return h.createLabelledEventLocked(typ, labels, cam, 0), nil
 }
 
 // capturing types need the camera's picture, so a camera in privacy mode never makes them.
@@ -119,7 +124,33 @@ func capturing(typ string) bool {
 }
 
 // createEventLocked stores an event, broadcasts it and sends pushes. Caller holds h.mu.
+func (h *Hub) labelsFeature() []string {
+	if h.cfg.Labels == nil {
+		return []string{}
+	}
+	return h.cfg.Labels
+}
+
+// randomLabels: what the mock "recognised" in movement it raises on its timer.
+func (h *Hub) randomLabels() []string {
+	if len(h.cfg.Labels) == 0 {
+		return nil
+	}
+	switch rand.IntN(5) {
+	case 0, 1:
+		return []string{h.cfg.Labels[0]}
+	case 2, 3:
+		return []string{h.cfg.Labels[rand.IntN(len(h.cfg.Labels))]}
+	}
+	return nil // movement it could not put a name to
+}
+
 func (h *Hub) createEventLocked(typ string, cam *camRec, seconds int) *api.Event {
+	return h.createLabelledEventLocked(typ, nil, cam, seconds)
+}
+
+// createLabelledEventLocked is createEventLocked with what the hub recognised (motion only).
+func (h *Hub) createLabelledEventLocked(typ string, labels []string, cam *camRec, seconds int) *api.Event {
 	kind := EventTypes[typ]
 	now := time.Now().Truncate(time.Second)
 	h.st.EventSeq++
@@ -129,6 +160,9 @@ func (h *Hub) createEventLocked(typ string, cam *camRec, seconds int) *api.Event
 	}
 	if typ == "person" {
 		e.Labels = []string{"person"}
+	}
+	if typ == "motion" && len(labels) > 0 {
+		e.Labels = labels
 	}
 	if kind.clip {
 		end := now.Add(assets.ClipDurationS * time.Second)
@@ -147,7 +181,7 @@ func (h *Hub) createEventLocked(typ string, cam *camRec, seconds int) *api.Event
 	armed := cam != nil && rules.Armed(cam.ID, cam.Alerts, h.st.Mode, h.st.Modes, now, h.loc)
 	var recipients []string
 	for _, m := range h.st.Members {
-		if rules.ShouldNotify(typ, camID, armed, h.prefsLocked(m.UID), h.st.Snoozes[m.UID], now, h.loc) {
+		if rules.ShouldNotify(typ, e.Labels, camID, armed, h.prefsLocked(m.UID), h.st.Snoozes[m.UID], now, h.loc) {
 			recipients = append(recipients, m.UID)
 		}
 	}
@@ -178,6 +212,7 @@ func (h *Hub) createEventLocked(typ string, cam *camRec, seconds int) *api.Event
 // PushContent is the decrypted `enc` of a push (section 7.3).
 type PushContent struct {
 	Type       string    `json:"type"`
+	Labels     []string  `json:"labels,omitempty"`
 	CameraID   *string   `json:"cameraId"`
 	CameraName *string   `json:"cameraName"`
 	StartedAt  time.Time `json:"startedAt"`
@@ -185,7 +220,7 @@ type PushContent struct {
 
 func (h *Hub) notifyMessageLocked(e *api.Event, cam *camRec, thumb []byte, recipients []string) api.Control {
 	key := h.st.HomeKeys[0]
-	content := PushContent{Type: e.Type, CameraID: e.CameraID, StartedAt: e.StartedAt}
+	content := PushContent{Type: e.Type, Labels: e.Labels, CameraID: e.CameraID, StartedAt: e.StartedAt}
 	if cam != nil {
 		n := cam.Name
 		content.CameraName = &n
@@ -237,7 +272,7 @@ func (h *Hub) eventGenerator(ctx context.Context) {
 				// Movement somewhere in the picture: the camera's activity zones decide.
 				cam := online[rand.IntN(len(online))]
 				if rules.InActiveArea(cam.Alerts.Zones, rand.Float64(), rand.Float64()) {
-					h.createEventLocked(typ, cam, 0)
+					h.createLabelledEventLocked(typ, h.randomLabels(), cam, 0)
 				}
 			}
 			h.mu.Unlock()
@@ -283,6 +318,10 @@ func (h *Hub) listEvents(w http.ResponseWriter, r *http.Request) error {
 	if s := q.Get("type"); s != "" {
 		types = strings.Split(s, ",")
 	}
+	var labels []string
+	if s := q.Get("label"); s != "" {
+		labels = strings.Split(s, ",")
+	}
 	cams := q["cameraId"]
 	important := q.Get("important") == "true"
 	var before int64 = 1 << 62
@@ -302,7 +341,8 @@ func (h *Hub) listEvents(w http.ResponseWriter, r *http.Request) error {
 		if e.Seq >= before {
 			continue
 		}
-		if len(types) > 0 && !slices.Contains(types, e.Type) ||
+		if len(labels) > 0 && !slices.ContainsFunc(e.Labels, func(l string) bool { return slices.Contains(labels, l) }) ||
+			len(types) > 0 && !slices.Contains(types, e.Type) ||
 			len(cams) > 0 && (e.CameraID == nil || !slices.Contains(cams, *e.CameraID)) ||
 			important && !e.Important ||
 			!from.IsZero() && e.StartedAt.Before(from) ||

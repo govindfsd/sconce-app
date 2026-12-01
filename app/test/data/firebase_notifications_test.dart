@@ -79,6 +79,14 @@ void main() {
       expect((t.destination, t.askAway, t.hubId), ('/home', true, 'HUB-1'));
     });
 
+    test('what the hub recognised names the alert', () {
+      final c = systemNoticeContent(
+        EventNotice(hubId: 'H', eventId: 'e', type: 'motion', labels: const ['vehicle'], cameraId: 'C', cameraName: 'Gate', startedAt: DateTime(2026, 12, 1, 9)),
+        l,
+      );
+      expect(c.title, 'Gate · Vehicle');
+    });
+
     test('a payload that is not ours opens nothing', () {
       expect(NotificationTarget.parse('not json'), isNull);
       expect(NotificationTarget.parse(jsonEncode({'route': 'https://evil.example'})), isNull);

@@ -71,7 +71,8 @@ func start(t *testing.T) *env {
 	addr := ln.Addr().String()
 	ln.Close()
 	h, err := hub.New(hub.Config{DataDir: dir + "/hub", Seed: "test", ListenAddr: addr,
-		RelayURL: "ws" + strings.TrimPrefix(rs.URL, "http"), SetupStepDelay: 20 * time.Millisecond, AdoptDelay: 100 * time.Millisecond})
+		RelayURL: "ws" + strings.TrimPrefix(rs.URL, "http"), SetupStepDelay: 20 * time.Millisecond, AdoptDelay: 100 * time.Millisecond,
+		Labels: []string{"person", "vehicle", "animal"}})
 	if err != nil {
 		t.Fatal(err)
 	}

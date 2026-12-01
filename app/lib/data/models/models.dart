@@ -15,6 +15,9 @@ abstract class Features with _$Features {
     @Default(false) bool talk,
     @Default(false) bool siren,
     @Default(false) bool zones,
+
+    /// What the hub can recognise in movement: person, vehicle, animal (Phase 3).
+    @Default(<String>[]) List<String> labels,
   }) = _Features;
   factory Features.fromJson(Map<String, dynamic> json) => _$FeaturesFromJson(json);
 }
@@ -315,6 +318,9 @@ abstract class NotificationPrefs with _$NotificationPrefs {
   const factory NotificationPrefs({
     @Default(<String, bool>{}) Map<String, bool> types,
     @Default(QuietHours()) QuietHours quietHours,
+
+    /// Which recognised things alert (person, vehicle, animal); missing means yes.
+    @Default(<String, bool>{}) Map<String, bool> labels,
   }) = _NotificationPrefs;
   factory NotificationPrefs.fromJson(Map<String, dynamic> json) => _$NotificationPrefsFromJson(json);
 }

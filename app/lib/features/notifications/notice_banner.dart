@@ -89,7 +89,7 @@ class _NoticeCardState extends ConsumerState<_NoticeCard> {
           n.thumbnail == null
               ? Icon(eventIcon(n.type), size: 32)
               : ClipRRect(borderRadius: BorderRadius.circular(8), child: Image.memory(n.thumbnail!, width: 88, height: 50, fit: BoxFit.cover)),
-          l.noticeTitle(n.cameraName ?? l.evHub, eventTypeText(l, n.type)),
+          l.noticeTitle(n.cameraName ?? l.evHub, eventWhat(l, n.type, n.labels)),
           l.noticeAt(timeText(context, n.startedAt)),
           () => _go('/event/${n.hubId}/${n.eventId}'),
           [

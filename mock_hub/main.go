@@ -32,6 +32,7 @@ func main() {
 		mdns         = flag.Bool("mdns", true, "advertise the hub with mDNS")
 		events       = flag.Duration("event-interval", 2*time.Minute, "raise a motion event this often (0 = never)")
 		person       = flag.Bool("person", false, "pretend the hub can tell people from other movement")
+		labels       = flag.String("labels", "person,vehicle,animal", "what the hub pretends to recognise in movement (empty = nothing)")
 		ble          = flag.Bool("ble", true, "report Bluetooth setup as available")
 		maxCams      = flag.Int("max-cameras", 3, "cameras per hub")
 		maxLive      = flag.Int("max-live", 2, "live views at once")
@@ -67,7 +68,7 @@ func main() {
 	}
 	h, err := hub.New(hub.Config{
 		DataDir: filepath.Join(*data, "hub"), Seed: *seed, HubID: *hubID, ListenAddr: *hubAddr,
-		RelayURL: "ws://127.0.0.1:" + relayPort, MDNS: *mdns, EventInterval: *events, Person: *person, BLE: *ble,
+		RelayURL: "ws://127.0.0.1:" + relayPort, MDNS: *mdns, EventInterval: *events, Person: *person, Labels: splitList(*labels), BLE: *ble,
 		MaxCameras: *maxCams, MaxLiveSessions: *maxLive, SetupStepDelay: *stepDelay, AdoptDelay: *adoptDelay,
 	})
 	if err != nil {
@@ -126,4 +127,14 @@ func lanIP() string {
 		}
 	}
 	return "localhost"
+}
+
+func splitList(s string) []string {
+	out := []string{}
+	for _, x := range strings.Split(s, ",") {
+		if x = strings.TrimSpace(x); x != "" {
+			out = append(out, x)
+		}
+	}
+	return out
 }

@@ -177,6 +177,7 @@ class HubClient {
   Future<({List<HubEvent> items, String? next})> events({
     List<String>? cameraIds,
     List<String>? types,
+    List<String>? labels,
     DateTime? from,
     DateTime? to,
     bool importantOnly = false,
@@ -187,6 +188,7 @@ class HubClient {
       'limit=$limit',
       ...?cameraIds?.map((c) => 'cameraId=${Uri.encodeQueryComponent(c)}'),
       if (types != null && types.isNotEmpty) 'type=${types.join(',')}',
+      if (labels != null && labels.isNotEmpty) 'label=${labels.join(',')}',
       if (from != null) 'from=${Uri.encodeQueryComponent(from.toUtc().toIso8601String())}',
       if (to != null) 'to=${Uri.encodeQueryComponent(to.toUtc().toIso8601String())}',
       if (importantOnly) 'important=true',

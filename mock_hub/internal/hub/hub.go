@@ -47,6 +47,7 @@ type Config struct {
 	MaxLiveSessions int
 	FactoryCameras  int
 	Person          bool
+	Labels          []string // what the mock pretends to recognise (person, vehicle, animal)
 	BLE             bool
 	// SetupStepDelay paces the fake Wi-Fi setup steps; AdoptDelay the camera joining.
 	SetupStepDelay time.Duration

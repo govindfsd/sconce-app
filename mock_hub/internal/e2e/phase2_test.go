@@ -417,3 +417,36 @@ func TestAutoArm(t *testing.T) {
 	presence("home")
 	waitFor(t, "Home on arrival", func() bool { return mode() == "home" })
 }
+
+// Labels (Phase 3): the hub says what it recognises; events carry labels; members choose which
+// labels alert (animals are off by default); the event list filters by label.
+func TestLabels(t *testing.T) {
+	e, tok, camID := setupClaimed(t)
+	local := e.localClient()
+	var h api.Hub
+	must(t, do(t, local, "GET", e.localURL("/api/v1/hub"), tok, nil), 200).json(t, &h)
+	if strings.Join(h.Features.Labels, ",") != "person,vehicle,animal" {
+		t.Fatalf("features.labels %v", h.Features.Labels)
+	}
+	raise := func(label string) api.Event {
+		var ev api.Event
+		must(t, do(t, http.DefaultClient, "POST", e.debug.URL+"/debug/events", "", map[string]any{"type": "motion", "cameraId": camID, "labels": []string{label}}), 201).json(t, &ev)
+		return ev
+	}
+	v := raise("vehicle")
+	a := raise("animal")
+	if strings.Join(v.Labels, ",") != "vehicle" || !v.Alerted {
+		t.Fatalf("vehicle: labels %v alerted %v", v.Labels, v.Alerted)
+	}
+	if a.Alerted {
+		t.Fatal("an animal alerted although animals are off by default")
+	}
+	var list struct{ Items []api.Event }
+	must(t, do(t, local, "GET", e.localURL("/api/v1/events?label=vehicle"), tok, nil), 200).json(t, &list)
+	if len(list.Items) != 1 || list.Items[0].ID != v.ID {
+		t.Fatalf("label filter: %+v", list.Items)
+	}
+	if r := do(t, http.DefaultClient, "POST", e.debug.URL+"/debug/events", "", map[string]any{"type": "motion", "cameraId": camID, "labels": []string{"dragon"}}); r.status != 400 {
+		t.Fatalf("unknown label accepted: %d", r.status)
+	}
+}

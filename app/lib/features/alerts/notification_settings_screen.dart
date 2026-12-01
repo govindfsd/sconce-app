@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/widgets/state_views.dart';
 import '../../data/models/models.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../events/event_text.dart' show labelText;
 import 'alert_widgets.dart';
 import 'alerts_controller.dart';
 
@@ -62,6 +63,19 @@ class _Body extends StatelessWidget {
           value: prefs.types[t] ?? true,
           onChanged: (v) => saveOrSay(context, () => controller.setType(t, v)),
         ),
+      if (state.labels.isNotEmpty) ...[
+        const Divider(height: 32),
+        Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 4), child: Text(l.notifLabelsTitle, style: Theme.of(context).textTheme.titleMedium)),
+        Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 4), child: Text(l.notifLabelsHint, style: Theme.of(context).textTheme.bodyMedium)),
+        for (final lab in state.labels)
+          SwitchListTile(
+            key: Key('label-$lab'),
+            title: Text(labelText(l, lab)),
+            subtitle: lab == 'animal' ? Text(l.notifLabelAnimalHint) : null,
+            value: prefs.labels[lab] ?? true,
+            onChanged: prefs.types['motion'] == false ? null : (v) => saveOrSay(context, () => controller.setLabel(lab, v)),
+          ),
+      ],
       const Divider(height: 32),
       SwitchListTile(
         key: const Key('quiet-hours'),

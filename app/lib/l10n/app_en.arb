@@ -1075,5 +1075,11 @@
   "gridTitle": "All cameras",
   "gridOpen": "See all cameras",
   "gridHintLocal": "Pictures refresh every 2 seconds. Tap a camera for live video.",
-  "gridHintRemote": "Away from home, pictures refresh every 10 seconds to save data. Tap a camera for live video."
+  "gridHintRemote": "Away from home, pictures refresh every 10 seconds to save data. Tap a camera for live video.",
+  "labelPerson": "Person",
+  "labelVehicle": "Vehicle",
+  "labelAnimal": "Animal",
+  "notifLabelsTitle": "What movement alerts you",
+  "notifLabelsHint": "Your hub can tell what moved. Movement it cannot name still alerts.",
+  "notifLabelAnimalHint": "Off at first: pets and street dogs cause many alerts."
 }

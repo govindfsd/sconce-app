@@ -153,7 +153,7 @@ class _DetailState extends ConsumerState<_Detail> {
     }
 
     final rows = <(String, String)>[
-      (l.evDetailType, eventTypeText(l, e.type)),
+      (l.evDetailType, eventWhat(l, e.type, e.labels)),
       (l.evDetailCamera, source),
       (l.evDetailTime, fullTimeText(context, e.startedAt)),
       if (e.clip.available) (l.evDetailLength, l.evSeconds(e.clip.durationS)),

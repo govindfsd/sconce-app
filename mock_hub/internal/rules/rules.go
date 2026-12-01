@@ -69,6 +69,17 @@ func Armed(cameraID string, alerts api.Alerts, mode string, modes api.Modes, t t
 	return false
 }
 
+// LabelsWanted: movement the hub recognised alerts when any of its labels is wanted.
+// A label missing from the member's choices counts as wanted.
+func LabelsWanted(labels []string, want map[string]bool) bool {
+	for _, l := range labels {
+		if v, ok := want[l]; !ok || v {
+			return true
+		}
+	}
+	return false
+}
+
 // SecurityTypes need the camera to be armed.
 var SecurityTypes = []string{"motion", "person", "tamper"}
 
@@ -77,8 +88,11 @@ var QuietTypes = []string{"motion", "person", "storage_low", "camera_battery_low
 
 // ShouldNotify reports whether a member with prefs and snoozes is told about an event
 // of evType from cameraID (empty for hub events) at t. armed is armed(camera, t).
-func ShouldNotify(evType, cameraID string, armed bool, prefs api.NotificationPrefs, snoozes []api.Snooze, t time.Time, loc *time.Location) bool {
+func ShouldNotify(evType string, labels []string, cameraID string, armed bool, prefs api.NotificationPrefs, snoozes []api.Snooze, t time.Time, loc *time.Location) bool {
 	if evType == "manual" || !prefs.Types[evType] {
+		return false
+	}
+	if len(labels) > 0 && !LabelsWanted(labels, prefs.Labels) {
 		return false
 	}
 	if slices.Contains(SecurityTypes, evType) && !armed {
