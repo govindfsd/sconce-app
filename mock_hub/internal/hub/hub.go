@@ -83,6 +83,7 @@ type Hub struct {
 	talk           map[string]string // camera ID → session ID holding the talk turn
 	update         *api.Updates      // nil until an update ran
 	pendingBackups map[string][]byte // sealed clips waiting for an upload link
+	uploading      map[string]bool   // event IDs whose upload is under way
 	ring           *ring
 	clients        map[*wsClient]struct{}
 	link           *relayLink

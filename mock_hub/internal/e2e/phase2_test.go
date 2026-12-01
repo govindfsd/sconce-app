@@ -292,8 +292,9 @@ func TestFirmwareUpdate(t *testing.T) {
 		if m.Type != "update.progress" {
 			return false
 		}
-		var p api.Updates
-		remarshal(m.Data, &p)
+		var w struct{ Updates api.Updates }
+		remarshal(m.Data, &w)
+		p := w.Updates
 		sawRestart = sawRestart || p.State == "restarting"
 		return p.State == "done"
 	})
@@ -393,6 +394,11 @@ func TestAutoArm(t *testing.T) {
 		presence("home")
 		presence("away")
 		waitFor(t, "the hub to ask", func() bool { return events("everyone_left") == i })
+		presence("away") // the phone reports again: no second question
+		time.Sleep(50 * time.Millisecond)
+		if n := events("everyone_left"); n != i {
+			t.Fatalf("asked %d times", n)
+		}
 		if mode() != "home" {
 			t.Fatal("switched without asking")
 		}
@@ -512,6 +518,18 @@ func TestCloudBackup(t *testing.T) {
 	if r, _ := http.Get(dl.URL); r.StatusCode != 404 {
 		t.Fatalf("object still there: %d", r.StatusCode)
 	}
+
+	// Un-marked while the upload is still under way: nothing may stay behind, and the space used
+	// must come back to zero (a hidden record would eat the 1 GB).
+	for range 5 {
+		must(t, do(t, local, "PATCH", e.localURL("/api/v1/events/"+ev.ID), tok, map[string]bool{"important": true}), 200)
+		must(t, do(t, local, "PATCH", e.localURL("/api/v1/events/"+ev.ID), tok, map[string]bool{"important": false}), 200)
+	}
+	time.Sleep(300 * time.Millisecond)
+	waitFor(t, "no copies and no space used", func() bool {
+		do(t, http.DefaultClient, "GET", e.relayURL+"/v1/hubs/"+info.HubID+"/backups", owner, nil).json(t, &list)
+		return len(list.Items) == 0 && list.UsedBytes == 0
+	})
 }
 
 // Critical alerts (Phase 3): only for members who chose them, only security alerts while Away or Night.

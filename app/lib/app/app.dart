@@ -84,25 +84,43 @@ class _SconceAppState extends ConsumerState<SconceApp> {
     }
   }
 
-  /// A tapped notification: open its screen (under the lock, if the app is locked).
+  /// A notification button (Switch to Away, Snooze) waiting for the app lock to be passed.
+  NotificationTarget? _pendingAction;
+
+  bool get _unlocked {
+    final lock = ref.read(appLockProvider);
+    return lock.hasValue && !(lock.value?.locked ?? true) && ref.read(authUserProvider).value != null;
+  }
+
+  /// A tapped notification: open its screen (under the lock, if the app is locked). Its buttons
+  /// change things at home, so like shortcuts they run only once the lock is passed.
   Future<void> _openNotification(NotificationTarget t) async {
-    if (t.action == 'away' && t.hubId != null) {
-      try {
-        await (await ref.read(hubClientProvider(t.hubId!).future)).setMode('away');
-      } catch (_) {}
-      unawaited(ref.read(routerProvider).push('/home'));
-      return;
-    }
-    if (t.action == 'snooze' && t.hubId != null && t.cameraId != null) {
-      try {
-        final c = await ref.read(hubClientProvider(t.hubId!).future);
-        await c.snooze(t.cameraId!, 30);
-      } catch (_) {
-        // The camera screen shows its alerts state; the person can snooze from there.
-      }
+    if ((t.action == 'away' && t.hubId != null) || (t.action == 'snooze' && t.hubId != null && t.cameraId != null)) {
+      _pendingAction = t;
+      await _runPendingAction();
       return;
     }
     unawaited(ref.read(routerProvider).push(t.destination));
+  }
+
+  Future<void> _runPendingAction() async {
+    final t = _pendingAction;
+    if (t == null || !mounted || !_unlocked) return;
+    _pendingAction = null;
+    try {
+      final c = await ref.read(hubClientProvider(t.hubId!).future);
+      if (t.action == 'snooze') {
+        await c.snooze(t.cameraId!, 30);
+        return;
+      }
+      // Viewers cannot change the mode: just show them the home.
+      final hubs = await ref.read(myHubsProvider.future);
+      final role = hubs.where((h) => h.hubId == t.hubId).firstOrNull?.role ?? 'viewer';
+      if (role != 'viewer') await c.setMode('away');
+    } catch (_) {
+      // The screens show the hub's real state; the person can do it there.
+    }
+    unawaited(ref.read(routerProvider).push('/home'));
   }
 
   @override
@@ -118,7 +136,10 @@ class _SconceAppState extends ConsumerState<SconceApp> {
     final locked = ref.watch(appLockProvider).value?.locked ?? false;
     // A shortcut that arrived while locked runs as soon as the lock is passed.
     ref.listen(appLockProvider, (_, next) {
-      if (next.value?.locked == false) _runPending();
+      if (next.value?.locked == false) {
+        _runPending();
+        _runPendingAction();
+      }
     });
     return MaterialApp.router(
       // The lock covers whatever screen is underneath, so the person lands where they were going.

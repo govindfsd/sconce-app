@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 
@@ -263,7 +264,7 @@ func (h *Hub) addMessage(w http.ResponseWriter, r *http.Request) error {
 	h.st.MessageAudio[m.ID] = data
 	h.logLocked("message_added", principalOf(r).UID, "", map[string]string{"name": name})
 	h.saveLocked()
-	h.broadcastLocked("messages.updated", map[string]any{"items": h.st.Messages})
+	h.broadcastLocked("messages.updated", map[string]any{"items": slices.Clone(h.st.Messages)})
 	api.WriteJSON(w, 201, m)
 	return nil
 }
@@ -289,7 +290,7 @@ func (h *Hub) deleteMessage(w http.ResponseWriter, r *http.Request) error {
 		return api.NotFound()
 	}
 	h.logLocked("message_removed", principalOf(r).UID, "", map[string]string{"name": gone.Name})
-	out := h.st.Messages[:0]
+	out := []api.SpokenMessage{}
 	for _, m := range h.st.Messages {
 		if m.ID != id {
 			out = append(out, m)
@@ -298,7 +299,7 @@ func (h *Hub) deleteMessage(w http.ResponseWriter, r *http.Request) error {
 	h.st.Messages = out
 	delete(h.st.MessageAudio, id)
 	h.saveLocked()
-	h.broadcastLocked("messages.updated", map[string]any{"items": h.st.Messages})
+	h.broadcastLocked("messages.updated", map[string]any{"items": slices.Clone(h.st.Messages)})
 	w.WriteHeader(204)
 	return nil
 }

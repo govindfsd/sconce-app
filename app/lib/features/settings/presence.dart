@@ -41,7 +41,19 @@ class PlatformPresenceWatcher implements PresenceWatcher {
   @override
   Future<void> start(String hubId) async {
     final here = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.high));
-    await _store.write(_homeKey(hubId), jsonEncode({'lat': here.latitude, 'lng': here.longitude}));
+    try {
+      await _watch(hubId, here);
+    } catch (_) {
+      // Half set up is worse than off: undo, so the switch shows the truth.
+      try {
+        await NativeGeofenceManager.instance.removeGeofenceById(_fenceId(hubId));
+      } catch (_) {}
+      await _store.delete(_homeKey(hubId));
+      rethrow;
+    }
+  }
+
+  Future<void> _watch(String hubId, Position here) async {
     await NativeGeofenceManager.instance.initialize();
     await NativeGeofenceManager.instance.createGeofence(
       Geofence(
@@ -55,6 +67,8 @@ class PlatformPresenceWatcher implements PresenceWatcher {
       presenceCallback,
     );
     await _relay.setPresence(hubId, deviceId: _deviceId, state: 'home');
+    // Remembered only once everything worked (isOn reads this).
+    await _store.write(_homeKey(hubId), jsonEncode({'lat': here.latitude, 'lng': here.longitude}));
   }
 
   @override

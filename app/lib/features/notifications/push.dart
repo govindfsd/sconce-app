@@ -133,8 +133,19 @@ class HomeKeys {
     return (await refresh(hubId))[keyId];
   }
 
+  Future<void> _queue = Future.value();
+
+  /// Runs [f] after every earlier key-list change (the list is read and rewritten).
+  Future<T> _serial<T>(Future<T> Function() f) {
+    final next = _queue.then((_) => f());
+    _queue = next.then((_) {}, onError: (_) {});
+    return next;
+  }
+
   /// Fetches and saves the hub's current and previous keys.
-  Future<Map<String, List<int>>> refresh(String hubId) async {
+  Future<Map<String, List<int>>> refresh(String hubId) => _serial(() => _refresh(hubId));
+
+  Future<Map<String, List<int>>> _refresh(String hubId) async {
     final k = await _fetch(hubId);
     final names = {...await _names()};
     for (final e in k.all.entries) {
@@ -146,7 +157,9 @@ class HomeKeys {
   }
 
   /// Forgets every key (signing out: this phone must no longer read the home's alerts).
-  Future<void> clear() async {
+  Future<void> clear() => _serial(_clear);
+
+  Future<void> _clear() async {
     for (final n in await _names()) {
       await _store.delete(n);
     }

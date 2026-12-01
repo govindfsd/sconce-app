@@ -57,7 +57,7 @@ class SmsScreen extends ConsumerWidget {
               onPressed: () {
                 final p = normalisePhone(phone.text);
                 if (p == null || p.isEmpty) return set(() => error = l.smsBadPhone);
-                Navigator.pop(d, SmsNumber(name: name.text.trim(), phone: p));
+                Navigator.pop(d, SmsNumber(name: _short(name.text.trim()), phone: p));
               },
               child: Text(l.commonSave),
             ),
@@ -135,14 +135,14 @@ class SmsScreen extends ConsumerWidget {
         if (mine.isNotEmpty && !have.contains(mine))
           TextButton.icon(
             key: const Key('sms-add-mine'),
-            onPressed: () => _save(context, ref, s, numbers: [...s.numbers, SmsNumber(name: me!.displayName, phone: mine)]),
+            onPressed: () => _save(context, ref, s, numbers: [...s.numbers, SmsNumber(name: _short(me!.displayName), phone: mine)]),
             icon: const Icon(Icons.add),
             label: Text(l.smsAddMine(mine)),
           ),
         if (em != null && em.phone.isNotEmpty && !have.contains(em.phone))
           TextButton.icon(
             key: const Key('sms-add-emergency'),
-            onPressed: () => _save(context, ref, s, numbers: [...s.numbers, SmsNumber(name: em.name, phone: em.phone)]),
+            onPressed: () => _save(context, ref, s, numbers: [...s.numbers, SmsNumber(name: _short(em.name), phone: em.phone)]),
             icon: const Icon(Icons.add),
             label: Text(l.smsAddEmergency(em.name, em.phone)),
           ),
@@ -172,3 +172,6 @@ class SmsScreen extends ConsumerWidget {
     ]);
   }
 }
+
+/// The hub keeps names of at most 40 characters.
+String _short(String s) => s.characters.length <= 40 ? s : s.characters.take(40).toString();

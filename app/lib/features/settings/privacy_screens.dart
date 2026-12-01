@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import 'presence.dart' show presenceWatcherProvider;
+import '../account/sign_out.dart' show stopPresence;
 import '../../core/util/messages.dart';
 import '../../data/auth/auth_service.dart';
 import '../../l10n/gen/app_localizations.dart';
@@ -78,6 +80,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
       // Password accounts type it; Google accounts confirm with Google. The relay needs a recent sign-in.
       await auth.reauthenticate(_password.text);
       await ref.read(relayApiProvider).deleteAccount();
+      await stopPresence(ref.read(presenceWatcherProvider), ref.read(myHubsProvider).value ?? const []);
       ref.read(hubTokensProvider).clear();
       await ref.read(appLockStoreProvider).clear();
       await ref.read(secureStoreProvider).deleteAll();

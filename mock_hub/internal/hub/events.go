@@ -427,9 +427,7 @@ func (h *Hub) deleteEvent(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if gone.BackedUp {
-		h.dropBackupLocked(gone)
-	}
+	h.dropBackupLocked(gone)
 	h.st.Events = slices.DeleteFunc(h.st.Events, func(e *api.Event) bool { return e.ID == id })
 	delete(h.thumbs(), id)
 	h.saveLocked()

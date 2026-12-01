@@ -60,9 +60,13 @@ class BackupScreen extends ConsumerWidget {
       final clip = await openSealed(key, sealed, '$hubId|${c.eventId}|clip');
       final dir = await ref.read(tempDirProvider)();
       final f = File('${dir.path}/sconce-${c.eventId}.mp4');
-      await f.writeAsBytes(clip);
-      await ref.read(mediaSaverProvider).saveVideo(f.path);
-      await f.delete();
+      try {
+        await f.writeAsBytes(clip);
+        await ref.read(mediaSaverProvider).saveVideo(f.path);
+      } finally {
+        // The opened clip must not stay on the phone outside the photo library.
+        if (await f.exists()) await f.delete();
+      }
       if (context.mounted) say(context, l.backupSaved);
     } catch (e) {
       if (context.mounted) say(context, errorMessage(l, e));

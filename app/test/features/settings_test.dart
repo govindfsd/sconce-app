@@ -310,11 +310,19 @@ class FakePresence implements PresenceWatcher {
 }
 
 class FakeRecorder implements MessageRecorder {
-  bool started = false;
+  bool started = false, running = false;
+  Duration startTakes = Duration.zero;
   @override
-  Future<void> start() async => started = true;
+  Future<void> start() async {
+    await Future<void>.delayed(startTakes);
+    started = running = true;
+  }
+
   @override
-  Future<({Uint8List audio, double seconds})?> stop() async => (audio: Uint8List.fromList([1, 2, 3]), seconds: 4.2);
+  Future<({Uint8List audio, double seconds})?> stop() async {
+    running = false;
+    return (audio: Uint8List.fromList([1, 2, 3]), seconds: 4.2);
+  }
   @override
   Future<void> dispose() async {}
 }
@@ -527,6 +535,10 @@ void main() {
     expect(find.byType(LiveScreen), findsNothing);
     await tapAndSettle(tester, find.byKey(const Key('grid-$camId')));
     await settleUntil(tester, find.byType(LiveScreen));
+    // Under live view the grid stops asking for pictures (data costs money; the hub is small).
+    final underLive = hub.snapshots;
+    await settle(tester, const Duration(seconds: 25));
+    expect(hub.snapshots, underLive);
   });
 
   testWidgets('quick actions and widget taps: switch mode, open the last alert', (tester) async {
@@ -659,6 +671,16 @@ void main() {
     await settleUntil(tester, find.byKey(const Key('hub-messages')));
     await tapAndSettle(tester, find.byKey(const Key('hub-messages')));
     await settleUntil(tester, find.text('No messages yet.'));
+
+    // A quick tap while the microphone is still opening must not leave it recording.
+    recorder.startTakes = const Duration(milliseconds: 300);
+    final tap = await tester.startGesture(tester.getCenter(find.byKey(const Key('record-message'))));
+    await tester.pump(const Duration(milliseconds: 50));
+    await tap.up();
+    await settle(tester, const Duration(seconds: 1));
+    expect(recorder.running, isFalse, reason: 'closed as soon as it opened');
+    expect(find.text('Recording… let go to finish'), findsNothing);
+    recorder.startTakes = Duration.zero;
 
     final g = await tester.startGesture(tester.getCenter(find.byKey(const Key('record-message'))));
     await settle(tester);

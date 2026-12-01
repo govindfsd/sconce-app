@@ -27,7 +27,8 @@ class UpdatesController extends AsyncNotifier<Updates> {
     // because the hub drops off for a minute when it restarts.
     unawaited(ref.watch(hubRealtimeProvider(hubId).future).then((rt) {
       final sub = rt.messages.where((m) => m.type == 'update.progress').listen((m) {
-        if (ref.mounted) _set(Updates.fromJson(m.data));
+        final u = m.data['updates'];
+        if (ref.mounted && u is Map<String, dynamic>) _set(Updates.fromJson(u)); // contract 7.7: {updates}
       });
       ref.onDispose(sub.cancel);
     }).catchError((Object _) {}));
@@ -56,7 +57,8 @@ class UpdatesController extends AsyncNotifier<Updates> {
 
   Future<void> install() async {
     final c = await ref.read(hubClientProvider(hubId).future);
-    _set(await c.installUpdates());
+    final u = await c.installUpdates();
+    if (ref.mounted) _set(u);
   }
 }
 

@@ -24,7 +24,10 @@ func (h *Hub) autoArmRoutes(m *http.ServeMux) {
 func (h *Hub) autoArmViewLocked() api.AutoArm {
 	a := h.st.AutoArm
 	a.Phones = 0
-	for _, devs := range h.st.Presence {
+	for uid, devs := range h.st.Presence {
+		if !h.isMemberLocked(uid) {
+			continue
+		}
 		for _, st := range devs {
 			if st != "off" {
 				a.Phones++
@@ -79,6 +82,9 @@ func (h *Hub) evaluatePresenceLocked(arrived bool) {
 	switch {
 	case phones > 0 && home == 0 && h.st.Mode != "away":
 		if a.ConfirmationsLeft > 0 {
+			if !a.AskedAt.IsZero() && time.Since(a.AskedAt) < autoArmAskWindow {
+				break // already asked; more presence reports must not ask again
+			}
 			a.AskedAt = time.Now()
 			h.createEventLocked("everyone_left", nil, 0)
 		} else {

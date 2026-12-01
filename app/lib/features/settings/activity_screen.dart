@@ -47,8 +47,10 @@ class ActivityController extends AsyncNotifier<ActivityState> {
     try {
       final c = await ref.read(hubClientProvider(hubId).future);
       final page = await c.activity(before: s.nextBefore);
+      if (!ref.mounted) return;
       state = AsyncData(ActivityState(items: [...s.items, ...page.items], nextBefore: page.nextBefore, names: s.names));
     } catch (e) {
+      if (!ref.mounted) return;
       state = AsyncData(ActivityState(items: s.items, nextBefore: s.nextBefore, names: s.names, moreError: e));
     }
   }

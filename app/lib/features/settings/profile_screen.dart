@@ -27,7 +27,7 @@ String? normalisePhone(String s) {
   final t = s.replaceAll(RegExp(r'[\s\-()]'), '');
   if (t.isEmpty) return '';
   if (RegExp(r'^\d{10}$').hasMatch(t)) return '+91$t';
-  if (RegExp(r'^\+\d{7,15}$').hasMatch(t)) return t;
+  if (RegExp(r'^\+[1-9]\d{7,14}$').hasMatch(t)) return t; // E.164, as the hub checks it
   return null;
 }
 

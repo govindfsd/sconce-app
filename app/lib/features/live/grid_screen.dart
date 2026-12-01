@@ -4,6 +4,8 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:clock/clock.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,15 +45,24 @@ class _GridScreenState extends ConsumerState<GridScreen> {
     });
   }
 
+  DateTime? _last;
+
+  /// Ticks every 2 s; refreshes when the interval for the current path has passed, and only
+  /// while this screen is on top (not under live view: that would cost data and load the hub).
   void _schedule() {
     _timer?.cancel();
-    final path = ref.read(homeProvider(widget.hubId)).value?.path;
-    _timer = Timer.periodic(gridEvery(path), (_) => _refresh());
+    _timer = Timer.periodic(const Duration(seconds: 2), (_) {
+      if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
+      final every = gridEvery(ref.read(homeProvider(widget.hubId)).value?.path);
+      if (_last != null && clock.now().difference(_last!) < every - const Duration(milliseconds: 100)) return;
+      _refresh();
+    });
   }
 
   Future<void> _refresh() async {
     if (_busy || !mounted) return;
     _busy = true;
+    _last = clock.now();
     try {
       final home = ref.read(homeProvider(widget.hubId)).value;
       final client = await ref.read(hubClientProvider(widget.hubId).future);
@@ -62,7 +73,7 @@ class _GridScreenState extends ConsumerState<GridScreen> {
           if (!mounted) return;
           setState(() {
             _pictures[c.id] = b;
-            _at[c.id] = DateTime.now();
+            _at[c.id] = clock.now();
           });
         } catch (_) {
           // Keep the last picture; the tile says how old it is.

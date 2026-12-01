@@ -90,7 +90,7 @@ func (h *Hub) installUpdates(w http.ResponseWriter, r *http.Request) error {
 	}
 	h.logLocked("update_started", principalOf(r).UID, "", nil)
 	h.update = &api.Updates{State: "downloading", Queue: queue, Current: &queue[0]}
-	h.broadcastLocked("update.progress", h.updatesLocked())
+	h.broadcastLocked("update.progress", map[string]any{"updates": h.updatesLocked()})
 	go h.runUpdates(queue)
 	api.WriteJSON(w, 202, h.updatesLocked())
 	return nil
@@ -101,7 +101,7 @@ func (h *Hub) runUpdates(queue []string) {
 	set := func(f func(u *api.Updates)) {
 		h.mu.Lock()
 		f(h.update)
-		h.broadcastLocked("update.progress", h.updatesLocked())
+		h.broadcastLocked("update.progress", map[string]any{"updates": h.updatesLocked()})
 		h.mu.Unlock()
 	}
 	for i, target := range queue {

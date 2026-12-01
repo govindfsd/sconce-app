@@ -61,6 +61,7 @@ func (h *Hub) putBackup(w http.ResponseWriter, r *http.Request) error {
 		if h.link != nil {
 			h.link.send(api.Control{Type: "backup.delete"})
 		}
+		h.pendingBackups = nil // uploads under way are dropped when they finish
 		for _, e := range h.st.Events {
 			if e.BackedUp {
 				e.BackedUp = false
@@ -81,12 +82,19 @@ func (h *Hub) importantChangedLocked(e *api.Event) {
 	}
 	if e.Important && e.Clip.Available && !e.BackedUp {
 		h.startBackupLocked(e)
-	} else if !e.Important && e.BackedUp {
+	} else if !e.Important {
 		h.dropBackupLocked(e)
 	}
 }
 
+// dropBackupLocked deletes the copy, also one still being uploaded (the relay already holds a
+// record for it from backup.put).
 func (h *Hub) dropBackupLocked(e *api.Event) {
+	_, pending := h.pendingBackups[e.ID]
+	if !e.BackedUp && !pending && !h.uploading[e.ID] {
+		return
+	}
+	delete(h.pendingBackups, e.ID)
 	if h.link != nil {
 		h.link.send(api.Control{Type: "backup.delete", EventID: e.ID})
 	}
@@ -116,11 +124,40 @@ func (h *Hub) backupURL(m api.Control) {
 		h.st.Backup.Full = m.Error == "BACKUP_FULL"
 		h.saveLocked()
 	}
+	if m.URL != "" && (sealed == nil || !h.st.Backup.Enabled) {
+		// Un-marked, deleted or backup turned off meanwhile: the relay's record must go too.
+		if h.link != nil {
+			h.link.send(api.Control{Type: "backup.delete", EventID: m.EventID})
+		}
+		sealed = nil
+	}
+	if sealed != nil {
+		if h.uploading == nil {
+			h.uploading = map[string]bool{}
+		}
+		h.uploading[m.EventID] = true
+	}
 	h.mu.Unlock()
 	if sealed == nil || m.URL == "" {
 		return
 	}
 	go func() {
+		ok := false
+		defer func() {
+			h.mu.Lock()
+			defer h.mu.Unlock()
+			delete(h.uploading, m.EventID)
+			e, err := h.eventLocked(m.EventID)
+			if ok && err == nil && e.Important && h.st.Backup.Enabled {
+				e.BackedUp = true
+				h.saveLocked()
+				h.broadcastLocked("event.updated", map[string]any{"event": e})
+				h.link.send(api.Control{Type: "backup.done", EventID: e.ID})
+				return
+			}
+			// Failed, or no longer wanted: nothing must stay behind in the cloud.
+			h.link.send(api.Control{Type: "backup.delete", EventID: m.EventID})
+		}()
 		req, _ := http.NewRequest("PUT", m.URL, bytes.NewReader(sealed))
 		req.ContentLength = int64(len(sealed))
 		c := &http.Client{Timeout: 2 * time.Minute}
@@ -129,16 +166,6 @@ func (h *Hub) backupURL(m api.Control) {
 			return
 		}
 		res.Body.Close()
-		if res.StatusCode >= 300 {
-			return
-		}
-		h.mu.Lock()
-		defer h.mu.Unlock()
-		if e, err := h.eventLocked(m.EventID); err == nil && e.Important && h.st.Backup.Enabled {
-			e.BackedUp = true
-			h.saveLocked()
-			h.broadcastLocked("event.updated", map[string]any{"event": e})
-			h.link.send(api.Control{Type: "backup.done", EventID: e.ID})
-		}
+		ok = res.StatusCode < 300
 	}()
 }

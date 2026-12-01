@@ -96,6 +96,9 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
   MessageRecorder? _recorder;
   Timer? _limit;
   bool _recording = false, _saving = false;
+
+  /// The finger is on the button (the recording may not have started yet).
+  bool _held = false;
   ({Uint8List audio, double seconds})? _take;
   final _name = TextEditingController();
 
@@ -109,14 +112,24 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
 
   Future<void> _startRecording() async {
     final l = AppLocalizations.of(context);
+    _held = true;
     final gate = ref.read(permissionGateProvider);
-    if (await gate.status(AppPermission.microphone) != PermissionResult.granted &&
-        await gate.request(AppPermission.microphone) != PermissionResult.granted) {
-      if (mounted) say(context, l.soundMicDenied);
+    if (await gate.status(AppPermission.microphone) != PermissionResult.granted) {
+      // The system's question takes the finger away: ask, then let the person press again.
+      _held = false;
+      final r = await gate.request(AppPermission.microphone);
+      if (r != PermissionResult.granted && mounted) say(context, l.soundMicDenied);
       return;
     }
+    if (!mounted || !_held) return;
     _recorder ??= ref.read(messageRecorderProvider)();
     await _recorder!.start();
+    if (!mounted) return;
+    if (!_held) {
+      // Let go while the microphone was opening: close it straight away.
+      await _recorder!.stop();
+      return;
+    }
     setState(() {
       _recording = true;
       _take = null;
@@ -125,6 +138,7 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
   }
 
   Future<void> _stopRecording() async {
+    _held = false;
     _limit?.cancel();
     if (!_recording) return;
     final take = await _recorder?.stop();
