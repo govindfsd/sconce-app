@@ -14,6 +14,7 @@ String errorMessage(AppLocalizations l, Object error) {
       AuthError.notAvailable => l.authErrorGoogleUnavailable,
       AuthError.tooManyRequests => l.errorRateLimited,
       AuthError.network => l.errorNetwork,
+      AuthError.cancelled => l.errCancelled,
       _ => l.errorGeneric,
     };
   }
@@ -29,6 +30,18 @@ String errorMessage(AppLocalizations l, Object error) {
       'NO_SIM_SIGNAL' => l.errNoSimSignal,
       'CAMERA_PRIVATE' => l.privacyLiveOff,
       'TALK_BUSY' => l.soundTalkBusy,
+      'CAMERA_OFFLINE' => l.liveCameraOffline,
+      'STREAM_BUSY' => l.liveBusy,
+      'IMPORTANT_LIMIT' => l.evImportantLimit,
+      'MESSAGE_LIMIT' => l.errMessageLimit,
+      'UPDATE_RUNNING' => l.errUpdateRunning,
+      'STORAGE_FULL' => l.errStorageFull,
+      'CAMERA_LIMIT' => l.errCameraLimit,
+      'NOT_FOUND' => l.errNotFound,
+      'CONFLICT' => l.errConflict,
+      'RECENT_LOGIN_REQUIRED' => l.errRecentLogin,
+      'EMAIL_NOT_VERIFIED' => l.errEmailNotVerified,
+      'UNSUPPORTED' => l.errUnsupported,
       _ => l.errorGeneric,
     };
   }

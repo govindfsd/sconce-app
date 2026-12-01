@@ -2535,4 +2535,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get criticalHint =>
       'Security alerts while your home is in Away or Night sound even when your phone is on silent or Do Not Disturb.';
+
+  @override
+  String get errMessageLimit =>
+      'The hub keeps 6 messages. Delete one to record another.';
+
+  @override
+  String get errUpdateRunning =>
+      'An update is already running. Wait until it says done.';
+
+  @override
+  String get errStorageFull =>
+      'The hub\'s card is full and cannot free space. Unmark some important clips.';
+
+  @override
+  String get errCameraLimit =>
+      'This hub already has as many cameras as it can take.';
+
+  @override
+  String get errNotFound =>
+      'That is no longer there. It may have been removed.';
+
+  @override
+  String get errConflict =>
+      'Something changed meanwhile. Pull down to refresh and try again.';
+
+  @override
+  String get errRecentLogin =>
+      'For safety, sign in again and then try once more.';
+
+  @override
+  String get errEmailNotVerified =>
+      'Confirm your email first: open the link we sent you.';
+
+  @override
+  String get errUnsupported =>
+      'Your hub cannot do this yet. A software update may add it.';
+
+  @override
+  String get errCancelled => 'Sign-in was cancelled.';
 }

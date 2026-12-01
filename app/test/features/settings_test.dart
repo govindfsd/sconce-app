@@ -1,9 +1,12 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:typed_data';
 
 // Widget tests for profile, security, camera and hub settings, hub status, privacy and
 // deleting the account.
 import 'dart:io';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderScope;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,6 +25,15 @@ import 'package:sconce/features/settings/messages_screen.dart';
 import 'package:sconce/features/settings/presence.dart';
 import 'package:sconce/features/home/shortcuts.dart';
 import 'package:sconce/features/events/event_detail_screen.dart';
+
+import 'package:sconce/app/app.dart';
+import 'package:sconce/data/crypto/crypto.dart';
+import 'package:sconce/data/errors.dart';
+import 'package:sconce/features/live/live_controller.dart' show MediaSaver, mediaSaverProvider, tempDirProvider;
+
+import 'package:sconce/app/router.dart';
+import 'package:sconce/features/home/home_controller.dart';
+import 'package:sconce/features/live/live_screen.dart';
 
 import 'app_test_helpers.dart';
 
@@ -56,6 +68,11 @@ class SettingsRelay extends RelayApi {
   Future<List<MyHub>> myHubs() async => released ? [] : [MyHub(hubId: hubId, name: 'Kumar home', role: role, notifyHubOffline: true)];
   @override
   Future<void> signOutEverywhere() async => calls.add('signOutEverywhere');
+  /// What downloadBackup returns: set by a test to a clip sealed with a known key.
+  List<int>? sealedClip;
+  @override
+  Future<List<int>> downloadBackup(String hubId, String id) async => sealedClip ?? (throw ApiError(ApiError.network));
+
   @override
   Future<List<CloudClip>> backups(String hubId) async => [
         CloudClip(id: 'bk1', eventId: 'e1', keyId: 'k1', sizeBytes: 2100000, startedAt: DateTime(2026, 11, 30, 21, 4)),
@@ -108,7 +125,14 @@ class SettingsHubClient extends HubClient {
   @override
   Future<List<Camera>> cameras() async => cams;
   @override
-  Future<List<int>> snapshot(String id, {int maxWidth = 640}) async => picture ?? (throw UnimplementedError());
+  Future<List<int>> snapshot(String id, {int maxWidth = 640}) async {
+    snapshots++;
+    snapshotIds.add(id);
+    return picture ?? (throw UnimplementedError());
+  }
+
+  int snapshots = 0;
+  final snapshotIds = <String>{};
 
   /// A camera picture for screenshots (null: no picture, as in the tests).
   static List<int>? picture;
@@ -116,6 +140,11 @@ class SettingsHubClient extends HubClient {
   BackupSettings backupValue = const BackupSettings(enabled: true, clips: 3, usedBytes: 6400000);
   @override
   Future<BackupSettings> backup() async => backupValue;
+  @override
+  Future<BackupSettings> setBackup({required bool enabled}) async {
+    calls.add('backup:$enabled');
+    return backupValue = backupValue.copyWith(enabled: enabled, clips: enabled ? backupValue.clips : 0);
+  }
   @override
   Future<Camera> updateCamera(String id, {String? name, String? place, String? placeLabel, bool? privacy}) async {
     calls.add(privacy == null ? 'update:$name:$place' : 'privacy:$privacy');
@@ -255,6 +284,14 @@ class QuietRealtime extends HubRealtime {
   void start() {}
   @override
   Future<void> dispose() async {}
+}
+
+class SavedVideos implements MediaSaver {
+  final videos = <List<int>>[];
+  @override
+  Future<void> saveImage(Uint8List jpeg, String name) async {}
+  @override
+  Future<void> saveVideo(String path) async => videos.add(File(path).readAsBytesSync());
 }
 
 class FakePresence implements PresenceWatcher {
@@ -429,6 +466,67 @@ void main() {
     expect(parseShortcut(Uri.parse('sconce://last-event')), const ShortcutRequest('last-event'));
     expect(parseShortcut(Uri.parse('sconce://mode/disarmed')), isNull);
     expect(parseShortcut(Uri.parse('https://evil.example/mode/away')), isNull);
+  });
+
+  testWidgets('cloud backup: copies listed; save opens with the home key; turning off asks first', (tester) async {
+    final saver = SavedVideos();
+    final (relay, hub) = await openSettings(tester, extra: [
+      mediaSaverProvider.overrideWithValue(saver),
+      tempDirProvider.overrideWithValue(() async => Directory.systemTemp),
+    ]);
+    // The phone holds home key k1; the cloud copy is sealed with it (as the hub does).
+    final key = List<int>.generate(32, (i) => i);
+    final store = ProviderScope.containerOf(tester.element(find.byType(SconceApp))).read(secureStoreProvider);
+    await tester.runAsync(() => store.write('homekey.$hubId.k1', base64Encode(key)));
+    final clip = utf8.encode('....ftypisom fake clip');
+    relay.sealedClip = (await tester.runAsync(() => seal(key, clip, '$hubId|e1|clip')))!;
+
+    await open(tester, 'settings-hub');
+    await settleUntil(tester, find.byKey(const Key('hub-backup')));
+    await open(tester, 'hub-backup');
+    await settleUntil(tester, find.byKey(const Key('save-bk1')));
+    expect(find.text('3 clips · 6 MB of 1.1 GB'), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(const Key('save-bk1')));
+    await settleUntil(tester, find.text('Saved to your photos'));
+    expect(saver.videos.single, clip, reason: 'opened on the phone with the home key');
+
+    // A copy sealed with a key this phone does not have: says so, saves nothing.
+    relay.sealedClip = (await tester.runAsync(() => seal(List<int>.filled(32, 9), clip, '$hubId|e2|clip')))!;
+    await tapAndSettle(tester, find.byKey(const Key('save-bk2')));
+    await settle(tester, const Duration(milliseconds: 500));
+    expect(saver.videos, hasLength(1));
+
+    await tapAndSettle(tester, find.byKey(const Key('backup-enabled')));
+    expect(find.text('Turn off cloud backup?'), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(const Key('confirm')));
+    expect(hub.calls, contains('backup:false'));
+  });
+
+  testWidgets('all cameras: pictures refresh; off and offline cameras say so; tap opens live view', (tester) async {
+    SettingsHubClient.picture = jpegBytes;
+    addTearDown(() => SettingsHubClient.picture = null);
+    final (_, hub) = await openSettings(tester);
+    hub.cams = [
+      hub.cams.first,
+      const Camera(id: 'CAM-2', name: 'Gate', online: true, privacy: true),
+      const Camera(id: 'CAM-3', name: 'Garden', online: false),
+    ];
+    final c = ProviderScope.containerOf(tester.element(find.byType(SconceApp)));
+    c.invalidate(homeProvider(hubId));
+    unawaited(c.read(routerProvider).push('/grid/$hubId'));
+    await settleUntil(tester, find.byKey(const Key('grid-CAM-3')));
+    await settle(tester, const Duration(seconds: 1));
+    expect(find.descendant(of: find.byKey(const Key('grid-$camId')), matching: find.byType(Image)), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('grid-CAM-2')), matching: find.text('Off for privacy')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('grid-CAM-3')), matching: find.text('Offline')), findsOneWidget);
+    final before = hub.snapshots;
+    await settle(tester, const Duration(seconds: 11)); // away from home: every 10 s
+    expect(hub.snapshots, greaterThan(before), reason: 'refreshes');
+    expect(hub.snapshotIds, isNot(contains('CAM-2')), reason: 'never asks a camera that is off');
+    await tapAndSettle(tester, find.byKey(const Key('grid-CAM-2')));
+    expect(find.byType(LiveScreen), findsNothing);
+    await tapAndSettle(tester, find.byKey(const Key('grid-$camId')));
+    await settleUntil(tester, find.byType(LiveScreen));
   });
 
   testWidgets('quick actions and widget taps: switch mode, open the last alert', (tester) async {

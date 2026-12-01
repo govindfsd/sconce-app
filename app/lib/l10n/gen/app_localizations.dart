@@ -4443,6 +4443,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Security alerts while your home is in Away or Night sound even when your phone is on silent or Do Not Disturb.'**
   String get criticalHint;
+
+  /// No description provided for @errMessageLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The hub keeps 6 messages. Delete one to record another.'**
+  String get errMessageLimit;
+
+  /// No description provided for @errUpdateRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'An update is already running. Wait until it says done.'**
+  String get errUpdateRunning;
+
+  /// No description provided for @errStorageFull.
+  ///
+  /// In en, this message translates to:
+  /// **'The hub\'s card is full and cannot free space. Unmark some important clips.'**
+  String get errStorageFull;
+
+  /// No description provided for @errCameraLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'This hub already has as many cameras as it can take.'**
+  String get errCameraLimit;
+
+  /// No description provided for @errNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'That is no longer there. It may have been removed.'**
+  String get errNotFound;
+
+  /// No description provided for @errConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Something changed meanwhile. Pull down to refresh and try again.'**
+  String get errConflict;
+
+  /// No description provided for @errRecentLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'For safety, sign in again and then try once more.'**
+  String get errRecentLogin;
+
+  /// No description provided for @errEmailNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your email first: open the link we sent you.'**
+  String get errEmailNotVerified;
+
+  /// No description provided for @errUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hub cannot do this yet. A software update may add it.'**
+  String get errUnsupported;
+
+  /// No description provided for @errCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in was cancelled.'**
+  String get errCancelled;
 }
 
 class _AppLocalizationsDelegate

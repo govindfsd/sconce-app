@@ -1099,5 +1099,15 @@
   "backupNoKey": "This phone does not have the key for that clip yet. Open the app at home once, then try again.",
   "evDetailBackup": "Cloud copy",
   "criticalTitle": "Break through silent mode",
-  "criticalHint": "Security alerts while your home is in Away or Night sound even when your phone is on silent or Do Not Disturb."
+  "criticalHint": "Security alerts while your home is in Away or Night sound even when your phone is on silent or Do Not Disturb.",
+  "errMessageLimit": "The hub keeps 6 messages. Delete one to record another.",
+  "errUpdateRunning": "An update is already running. Wait until it says done.",
+  "errStorageFull": "The hub's card is full and cannot free space. Unmark some important clips.",
+  "errCameraLimit": "This hub already has as many cameras as it can take.",
+  "errNotFound": "That is no longer there. It may have been removed.",
+  "errConflict": "Something changed meanwhile. Pull down to refresh and try again.",
+  "errRecentLogin": "For safety, sign in again and then try once more.",
+  "errEmailNotVerified": "Confirm your email first: open the link we sent you.",
+  "errUnsupported": "Your hub cannot do this yet. A software update may add it.",
+  "errCancelled": "Sign-in was cancelled."
 }
