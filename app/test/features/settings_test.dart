@@ -136,6 +136,22 @@ class SettingsHubClient extends HubClient {
     return (items: [ActivityEntry(id: 'a4', at: now.subtract(const Duration(days: 3)), kind: 'new_phone', uid: 'u-amma')], nextBefore: null);
   }
 
+  static const _avail = FirmwareVersion(version: '0.2.0', notes: 'Faster live view.');
+  Updates upd = const Updates(targets: [
+    UpdateTarget(target: 'hub', current: '0.1.0', available: _avail),
+    UpdateTarget(target: camId, name: 'Front door', current: '0.1.0', available: _avail),
+  ]);
+  @override
+  Future<Updates> updates() async => upd;
+  @override
+  Future<Updates> installUpdates([List<String> targets = const []]) async {
+    calls.add('install');
+    final running = upd.copyWith(state: 'downloading', current: camId, percent: 25, queue: [camId, 'hub']);
+    // The next time the app asks, it has finished.
+    upd = const Updates(state: 'done', targets: [UpdateTarget(target: 'hub', current: '0.2.0'), UpdateTarget(target: camId, name: 'Front door', current: '0.2.0')]);
+    return running;
+  }
+
   SimUsage sim = const SimUsage(
     periodStart: '2026-12-01',
     periodEnd: '2026-12-31',
@@ -333,6 +349,25 @@ void main() {
     await settleUntil(tester, find.text('Front door is turned off'));
     await tapAndSettle(tester, find.byKey(const Key('privacy-turn-on')));
     expect(hub.calls, contains('privacy:false'));
+  });
+
+  testWidgets('updates: what is new, confirm, do-not-unplug while running, done', (tester) async {
+    final (_, hub) = await openSettings(tester);
+    await open(tester, 'settings-hub');
+    await settleUntil(tester, find.text('Update available'));
+    await open(tester, 'hub-updates');
+    await settleUntil(tester, find.byKey(const Key('update-now')));
+    expect(find.textContaining('0.1.0 → 0.2.0'), findsNWidgets(2));
+    await tapAndSettle(tester, find.byKey(const Key('update-now')));
+    expect(find.textContaining('Keep everything plugged in'), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(const Key('update-confirm')));
+    expect(hub.calls, contains('install'));
+    await settleUntil(tester, find.byKey(const Key('do-not-unplug')));
+    expect(find.text('Updating Front door (1 of 2)'), findsOneWidget);
+    expect(find.text('Downloading… 25%'), findsOneWidget);
+    await settle(tester, const Duration(seconds: 4)); // the app asks again
+    await settleUntil(tester, find.text('Done. Everything is up to date.'));
+    expect(find.byKey(const Key('do-not-unplug')), findsNothing);
   });
 
   testWidgets('SIM data: used of the pack, what used it; change the pack and renewal day', (tester) async {

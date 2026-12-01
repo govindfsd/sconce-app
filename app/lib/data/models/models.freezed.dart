@@ -3295,6 +3295,885 @@ as String?,
 
 
 /// @nodoc
+mixin _$FirmwareVersion {
+
+ String get version; String get notes; int get sizeBytes;
+/// Create a copy of FirmwareVersion
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$FirmwareVersionCopyWith<FirmwareVersion> get copyWith => _$FirmwareVersionCopyWithImpl<FirmwareVersion>(this as FirmwareVersion, _$identity);
+
+  /// Serializes this FirmwareVersion to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as FirmwareVersion;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FirmwareVersion&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.sizeBytes, _this.sizeBytes) || other.sizeBytes == _this.sizeBytes));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as FirmwareVersion;
+  return Object.hash(runtimeType,_this.version,_this.notes,_this.sizeBytes);
+}
+
+@override
+String toString() {
+  final _this = this as FirmwareVersion;
+  return 'FirmwareVersion(version: ${_this.version}, notes: ${_this.notes}, sizeBytes: ${_this.sizeBytes})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $FirmwareVersionCopyWith<$Res>  {
+  factory $FirmwareVersionCopyWith(FirmwareVersion value, $Res Function(FirmwareVersion) _then) = _$FirmwareVersionCopyWithImpl;
+@useResult
+$Res call({
+ String version, String notes, int sizeBytes
+});
+
+
+
+
+}
+/// @nodoc
+class _$FirmwareVersionCopyWithImpl<$Res>
+    implements $FirmwareVersionCopyWith<$Res> {
+  _$FirmwareVersionCopyWithImpl(this._self, this._then);
+
+  final FirmwareVersion _self;
+  final $Res Function(FirmwareVersion) _then;
+
+/// Create a copy of FirmwareVersion
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? version = null,Object? notes = null,Object? sizeBytes = null,}) {
+  return _then(FirmwareVersion(
+version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as String,notes: null == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String,sizeBytes: null == sizeBytes ? _self.sizeBytes : sizeBytes // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [FirmwareVersion].
+extension FirmwareVersionPatterns on FirmwareVersion {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _FirmwareVersion value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _FirmwareVersion() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _FirmwareVersion value)  $default,){
+final _that = this;
+switch (_that) {
+case _FirmwareVersion():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _FirmwareVersion value)?  $default,){
+final _that = this;
+switch (_that) {
+case _FirmwareVersion() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String version,  String notes,  int sizeBytes)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _FirmwareVersion() when $default != null:
+return $default(_that.version,_that.notes,_that.sizeBytes);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String version,  String notes,  int sizeBytes)  $default,) {final _that = this;
+switch (_that) {
+case _FirmwareVersion():
+return $default(_that.version,_that.notes,_that.sizeBytes);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String version,  String notes,  int sizeBytes)?  $default,) {final _that = this;
+switch (_that) {
+case _FirmwareVersion() when $default != null:
+return $default(_that.version,_that.notes,_that.sizeBytes);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _FirmwareVersion implements FirmwareVersion {
+  const _FirmwareVersion({required this.version, this.notes = '', this.sizeBytes = 0});
+  factory _FirmwareVersion.fromJson(Map<String, dynamic> json) => _$FirmwareVersionFromJson(json);
+
+@override final  String version;
+@override@JsonKey() final  String notes;
+@override@JsonKey() final  int sizeBytes;
+
+/// Create a copy of FirmwareVersion
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$FirmwareVersionCopyWith<_FirmwareVersion> get copyWith => __$FirmwareVersionCopyWithImpl<_FirmwareVersion>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$FirmwareVersionToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FirmwareVersion&&(identical(other.version, version) || other.version == version)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,version,notes,sizeBytes);
+}
+
+@override
+String toString() {
+    return 'FirmwareVersion(version: $version, notes: $notes, sizeBytes: $sizeBytes)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$FirmwareVersionCopyWith<$Res> implements $FirmwareVersionCopyWith<$Res> {
+  factory _$FirmwareVersionCopyWith(_FirmwareVersion value, $Res Function(_FirmwareVersion) _then) = __$FirmwareVersionCopyWithImpl;
+@override @useResult
+$Res call({
+ String version, String notes, int sizeBytes
+});
+
+
+
+
+}
+/// @nodoc
+class __$FirmwareVersionCopyWithImpl<$Res>
+    implements _$FirmwareVersionCopyWith<$Res> {
+  __$FirmwareVersionCopyWithImpl(this._self, this._then);
+
+  final _FirmwareVersion _self;
+  final $Res Function(_FirmwareVersion) _then;
+
+/// Create a copy of FirmwareVersion
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? version = null,Object? notes = null,Object? sizeBytes = null,}) {
+  return _then(_FirmwareVersion(
+version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as String,notes: null == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String,sizeBytes: null == sizeBytes ? _self.sizeBytes : sizeBytes // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$UpdateTarget {
+
+ String get target; String get name; String get current; FirmwareVersion? get available;
+/// Create a copy of UpdateTarget
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdateTargetCopyWith<UpdateTarget> get copyWith => _$UpdateTargetCopyWithImpl<UpdateTarget>(this as UpdateTarget, _$identity);
+
+  /// Serializes this UpdateTarget to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as UpdateTarget;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateTarget&&(identical(other.target, _this.target) || other.target == _this.target)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.current, _this.current) || other.current == _this.current)&&(identical(other.available, _this.available) || other.available == _this.available));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as UpdateTarget;
+  return Object.hash(runtimeType,_this.target,_this.name,_this.current,_this.available);
+}
+
+@override
+String toString() {
+  final _this = this as UpdateTarget;
+  return 'UpdateTarget(target: ${_this.target}, name: ${_this.name}, current: ${_this.current}, available: ${_this.available})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UpdateTargetCopyWith<$Res>  {
+  factory $UpdateTargetCopyWith(UpdateTarget value, $Res Function(UpdateTarget) _then) = _$UpdateTargetCopyWithImpl;
+@useResult
+$Res call({
+ String target, String name, String current, FirmwareVersion? available
+});
+
+
+$FirmwareVersionCopyWith<$Res>? get available;
+
+}
+/// @nodoc
+class _$UpdateTargetCopyWithImpl<$Res>
+    implements $UpdateTargetCopyWith<$Res> {
+  _$UpdateTargetCopyWithImpl(this._self, this._then);
+
+  final UpdateTarget _self;
+  final $Res Function(UpdateTarget) _then;
+
+/// Create a copy of UpdateTarget
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? target = null,Object? name = null,Object? current = null,Object? available = freezed,}) {
+  return _then(UpdateTarget(
+target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,current: null == current ? _self.current : current // ignore: cast_nullable_to_non_nullable
+as String,available: freezed == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
+as FirmwareVersion?,
+  ));
+}
+/// Create a copy of UpdateTarget
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$FirmwareVersionCopyWith<$Res>? get available {
+    if (_self.available == null) {
+    return null;
+  }
+
+  return $FirmwareVersionCopyWith<$Res>(_self.available!, (value) {
+    return _then(_self.copyWith(available: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [UpdateTarget].
+extension UpdateTargetPatterns on UpdateTarget {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _UpdateTarget value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _UpdateTarget() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _UpdateTarget value)  $default,){
+final _that = this;
+switch (_that) {
+case _UpdateTarget():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _UpdateTarget value)?  $default,){
+final _that = this;
+switch (_that) {
+case _UpdateTarget() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String target,  String name,  String current,  FirmwareVersion? available)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _UpdateTarget() when $default != null:
+return $default(_that.target,_that.name,_that.current,_that.available);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String target,  String name,  String current,  FirmwareVersion? available)  $default,) {final _that = this;
+switch (_that) {
+case _UpdateTarget():
+return $default(_that.target,_that.name,_that.current,_that.available);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String target,  String name,  String current,  FirmwareVersion? available)?  $default,) {final _that = this;
+switch (_that) {
+case _UpdateTarget() when $default != null:
+return $default(_that.target,_that.name,_that.current,_that.available);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _UpdateTarget implements UpdateTarget {
+  const _UpdateTarget({required this.target, this.name = '', this.current = '', this.available});
+  factory _UpdateTarget.fromJson(Map<String, dynamic> json) => _$UpdateTargetFromJson(json);
+
+@override final  String target;
+@override@JsonKey() final  String name;
+@override@JsonKey() final  String current;
+@override final  FirmwareVersion? available;
+
+/// Create a copy of UpdateTarget
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$UpdateTargetCopyWith<_UpdateTarget> get copyWith => __$UpdateTargetCopyWithImpl<_UpdateTarget>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$UpdateTargetToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateTarget&&(identical(other.target, target) || other.target == target)&&(identical(other.name, name) || other.name == name)&&(identical(other.current, current) || other.current == current)&&(identical(other.available, available) || other.available == available));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,target,name,current,available);
+}
+
+@override
+String toString() {
+    return 'UpdateTarget(target: $target, name: $name, current: $current, available: $available)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$UpdateTargetCopyWith<$Res> implements $UpdateTargetCopyWith<$Res> {
+  factory _$UpdateTargetCopyWith(_UpdateTarget value, $Res Function(_UpdateTarget) _then) = __$UpdateTargetCopyWithImpl;
+@override @useResult
+$Res call({
+ String target, String name, String current, FirmwareVersion? available
+});
+
+
+@override $FirmwareVersionCopyWith<$Res>? get available;
+
+}
+/// @nodoc
+class __$UpdateTargetCopyWithImpl<$Res>
+    implements _$UpdateTargetCopyWith<$Res> {
+  __$UpdateTargetCopyWithImpl(this._self, this._then);
+
+  final _UpdateTarget _self;
+  final $Res Function(_UpdateTarget) _then;
+
+/// Create a copy of UpdateTarget
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? target = null,Object? name = null,Object? current = null,Object? available = freezed,}) {
+  return _then(_UpdateTarget(
+target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,current: null == current ? _self.current : current // ignore: cast_nullable_to_non_nullable
+as String,available: freezed == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
+as FirmwareVersion?,
+  ));
+}
+
+/// Create a copy of UpdateTarget
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$FirmwareVersionCopyWith<$Res>? get available {
+    if (_self.available == null) {
+    return null;
+  }
+
+  return $FirmwareVersionCopyWith<$Res>(_self.available!, (value) {
+    return _then(_self.copyWith(available: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$Updates {
+
+ String get state; String? get current; int get percent; List<String> get queue; int get done; String? get error; List<UpdateTarget> get targets;
+/// Create a copy of Updates
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdatesCopyWith<Updates> get copyWith => _$UpdatesCopyWithImpl<Updates>(this as Updates, _$identity);
+
+  /// Serializes this Updates to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Updates;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Updates&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.current, _this.current) || other.current == _this.current)&&(identical(other.percent, _this.percent) || other.percent == _this.percent)&&const DeepCollectionEquality().equals(other.queue, _this.queue)&&(identical(other.done, _this.done) || other.done == _this.done)&&(identical(other.error, _this.error) || other.error == _this.error)&&const DeepCollectionEquality().equals(other.targets, _this.targets));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Updates;
+  return Object.hash(runtimeType,_this.state,_this.current,_this.percent,const DeepCollectionEquality().hash(_this.queue),_this.done,_this.error,const DeepCollectionEquality().hash(_this.targets));
+}
+
+@override
+String toString() {
+  final _this = this as Updates;
+  return 'Updates(state: ${_this.state}, current: ${_this.current}, percent: ${_this.percent}, queue: ${_this.queue}, done: ${_this.done}, error: ${_this.error}, targets: ${_this.targets})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UpdatesCopyWith<$Res>  {
+  factory $UpdatesCopyWith(Updates value, $Res Function(Updates) _then) = _$UpdatesCopyWithImpl;
+@useResult
+$Res call({
+ String state, String? current, int percent, List<String> queue, int done, String? error, List<UpdateTarget> targets
+});
+
+
+
+
+}
+/// @nodoc
+class _$UpdatesCopyWithImpl<$Res>
+    implements $UpdatesCopyWith<$Res> {
+  _$UpdatesCopyWithImpl(this._self, this._then);
+
+  final Updates _self;
+  final $Res Function(Updates) _then;
+
+/// Create a copy of Updates
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? state = null,Object? current = freezed,Object? percent = null,Object? queue = null,Object? done = null,Object? error = freezed,Object? targets = null,}) {
+  return _then(Updates(
+state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
+as String,current: freezed == current ? _self.current : current // ignore: cast_nullable_to_non_nullable
+as String?,percent: null == percent ? _self.percent : percent // ignore: cast_nullable_to_non_nullable
+as int,queue: null == queue ? _self.queue : queue // ignore: cast_nullable_to_non_nullable
+as List<String>,done: null == done ? _self.done : done // ignore: cast_nullable_to_non_nullable
+as int,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,targets: null == targets ? _self.targets : targets // ignore: cast_nullable_to_non_nullable
+as List<UpdateTarget>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [Updates].
+extension UpdatesPatterns on Updates {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Updates value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Updates() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Updates value)  $default,){
+final _that = this;
+switch (_that) {
+case _Updates():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Updates value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Updates() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String state,  String? current,  int percent,  List<String> queue,  int done,  String? error,  List<UpdateTarget> targets)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Updates() when $default != null:
+return $default(_that.state,_that.current,_that.percent,_that.queue,_that.done,_that.error,_that.targets);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String state,  String? current,  int percent,  List<String> queue,  int done,  String? error,  List<UpdateTarget> targets)  $default,) {final _that = this;
+switch (_that) {
+case _Updates():
+return $default(_that.state,_that.current,_that.percent,_that.queue,_that.done,_that.error,_that.targets);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String state,  String? current,  int percent,  List<String> queue,  int done,  String? error,  List<UpdateTarget> targets)?  $default,) {final _that = this;
+switch (_that) {
+case _Updates() when $default != null:
+return $default(_that.state,_that.current,_that.percent,_that.queue,_that.done,_that.error,_that.targets);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _Updates extends Updates {
+  const _Updates({this.state = 'idle', this.current, this.percent = 0,  List<String> queue = const <String>[], this.done = 0, this.error,  List<UpdateTarget> targets = const <UpdateTarget>[]}): _queue = queue,_targets = targets,super._();
+  factory _Updates.fromJson(Map<String, dynamic> json) => _$UpdatesFromJson(json);
+
+@override@JsonKey() final  String state;
+@override final  String? current;
+@override@JsonKey() final  int percent;
+ final  List<String> _queue;
+@override@JsonKey() List<String> get queue {
+  if (_queue is EqualUnmodifiableListView) return _queue;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_queue);
+}
+
+@override@JsonKey() final  int done;
+@override final  String? error;
+ final  List<UpdateTarget> _targets;
+@override@JsonKey() List<UpdateTarget> get targets {
+  if (_targets is EqualUnmodifiableListView) return _targets;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_targets);
+}
+
+
+/// Create a copy of Updates
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$UpdatesCopyWith<_Updates> get copyWith => __$UpdatesCopyWithImpl<_Updates>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$UpdatesToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Updates&&(identical(other.state, state) || other.state == state)&&(identical(other.current, current) || other.current == current)&&(identical(other.percent, percent) || other.percent == percent)&&const DeepCollectionEquality().equals(other.queue, _queue)&&(identical(other.done, done) || other.done == done)&&(identical(other.error, error) || other.error == error)&&const DeepCollectionEquality().equals(other.targets, _targets));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,state,current,percent,const DeepCollectionEquality().hash(_queue),done,error,const DeepCollectionEquality().hash(_targets));
+}
+
+@override
+String toString() {
+    return 'Updates(state: $state, current: $current, percent: $percent, queue: $queue, done: $done, error: $error, targets: $targets)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$UpdatesCopyWith<$Res> implements $UpdatesCopyWith<$Res> {
+  factory _$UpdatesCopyWith(_Updates value, $Res Function(_Updates) _then) = __$UpdatesCopyWithImpl;
+@override @useResult
+$Res call({
+ String state, String? current, int percent, List<String> queue, int done, String? error, List<UpdateTarget> targets
+});
+
+
+
+
+}
+/// @nodoc
+class __$UpdatesCopyWithImpl<$Res>
+    implements _$UpdatesCopyWith<$Res> {
+  __$UpdatesCopyWithImpl(this._self, this._then);
+
+  final _Updates _self;
+  final $Res Function(_Updates) _then;
+
+/// Create a copy of Updates
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? state = null,Object? current = freezed,Object? percent = null,Object? queue = null,Object? done = null,Object? error = freezed,Object? targets = null,}) {
+  return _then(_Updates(
+state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
+as String,current: freezed == current ? _self.current : current // ignore: cast_nullable_to_non_nullable
+as String?,percent: null == percent ? _self.percent : percent // ignore: cast_nullable_to_non_nullable
+as int,queue: null == queue ? _self._queue : queue // ignore: cast_nullable_to_non_nullable
+as List<String>,done: null == done ? _self.done : done // ignore: cast_nullable_to_non_nullable
+as int,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,targets: null == targets ? _self._targets : targets // ignore: cast_nullable_to_non_nullable
+as List<UpdateTarget>,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$SimUsage {
 
  String get periodStart; String get periodEnd; int get usedBytes; int? get limitBytes; int get warnPercent; int get resetDay; List<DayBytes> get daily; Map<String, int> get byUse;

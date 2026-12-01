@@ -3885,6 +3885,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The owner or an admin can set the data pack.'**
   String get simAdminOnly;
+
+  /// No description provided for @updTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Software updates'**
+  String get updTitle;
+
+  /// No description provided for @updTileAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available'**
+  String get updTileAvailable;
+
+  /// No description provided for @updTileCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get updTileCurrent;
+
+  /// No description provided for @updHub.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub'**
+  String get updHub;
+
+  /// No description provided for @updVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String updVersion(String version);
+
+  /// No description provided for @updNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} → {next}'**
+  String updNew(String current, String next);
+
+  /// No description provided for @updAllCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is up to date.'**
+  String get updAllCurrent;
+
+  /// No description provided for @updNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get updNow;
+
+  /// No description provided for @updConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now?'**
+  String get updConfirmTitle;
+
+  /// No description provided for @updConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It takes a few minutes. Cameras update first, then the hub restarts. Keep everything plugged in. Alerts pause while a device restarts.'**
+  String get updConfirmBody;
+
+  /// No description provided for @updDoNotUnplug.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not unplug the hub or cameras until this says done.'**
+  String get updDoNotUnplug;
+
+  /// No description provided for @updUpdating.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating {name} ({n} of {total})'**
+  String updUpdating(String name, int n, int total);
+
+  /// No description provided for @updDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading… {percent}%'**
+  String updDownloading(int percent);
+
+  /// No description provided for @updInstalling.
+  ///
+  /// In en, this message translates to:
+  /// **'Installing…'**
+  String get updInstalling;
+
+  /// No description provided for @updRestarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Restarting… this can take a minute'**
+  String get updRestarting;
+
+  /// No description provided for @updDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. Everything is up to date.'**
+  String get updDone;
+
+  /// No description provided for @updFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The update did not finish: {error}. Your devices kept the old version.'**
+  String updFailed(String error);
+
+  /// No description provided for @updAdminOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner or an admin can start updates.'**
+  String get updAdminOnly;
 }
 
 class _AppLocalizationsDelegate

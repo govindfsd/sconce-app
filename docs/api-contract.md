@@ -79,6 +79,7 @@ Every non-2xx response:
 | 409 | `IMPORTANT_LIMIT` | important clips would exceed their share of the card |
 | 409 | `CAMERA_PRIVATE` | the camera is turned off for privacy (live, snapshot, record, sound) |
 | 409 | `TALK_BUSY` | someone else is talking through this camera |
+| 409 | `UPDATE_RUNNING` | a firmware update is already running |
 | 409 | `MESSAGE_LIMIT` | the hub already keeps 6 recorded messages |
 | 429 | `RATE_LIMITED` | wait `retryAfterS` |
 | 501 | `UNSUPPORTED` | hub lacks this feature |
@@ -705,7 +706,7 @@ request from a session ID the hub has not seen for that member). Entries name th
 | `member_joined`, `member_role` | | `role` |
 | `member_left` | | |
 | `new_phone` | | |
-| `sim_settings_changed` | | |
+| `sim_settings_changed`, `update_started` | | |
 
 The app treats unknown kinds as "Something changed" so the hub can add kinds later.
 
@@ -731,6 +732,29 @@ SIM data costs the household money, so the hub counts what it sends and receives
 When the month's use crosses `warnPercent` of the limit, and again when it reaches the limit,
 the hub raises a `sim_data_high` event (no camera, no clip). Like `storage_low`, quiet hours
 mute it.
+
+### 7.10 Firmware updates
+
+The hub fetches signed images for itself and its cameras (it must check the signature before
+installing; a failed install keeps the old image). Updates run only when someone starts them,
+one device at a time: cameras first (over the home Wi-Fi), then the hub, which restarts last.
+
+**`GET /updates`** (any member):
+```json
+{ "state": "downloading", "current": "CAM-4F2A1C", "percent": 50, "queue": ["CAM-4F2A1C","hub"],
+  "done": 0, "error": null,
+  "targets": [ { "target": "hub", "current": "0.1.0", "available": { "version": "0.2.0",
+                 "notes": "Faster live view.", "sizeBytes": 18000000 } },
+               { "target": "CAM-4F2A1C", "name": "Front door", "current": "0.1.0", "available": null } ] }
+```
+`state`: `idle`, `downloading` (`percent`), `installing`, `restarting`, `done`, `failed` (`error`).
+`done` counts finished targets.
+
+**`POST /updates/install`** (admin) `{"targets": ["hub", "CAM-…"]}` (empty or absent: everything
+with an update) → `202` updates. `409 UPDATE_RUNNING` while one runs; `503 CAMERA_OFFLINE` if
+a chosen camera is offline. Progress arrives as `update.progress {updates}`. While the hub
+restarts the app loses it for a minute; it reconnects on its own and reads `GET /updates`.
+The app tells people not to unplug anything until it says done.
 
 ### 7.7 Real-time channel
 
@@ -759,6 +783,7 @@ app refetches everything.
 | `mode.changed` | `{mode, changedBy}` |
 | `modes.updated` | `{modes}` |
 | `messages.updated` | `{items}` (recorded messages, §7.6a) |
+| `update.progress` | `{updates}` (§7.10) |
 | `alerts.updated` | `{cameraId, alerts}` |
 | `storage.updated` | `{storage}` |
 | `live.ended` | `{sessionId, reason: "idle"\|"camera_offline"\|"revoked"\|"failed"\|"busy"\|"privacy"}` |
@@ -858,6 +883,7 @@ otherwise                                             → yes
   reason `privacy`. Activity zones in the alert settings (`zones`). Sound (§7.6a): live
   `audio`, talk turn, siren, recorded messages, camera `sound` and `talking`. Activity log
   (§7.8). SIM data meter (§7.9) and the `sim_data_high` event and notification type.
+  Firmware updates (§7.10).
 * v1 draft 4 – `notifyHubOffline` in `/me/hubs`, so each member sees their own choice.
 * v1 draft 3 – Bluetooth frame format after `auth` and its key test vector.
 * v1 draft 2 – `subscribed` message and `since: 0` meaning; default mode after claim; tunnel

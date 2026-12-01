@@ -13,6 +13,7 @@ import '../../data/models/models.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../events/storage_screen.dart' show StorageView;
 import '../home/home_controller.dart';
+import 'updates_screen.dart';
 
 Future<bool> confirmDialog(BuildContext context, String title, String body, String action, {bool danger = true}) async =>
     await showDialog<bool>(
@@ -205,6 +206,19 @@ class _HubSettingsScreenState extends ConsumerState<HubSettingsScreen> {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/settings/activity/${widget.hubId}'),
           ),
+        ListTile(
+          key: const Key('hub-updates'),
+          leading: const Icon(Icons.system_update_outlined),
+          title: Text(l.updTitle),
+          subtitle: Text(switch (ref.watch(updatesProvider(widget.hubId)).value) {
+            Updates(running: true) => l.updInstalling,
+            Updates(anyAvailable: true) => l.updTileAvailable,
+            Updates() => l.updTileCurrent,
+            null => '',
+          }),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/settings/updates/${widget.hubId}'),
+        ),
         ListTile(
           key: const Key('hub-messages'),
           leading: const Icon(Icons.record_voice_over_outlined),

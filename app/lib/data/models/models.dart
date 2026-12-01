@@ -131,6 +131,37 @@ abstract class CameraSound with _$CameraSound {
   factory CameraSound.fromJson(Map<String, dynamic> json) => _$CameraSoundFromJson(json);
 }
 
+/// Firmware updates (contract 7.10).
+@freezed
+abstract class FirmwareVersion with _$FirmwareVersion {
+  const factory FirmwareVersion({required String version, @Default('') String notes, @Default(0) int sizeBytes}) = _FirmwareVersion;
+  factory FirmwareVersion.fromJson(Map<String, dynamic> json) => _$FirmwareVersionFromJson(json);
+}
+
+@freezed
+abstract class UpdateTarget with _$UpdateTarget {
+  const factory UpdateTarget({required String target, @Default('') String name, @Default('') String current, FirmwareVersion? available}) = _UpdateTarget;
+  factory UpdateTarget.fromJson(Map<String, dynamic> json) => _$UpdateTargetFromJson(json);
+}
+
+@freezed
+abstract class Updates with _$Updates {
+  const Updates._();
+  const factory Updates({
+    @Default('idle') String state,
+    String? current,
+    @Default(0) int percent,
+    @Default(<String>[]) List<String> queue,
+    @Default(0) int done,
+    String? error,
+    @Default(<UpdateTarget>[]) List<UpdateTarget> targets,
+  }) = _Updates;
+  factory Updates.fromJson(Map<String, dynamic> json) => _$UpdatesFromJson(json);
+
+  bool get running => state == 'downloading' || state == 'installing' || state == 'restarting';
+  bool get anyAvailable => targets.any((t) => t.available != null);
+}
+
 /// SIM data use this billing month (contract 7.9).
 @freezed
 abstract class SimUsage with _$SimUsage {

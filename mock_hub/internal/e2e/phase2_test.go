@@ -10,6 +10,7 @@ import (
 	"github.com/pion/webrtc/v4"
 
 	"sconce.dev/mockhub/internal/api"
+	"sconce.dev/mockhub/internal/hub"
 )
 
 // Privacy mode: off means no video, snapshots, recording or alerts, and anyone watching is cut off.
@@ -262,5 +263,49 @@ func TestSIMData(t *testing.T) {
 	add(100_000_000) // past the limit
 	if count() != 2 {
 		t.Fatalf("want a second warning at the limit, got %d", count())
+	}
+}
+
+// Firmware updates: cameras first, then the hub; progress on the real-time channel; one at a time.
+func TestFirmwareUpdate(t *testing.T) {
+	hub.SetUpdateStep(40 * time.Millisecond)
+	e, tok, camID := setupClaimed(t)
+	local := e.localClient()
+	ws := e.openWS(t, local, "wss://"+e.hubAddr+"/api/v1/ws", tok)
+	var u api.Updates
+	must(t, do(t, local, "GET", e.localURL("/api/v1/updates"), tok, nil), 200).json(t, &u)
+	if u.State != "idle" || len(u.Targets) != 2 || u.Targets[0].Available == nil {
+		t.Fatalf("before: %+v", u)
+	}
+	must(t, do(t, local, "POST", e.localURL("/api/v1/updates/install"), tok, map[string]any{}), 202).json(t, &u)
+	if strings.Join(u.Queue, ",") != camID+",hub" {
+		t.Fatalf("queue %v: cameras first, hub last", u.Queue)
+	}
+	if r := do(t, local, "POST", e.localURL("/api/v1/updates/install"), tok, map[string]any{}); r.code() != "UPDATE_RUNNING" {
+		t.Fatalf("second install: %d %s", r.status, r.code())
+	}
+	sawRestart := false
+	ws.untilWithin(t, 10*time.Second, func(m api.Message) bool {
+		if m.Type != "update.progress" {
+			return false
+		}
+		var p api.Updates
+		remarshal(m.Data, &p)
+		sawRestart = sawRestart || p.State == "restarting"
+		return p.State == "done"
+	})
+	if !sawRestart {
+		t.Fatal("no restarting stage reported")
+	}
+	must(t, do(t, local, "GET", e.localURL("/api/v1/updates"), tok, nil), 200).json(t, &u)
+	for _, x := range u.Targets {
+		if x.Available != nil || x.Current != "0.2.0-mock" {
+			t.Fatalf("not updated: %+v", x)
+		}
+	}
+	var h api.Hub
+	must(t, do(t, local, "GET", e.localURL("/api/v1/hub"), tok, nil), 200).json(t, &h)
+	if h.Firmware != "0.2.0-mock" {
+		t.Fatalf("hub firmware %s", h.Firmware)
 	}
 }

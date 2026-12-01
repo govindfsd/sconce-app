@@ -22,6 +22,7 @@ func (h *Hub) Handler() http.Handler {
 	h.setupRoutes(m)
 	h.audioRoutes(m)
 	h.simRoutes(m)
+	h.updateRoutes(m)
 	viewer, admin := api.RoleViewer, api.RoleAdmin
 	m.HandleFunc("GET /api/v1/hub", h.auth(viewer, h.getHub))
 	m.HandleFunc("PATCH /api/v1/hub", h.auth(admin, h.patchHub))
@@ -83,7 +84,7 @@ func (h *Hub) hubViewLocked() api.Hub {
 	}
 	path := h.sim.internetPath
 	return api.Hub{
-		ID: h.cfg.HubID, Name: name, APIVersion: 1, Firmware: h.cfg.Firmware, Timezone: h.cfg.Timezone,
+		ID: h.cfg.HubID, Name: name, APIVersion: 1, Firmware: h.hubFirmwareLocked(), Timezone: h.cfg.Timezone,
 		Features:    api.Features{Person: h.cfg.Person, BLE: h.cfg.BLE},
 		Limits:      api.Limits{MaxCameras: h.cfg.MaxCameras, MaxLiveSessions: h.cfg.MaxLiveSessions},
 		Mode:        h.st.Mode,

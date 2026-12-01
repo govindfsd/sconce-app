@@ -2178,4 +2178,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get simAdminOnly => 'The owner or an admin can set the data pack.';
+
+  @override
+  String get updTitle => 'Software updates';
+
+  @override
+  String get updTileAvailable => 'Update available';
+
+  @override
+  String get updTileCurrent => 'Up to date';
+
+  @override
+  String get updHub => 'Hub';
+
+  @override
+  String updVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String updNew(String current, String next) {
+    return '$current → $next';
+  }
+
+  @override
+  String get updAllCurrent => 'Everything is up to date.';
+
+  @override
+  String get updNow => 'Update now';
+
+  @override
+  String get updConfirmTitle => 'Update now?';
+
+  @override
+  String get updConfirmBody =>
+      'It takes a few minutes. Cameras update first, then the hub restarts. Keep everything plugged in. Alerts pause while a device restarts.';
+
+  @override
+  String get updDoNotUnplug =>
+      'Do not unplug the hub or cameras until this says done.';
+
+  @override
+  String updUpdating(String name, int n, int total) {
+    return 'Updating $name ($n of $total)';
+  }
+
+  @override
+  String updDownloading(int percent) {
+    return 'Downloading… $percent%';
+  }
+
+  @override
+  String get updInstalling => 'Installing…';
+
+  @override
+  String get updRestarting => 'Restarting… this can take a minute';
+
+  @override
+  String get updDone => 'Done. Everything is up to date.';
+
+  @override
+  String updFailed(String error) {
+    return 'The update did not finish: $error. Your devices kept the old version.';
+  }
+
+  @override
+  String get updAdminOnly => 'The owner or an admin can start updates.';
 }

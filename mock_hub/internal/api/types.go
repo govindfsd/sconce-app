@@ -260,6 +260,31 @@ type Sound struct {
 	StartedBy string    `json:"startedBy"`
 }
 
+// FirmwareVersion is an update that can be installed (section 7.10).
+type FirmwareVersion struct {
+	Version   string `json:"version"`
+	Notes     string `json:"notes"`
+	SizeBytes int64  `json:"sizeBytes"`
+}
+
+type UpdateTarget struct {
+	Target    string           `json:"target"` // "hub" or a camera ID
+	Name      string           `json:"name,omitempty"`
+	Current   string           `json:"current"`
+	Available *FirmwareVersion `json:"available"`
+}
+
+// Updates is the update state; it is also the data of update.progress messages.
+type Updates struct {
+	State   string         `json:"state"` // idle | downloading | installing | restarting | done | failed
+	Current *string        `json:"current"`
+	Percent int            `json:"percent"`
+	Queue   []string       `json:"queue,omitempty"`
+	Done    int            `json:"done"`
+	Error   *string        `json:"error"`
+	Targets []UpdateTarget `json:"targets"`
+}
+
 // Activity is one line of the hub's activity log (section 7.8).
 type Activity struct {
 	ID       string            `json:"id"`

@@ -212,6 +212,11 @@ class HubClient {
         if (audio) 'audio': true,
       })));
 
+  // ---- firmware updates (7.10) ----
+  Future<Updates> updates() async => Updates.fromJson(_m(await call('GET', '/updates')));
+  Future<Updates> installUpdates([List<String> targets = const []]) async =>
+      Updates.fromJson(_m(await call('POST', '/updates/install', body: {'targets': targets})));
+
   // ---- SIM data (7.9) ----
   Future<SimUsage> simUsage() async => SimUsage.fromJson(_m(await call('GET', '/sim/usage')));
   Future<SimUsage> setSimSettings({required int? limitBytes, required int warnPercent, required int resetDay}) async =>

@@ -210,6 +210,64 @@ Map<String, dynamic> _$CameraSoundToJson(_CameraSound instance) =>
       'startedBy': instance.startedBy,
     };
 
+_FirmwareVersion _$FirmwareVersionFromJson(Map<String, dynamic> json) =>
+    _FirmwareVersion(
+      version: json['version'] as String,
+      notes: json['notes'] as String? ?? '',
+      sizeBytes: (json['sizeBytes'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$FirmwareVersionToJson(_FirmwareVersion instance) =>
+    <String, dynamic>{
+      'version': instance.version,
+      'notes': instance.notes,
+      'sizeBytes': instance.sizeBytes,
+    };
+
+_UpdateTarget _$UpdateTargetFromJson(Map<String, dynamic> json) =>
+    _UpdateTarget(
+      target: json['target'] as String,
+      name: json['name'] as String? ?? '',
+      current: json['current'] as String? ?? '',
+      available: json['available'] == null
+          ? null
+          : FirmwareVersion.fromJson(json['available'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$UpdateTargetToJson(_UpdateTarget instance) =>
+    <String, dynamic>{
+      'target': instance.target,
+      'name': instance.name,
+      'current': instance.current,
+      'available': instance.available?.toJson(),
+    };
+
+_Updates _$UpdatesFromJson(Map<String, dynamic> json) => _Updates(
+  state: json['state'] as String? ?? 'idle',
+  current: json['current'] as String?,
+  percent: (json['percent'] as num?)?.toInt() ?? 0,
+  queue:
+      (json['queue'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  done: (json['done'] as num?)?.toInt() ?? 0,
+  error: json['error'] as String?,
+  targets:
+      (json['targets'] as List<dynamic>?)
+          ?.map((e) => UpdateTarget.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <UpdateTarget>[],
+);
+
+Map<String, dynamic> _$UpdatesToJson(_Updates instance) => <String, dynamic>{
+  'state': instance.state,
+  'current': instance.current,
+  'percent': instance.percent,
+  'queue': instance.queue,
+  'done': instance.done,
+  'error': instance.error,
+  'targets': instance.targets.map((e) => e.toJson()).toList(),
+};
+
 _SimUsage _$SimUsageFromJson(Map<String, dynamic> json) => _SimUsage(
   periodStart: json['periodStart'] as String,
   periodEnd: json['periodEnd'] as String,

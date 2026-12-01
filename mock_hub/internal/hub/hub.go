@@ -80,6 +80,7 @@ type Hub struct {
 	sim        simState
 	live       map[string]*liveSession
 	talk       map[string]string // camera ID → session ID holding the talk turn
+	update     *api.Updates      // nil until an update ran
 	ring       *ring
 	clients    map[*wsClient]struct{}
 	link       *relayLink
@@ -115,6 +116,7 @@ type hubState struct {
 	Activity      []api.Activity                   `json:"activity"`    // newest first
 	KnownPhones   map[string][]string              `json:"knownPhones"` // member → session IDs seen
 	SIMSettings   api.SIMSettings                  `json:"simSettings"`
+	HubFirmware   string                           `json:"hubFirmware,omitempty"` // after an update
 }
 
 type wifiConfig struct {
