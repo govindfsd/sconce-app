@@ -501,7 +501,7 @@ void main() {
     await settleUntil(tester, find.text('Update available'));
     await open(tester, 'hub-updates');
     await settleUntil(tester, find.byKey(const Key('update-now')));
-    expect(find.textContaining('0.1.0 → 0.2.0'), findsNWidgets(2));
+    expect(find.textContaining('0.1.0, new: 0.2.0'), findsNWidgets(2));
     await tapAndSettle(tester, find.byKey(const Key('update-now')));
     expect(find.textContaining('Keep everything plugged in'), findsOneWidget);
     await tapAndSettle(tester, find.byKey(const Key('update-confirm')));

@@ -2198,7 +2198,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String updNew(String current, String next) {
-    return '$current → $next';
+    return '$current, new: $next';
   }
 
   @override

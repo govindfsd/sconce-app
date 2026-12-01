@@ -279,7 +279,9 @@ Certificate SHA-256: <code>{{.CertSHA256}}</code></p>
 <button onclick="post('/debug/hub',{internetPath:'sim'})">Broadband down (SIM)</button>
 <button onclick="post('/debug/hub',{internetPath:'broadband'})">Broadband back</button>
 <button onclick="post('/debug/hub',{internetPath:'none'})">No internet</button>
+<button onclick="post('/debug/hub',{simBytes:500000000})">+500 MB SIM data</button>
 <button onclick="if(confirm('Wipe the mock hub?'))post('/debug/factory-reset',{})">Factory reset</button></p>
+{{if .SMSOutbox}}<h2>Texts the hub sent (SMS fallback)</h2><ul>{{range .SMSOutbox}}<li><code>{{.To}}</code> {{.At.Format "15:04"}}: {{.Text}}</li>{{end}}</ul>{{end}}
 {{range .FactoryCameras}}{{if .Adopted}}<p>{{.ID}}:
 <button onclick="post('/debug/cameras/{{.ID}}',{online:false})">Go offline</button>
 <button onclick="post('/debug/cameras/{{.ID}}',{online:true})">Come back</button>

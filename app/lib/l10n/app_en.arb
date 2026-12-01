@@ -998,7 +998,7 @@
   "updHub": "Hub",
   "updVersion": "Version {version}",
   "@updVersion": {"placeholders": {"version": {"type": "String"}}},
-  "updNew": "{current} → {next}",
+  "updNew": "{current}, new: {next}",
   "@updNew": {"placeholders": {"current": {"type": "String"}, "next": {"type": "String"}}},
   "updAllCurrent": "Everything is up to date.",
   "updNow": "Update now",

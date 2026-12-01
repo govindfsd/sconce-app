@@ -3919,7 +3919,7 @@ abstract class AppLocalizations {
   /// No description provided for @updNew.
   ///
   /// In en, this message translates to:
-  /// **'{current} → {next}'**
+  /// **'{current}, new: {next}'**
   String updNew(String current, String next);
 
   /// No description provided for @updAllCurrent.
