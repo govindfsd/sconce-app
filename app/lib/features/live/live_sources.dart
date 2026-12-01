@@ -9,6 +9,7 @@ import '../../data/errors.dart';
 import '../../data/hub/hub_client.dart';
 import '../../data/hub/mjpeg.dart';
 import '../../data/models/models.dart';
+import '../../core/util/streams.dart';
 
 /// Something the screen can draw.
 sealed class LivePicture {
@@ -91,7 +92,7 @@ class MjpegSource implements LiveSource {
 
   @override
   Future<void> stop() async {
-    await _sub?.cancel();
+    await cancelQuietly(_sub);
     _sub = null;
     final s = _session;
     _session = null;

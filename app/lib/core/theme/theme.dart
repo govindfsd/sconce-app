@@ -52,10 +52,10 @@ ThemeData _build(Brightness b) {
     ),
     // Large touch targets for one-handed use.
     filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56), textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56), textStyle: base.textTheme.labelLarge?.copyWith(fontSize: 17, fontWeight: FontWeight.w600)),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56), textStyle: const TextStyle(fontSize: 17)),
+      style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56), textStyle: base.textTheme.labelLarge?.copyWith(fontSize: 17)),
     ),
     textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(minimumSize: const Size(48, 48))),
     inputDecorationTheme: InputDecorationTheme(

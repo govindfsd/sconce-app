@@ -11,6 +11,7 @@ import '../../data/hub/hub_client.dart';
 import '../../data/hub/hub_connection.dart';
 import '../../data/hub/mjpeg.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../core/util/streams.dart';
 
 class LivePreview extends StatefulWidget {
   const LivePreview({super.key, required this.client, required this.cameraId});
@@ -91,7 +92,7 @@ class _LivePreviewState extends State<LivePreview> {
     _stopped = true;
     _heartbeat?.cancel();
     _snapshots?.cancel();
-    unawaited(_sub?.cancel());
+    unawaited(cancelQuietly(_sub));
     final id = _sessionId;
     if (id != null) unawaited(widget.client.stopLive(id).catchError((Object _) {}));
     super.dispose();

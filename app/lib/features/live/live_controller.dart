@@ -18,6 +18,7 @@ import '../../data/hub/hub_connection.dart';
 import '../home/home_controller.dart';
 import 'live_sources.dart';
 import 'webrtc_source.dart';
+import '../../core/util/streams.dart';
 
 enum NetworkKind { wifi, mobile, other, none }
 
@@ -186,7 +187,7 @@ class LiveController extends Notifier<LiveViewState> {
 
   @override
   LiveViewState build() {
-    ref.onDispose(() => unawaited(_stopSource()));
+    ref.onDispose(() => unawaited(_stopSource().catchError((Object _) {})));
     ref.listen(networkKindProvider, (_, next) {
       final n = next.value;
       if (n != null) unawaited(_networkChanged(n));
@@ -357,7 +358,7 @@ class LiveController extends Notifier<LiveViewState> {
     _heartbeat?.cancel();
     _watchdog?.cancel();
     _meter?.cancel();
-    await _sub?.cancel();
+    await cancelQuietly(_sub);
     _sub = null;
     final s = _source;
     _source = null;
