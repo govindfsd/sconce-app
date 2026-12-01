@@ -184,14 +184,79 @@ background; it sits above the router, so a notification's destination is still t
 * **Giving a camera its Wi-Fi** needs the camera firmware's Bluetooth provisioning agreed (contract
   section 8). Until then `CAMERA_PROVISIONING=dev` is the only working mode.
 
-## Alerts while the app is open
+## Alerts
 
-Until Firebase is set up, alerts reach the app over the mock relay's development push stream
-(`DevPushReceiver` in `features/notifications/push.dart`). Each alert is decrypted on the phone with
-the home key and shown as a banner at the top of the app: tap for the event, or View live / Snooze.
-System notifications when the app is closed come with Firebase Cloud Messaging, through the same
-`PushReceiver` interface and the same decryption.
+The relay sends only an encrypted payload; the phone decrypts it with the home key and writes
+the text itself (contract section 7.3).
+
+* **Development (`AUTH=dev`):** alerts come over the mock relay's push stream and show as a banner
+  at the top of the app while it is open.
+* **Firebase (`AUTH=firebase`):** Firebase Cloud Messaging. App open: the same banner. App in the
+  background or closed (Android): `fcmBackgroundMessage` decrypts with the home key saved on the
+  phone and shows a system notification with the picture, **View live** and **Snooze 30 min**.
+  Tapping opens the event (under the app lock, if it is locked). A push the phone cannot read
+  says only "New activity at home". iPhone: the system shows that plain text for now; decrypting
+  there needs a notification service extension, built in Xcode on a Mac.
+
+## Firebase
+
+Firebase gives real sign-in (email and Google) and real push notifications. The free Spark plan
+covers both. Phone-number sign-in stays off: SMS needs the paid plan. No Analytics or Crashlytics:
+the manifest also switches off anything that would collect them.
+
+**1. Create the project** (once), at https://console.firebase.google.com:
+
+1. **Add project**, name it, and switch **Google Analytics off**.
+2. **Build → Authentication → Get started → Sign-in method:** turn on **Email/Password** and **Google**.
+3. **Project settings → General → Add app → Android**, package name `dev.sconce.sconce`, and the
+   SHA-1 of your debug key (Google sign-in needs it). On Windows:
+
+   ```bash
+   & "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -list -v -keystore "$env:USERPROFILE\.android\debug.keystore" -alias androiddebugkey -storepass android
+   ```
+
+4. Download **google-services.json**. Keep it out of the repository (it is in `.gitignore`).
+
+**2. Give the app its settings** (from the `app` folder):
+
+```bash
+dart run tool/firebase_config.dart C:\path\to\google-services.json
+```
+
+This writes `app/firebase.json` (ignored by git). For a real phone, add the relay address as a
+second argument, for example `http://192.168.1.20:8080`. `firebase.example.json` shows the fields.
+
+**3. Let the mock relay check sign-ins and send pushes:** **Project settings → Service accounts →
+Generate new private key**, and save the file as `mock_hub/service-account.json` (ignored by git;
+it is a secret: never share or commit it).
+
+**4. Run:** in VS Code, **Sconce (emulator + Firebase)**. It starts the mock with
+`-firebase-project <your project ID> -fcm-credentials service-account.json` (it asks for the ID)
+and the app with `--dart-define-from-file=firebase.json`. From a terminal:
+
+```bash
+cd ../mock_hub; go run . -data ./data-firebase -firebase-project YOUR_PROJECT_ID -fcm-credentials service-account.json
+```
+
+```bash
+flutter run --dart-define-from-file=firebase.json
+```
+
+New accounts get a verification email; the app waits for it before adding a hub.
+
+**Known limits with Firebase:**
+
+* On Android, the Firebase SDK keeps its sign-in session in the app's private storage, not in the
+  Keystore. The app turns off backups so it never leaves the phone. Moving it into the Keystore
+  means replacing the SDK's sign-in with our own token handling: a later decision.
+* The mock relay cannot revoke Firebase sessions or delete Firebase users (that needs the real
+  relay with the Admin SDK). "Sign out of all phones" therefore ends hub access at once, but a
+  phone stays signed in to Firebase until its token expires (at most an hour). Deleting the
+  account deletes the Firebase user from the phone itself.
 
 ## Not done yet
 
-Firebase sign-in (email, Google, phone behind its switch) and push, including the notification itself and opening an event from it. Both need the Firebase project. Then Phase 2.
+* Trying Firebase sign-in and system notifications on a phone (the code is in; it needs your
+  Firebase project, see above).
+* iPhone: decrypting alerts in a notification service extension (needs Xcode on a Mac).
+* Then Phase 2.

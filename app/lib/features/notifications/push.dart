@@ -54,6 +54,9 @@ abstract class PushReceiver {
 
   /// The token to register with the relay (`POST /me/devices`).
   Future<String> token(String installId);
+
+  /// Fires when [token] changed and needs registering again.
+  Stream<void> get tokenChanges;
 }
 
 /// Development: the mock relay's push stream (`GET /v1/dev/push-stream`), reconnected with backoff.
@@ -70,6 +73,9 @@ class DevPushReceiver implements PushReceiver {
 
   @override
   Future<String> token(String installId) async => 'dev-$installId';
+
+  @override
+  Stream<void> get tokenChanges => const Stream.empty();
 
   @override
   void start() {
@@ -105,21 +111,47 @@ class DevPushReceiver implements PushReceiver {
   }
 }
 
+typedef HomeKeyFetch = Future<({String keyId, List<int> key, Map<String, List<int>> all})> Function(String hubId);
+
 /// Home keys by hub and key ID, kept in secure storage; fetched from the hub when unknown.
+/// Kept ahead of time ([refresh]) so a push that arrives while the app is closed can be read
+/// without reaching the hub.
 class HomeKeys {
   HomeKeys(this._store, this._fetch);
   final SecureStore _store;
-  final Future<({String keyId, List<int> key, Map<String, List<int>> all})> Function(String hubId) _fetch;
+  final HomeKeyFetch _fetch;
+  static const _index = 'homekey.index';
 
   Future<List<int>?> key(String hubId, String keyId) async {
     final saved = await _store.read('homekey.$hubId.$keyId');
     if (saved != null) return base64Decode(saved);
     // A new key (someone left the home): ask the hub for the current ones.
+    return (await refresh(hubId))[keyId];
+  }
+
+  /// Fetches and saves the hub's current and previous keys.
+  Future<Map<String, List<int>>> refresh(String hubId) async {
     final k = await _fetch(hubId);
+    final names = {...await _names()};
     for (final e in k.all.entries) {
       await _store.write('homekey.$hubId.${e.key}', base64Encode(e.value));
+      names.add('homekey.$hubId.${e.key}');
     }
-    return k.all[keyId];
+    await _store.write(_index, jsonEncode(names.toList()));
+    return k.all;
+  }
+
+  /// Forgets every key (signing out: this phone must no longer read the home's alerts).
+  Future<void> clear() async {
+    for (final n in await _names()) {
+      await _store.delete(n);
+    }
+    await _store.delete(_index);
+  }
+
+  Future<List<String>> _names() async {
+    final raw = await _store.read(_index);
+    return raw == null ? const [] : (jsonDecode(raw) as List).cast<String>();
   }
 }
 
@@ -165,8 +197,9 @@ Future<Notice?> decodePush(Map<String, String> data, {required HomeKeys keys, re
   return null;
 }
 
+/// Development: the mock's push stream. With Firebase (AUTH=firebase), main.dart overrides this
+/// with Firebase Cloud Messaging.
 final pushReceiverProvider = Provider<PushReceiver>((ref) {
-  // Release builds plug Firebase Cloud Messaging in here.
   final r = DevPushReceiver(ref.watch(relayApiProvider), ref.watch(authServiceProvider));
   ref.onDispose(r.stop);
   return r;
@@ -180,12 +213,16 @@ final homeKeysProvider = Provider<HomeKeys>((ref) => HomeKeys(ref.watch(secureSt
 /// The alert currently shown in the app (newest first), and what to do with it.
 class NoticeController extends Notifier<List<Notice>> {
   StreamSubscription<Map<String, String>>? _sub;
+  StreamSubscription<void>? _tokens;
 
   @override
   List<Notice> build() {
     final user = ref.watch(authUserProvider).value;
     final receiver = ref.watch(pushReceiverProvider);
-    ref.onDispose(() => _sub?.cancel());
+    ref.onDispose(() {
+      _sub?.cancel();
+      _tokens?.cancel();
+    });
     if (user == null) {
       unawaited(receiver.stop());
       return const [];
@@ -196,7 +233,23 @@ class NoticeController extends Notifier<List<Notice>> {
       if (n != null && ref.mounted) state = [n, ...state.take(4)];
     });
     unawaited(_register());
+    _tokens = receiver.tokenChanges.listen((_) => _register());
+    unawaited(_keepKeys());
     return const [];
+  }
+
+  /// Saves each home's keys now, so alerts that arrive while the app is closed can be read.
+  Future<void> _keepKeys() async {
+    try {
+      final hubs = await ref.read(myHubsProvider.future);
+      for (final h in hubs) {
+        try {
+          await ref.read(homeKeysProvider).refresh(h.hubId);
+        } catch (_) {
+          // Hub unreachable now; the next start tries again.
+        }
+      }
+    } catch (_) {}
   }
 
   /// Keeps this phone registered for pushes (the token can change; the relay forgets

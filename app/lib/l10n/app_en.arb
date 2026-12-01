@@ -828,5 +828,12 @@
   "noticeHubOffline": "Your hub is offline",
   "noticeHubOfflineBody": "Check it has power and internet.",
   "noticeHubOnline": "Your hub is back online",
-  "noticeDismiss": "Dismiss"
+  "noticeDismiss": "Dismiss",
+  "pushFallbackTitle": "Sconce",
+  "pushFallbackBody": "New activity at home",
+  "@pushFallbackBody": {"description": "Shown when an alert cannot be read on this phone. Must reveal nothing."},
+  "channelAlerts": "Camera alerts",
+  "channelAlertsDescription": "Movement and other alerts from your cameras",
+  "channelHub": "Hub status",
+  "channelHubDescription": "When your hub goes offline or comes back"
 }

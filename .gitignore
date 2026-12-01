@@ -1,7 +1,13 @@
 # mock hub state
 mock_hub/data/
+mock_hub/data-*/
 /data/
 # secrets
 *.pem
 service-account*.json
 .env
+# Firebase: the project's app settings (app/firebase.json) and the relay's service-account key
+app/firebase.json
+google-services.json
+GoogleService-Info.plist
+*-firebase-adminsdk-*.json

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,7 +9,10 @@ import '../core/theme/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../features/lock/app_lock.dart';
 import '../features/lock/lock_screens.dart';
+import '../features/notifications/fcm_push.dart';
 import '../features/notifications/notice_banner.dart';
+import '../features/notifications/system_notice.dart';
+import 'providers.dart';
 import 'router.dart';
 
 class SconceApp extends ConsumerStatefulWidget {
@@ -22,14 +27,37 @@ class _SconceAppState extends ConsumerState<SconceApp> {
     onShow: () => ref.read(appLockProvider.notifier).appShown(),
   );
 
+  StreamSubscription<NotificationTarget>? _taps;
+
   @override
   void initState() {
     super.initState();
     _lifecycle; // start listening
+    final notifications = ref.read(systemNotificationsProvider);
+    if (notifications != null) {
+      _taps = notifications.taps.listen(_openNotification);
+      final first = notifications.launchedFrom;
+      if (first != null) WidgetsBinding.instance.addPostFrameCallback((_) => _openNotification(first));
+    }
+  }
+
+  /// A tapped notification: open its screen (under the lock, if the app is locked).
+  Future<void> _openNotification(NotificationTarget t) async {
+    if (t.action == 'snooze' && t.hubId != null && t.cameraId != null) {
+      try {
+        final c = await ref.read(hubClientProvider(t.hubId!).future);
+        await c.snooze(t.cameraId!, 30);
+      } catch (_) {
+        // The camera screen shows its alerts state; the person can snooze from there.
+      }
+      return;
+    }
+    unawaited(ref.read(routerProvider).push(t.destination));
   }
 
   @override
   void dispose() {
+    _taps?.cancel();
     _lifecycle.dispose();
     super.dispose();
   }

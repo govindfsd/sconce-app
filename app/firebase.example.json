@@ -1,0 +1,13 @@
+{
+  "AUTH": "firebase",
+  "FIREBASE_PROJECT_ID": "your-project-id",
+  "FIREBASE_SENDER_ID": "123456789012",
+  "FIREBASE_ANDROID_API_KEY": "AIza...",
+  "FIREBASE_ANDROID_APP_ID": "1:123456789012:android:abc123...",
+  "GOOGLE_WEB_CLIENT_ID": "123456789012-xxxx.apps.googleusercontent.com",
+  "FIREBASE_IOS_API_KEY": "",
+  "FIREBASE_IOS_APP_ID": "",
+  "FIREBASE_IOS_CLIENT_ID": "",
+  "RELAY_URL": "http://10.0.2.2:8080",
+  "SETUP_BLUETOOTH": "false"
+}

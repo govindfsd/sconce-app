@@ -1706,4 +1706,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noticeDismiss => 'Dismiss';
+
+  @override
+  String get pushFallbackTitle => 'Sconce';
+
+  @override
+  String get pushFallbackBody => 'New activity at home';
+
+  @override
+  String get channelAlerts => 'Camera alerts';
+
+  @override
+  String get channelAlertsDescription =>
+      'Movement and other alerts from your cameras';
+
+  @override
+  String get channelHub => 'Hub status';
+
+  @override
+  String get channelHubDescription =>
+      'When your hub goes offline or comes back';
 }

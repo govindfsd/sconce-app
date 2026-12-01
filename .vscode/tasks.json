@@ -1,11 +1,28 @@
 {
   // Starts the mock hub and relay (needs Go). Launch configurations start it for you.
   "version": "2.0.0",
+  "inputs": [
+    { "id": "firebaseProject", "type": "promptString", "description": "Firebase project ID (Project settings in the Firebase console)" }
+  ],
   "tasks": [
     {
       "label": "mock hub",
       "type": "shell",
       "command": "go run . -data ./data",
+      "options": { "cwd": "${workspaceFolder}/mock_hub" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "go",
+        "pattern": { "regexp": "^mockhub-error: (.*):(\\d+): (.*)$", "file": 1, "line": 2, "message": 3 },
+        "background": { "activesBegin": true, "beginsPattern": "^Sconce mock hub", "endsPattern": "listening on" }
+      }
+    },
+    {
+      // Accepts Firebase sign-in tokens and sends real pushes through FCM. Needs the project's
+      // service-account key saved as mock_hub/service-account.json (README, "Firebase").
+      "label": "mock hub (Firebase)",
+      "type": "shell",
+      "command": "go run . -data ./data-firebase -firebase-project ${input:firebaseProject} -fcm-credentials service-account.json",
       "options": { "cwd": "${workspaceFolder}/mock_hub" },
       "isBackground": true,
       "problemMatcher": {

@@ -75,7 +75,8 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
       _error = null;
     });
     try {
-      if (auth.usesPassword) await auth.reauthenticate(_password.text);
+      // Password accounts type it; Google accounts confirm with Google. The relay needs a recent sign-in.
+      await auth.reauthenticate(_password.text);
       await ref.read(relayApiProvider).deleteAccount();
       ref.read(hubTokensProvider).clear();
       await ref.read(appLockStoreProvider).clear();

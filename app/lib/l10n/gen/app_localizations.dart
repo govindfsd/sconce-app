@@ -3147,6 +3147,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dismiss'**
   String get noticeDismiss;
+
+  /// No description provided for @pushFallbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sconce'**
+  String get pushFallbackTitle;
+
+  /// Shown when an alert cannot be read on this phone. Must reveal nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'New activity at home'**
+  String get pushFallbackBody;
+
+  /// No description provided for @channelAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera alerts'**
+  String get channelAlerts;
+
+  /// No description provided for @channelAlertsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement and other alerts from your cameras'**
+  String get channelAlertsDescription;
+
+  /// No description provided for @channelHub.
+  ///
+  /// In en, this message translates to:
+  /// **'Hub status'**
+  String get channelHub;
+
+  /// No description provided for @channelHubDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'When your hub goes offline or comes back'**
+  String get channelHubDescription;
 }
 
 class _AppLocalizationsDelegate

@@ -54,6 +54,8 @@ class FakePushReceiver implements PushReceiver {
   Future<void> stop() async {}
   @override
   Future<String> token(String installId) async => 'test-$installId';
+  @override
+  Stream<void> get tokenChanges => const Stream.empty();
 }
 
 /// Fingerprint / face for tests.
