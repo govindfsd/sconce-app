@@ -210,6 +210,46 @@ Map<String, dynamic> _$CameraSoundToJson(_CameraSound instance) =>
       'startedBy': instance.startedBy,
     };
 
+_SimUsage _$SimUsageFromJson(Map<String, dynamic> json) => _SimUsage(
+  periodStart: json['periodStart'] as String,
+  periodEnd: json['periodEnd'] as String,
+  usedBytes: (json['usedBytes'] as num?)?.toInt() ?? 0,
+  limitBytes: (json['limitBytes'] as num?)?.toInt(),
+  warnPercent: (json['warnPercent'] as num?)?.toInt() ?? 80,
+  resetDay: (json['resetDay'] as num?)?.toInt() ?? 1,
+  daily:
+      (json['daily'] as List<dynamic>?)
+          ?.map((e) => DayBytes.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <DayBytes>[],
+  byUse:
+      (json['byUse'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, (e as num).toInt()),
+      ) ??
+      const <String, int>{},
+);
+
+Map<String, dynamic> _$SimUsageToJson(_SimUsage instance) => <String, dynamic>{
+  'periodStart': instance.periodStart,
+  'periodEnd': instance.periodEnd,
+  'usedBytes': instance.usedBytes,
+  'limitBytes': instance.limitBytes,
+  'warnPercent': instance.warnPercent,
+  'resetDay': instance.resetDay,
+  'daily': instance.daily.map((e) => e.toJson()).toList(),
+  'byUse': instance.byUse,
+};
+
+_DayBytes _$DayBytesFromJson(Map<String, dynamic> json) => _DayBytes(
+  date: json['date'] as String,
+  bytes: (json['bytes'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$DayBytesToJson(_DayBytes instance) => <String, dynamic>{
+  'date': instance.date,
+  'bytes': instance.bytes,
+};
+
 _ActivityEntry _$ActivityEntryFromJson(Map<String, dynamic> json) =>
     _ActivityEntry(
       id: json['id'] as String,

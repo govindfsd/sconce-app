@@ -13,7 +13,7 @@ const allDays = _dayNames;
 const securityTypes = {'motion', 'person', 'tamper'};
 
 /// Event types muted during quiet hours.
-const quietTypes = {'motion', 'person', 'storage_low', 'camera_battery_low'};
+const quietTypes = {'motion', 'person', 'storage_low', 'camera_battery_low', 'sim_data_high'};
 
 /// Parses "HH:MM" into minutes after midnight; "24:00" is allowed. Returns null if invalid.
 int? parseClock(String s) {

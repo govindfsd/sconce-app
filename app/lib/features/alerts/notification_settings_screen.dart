@@ -16,6 +16,7 @@ String notificationTypeText(AppLocalizations l, String t) => switch (t) {
       'hub_on_battery' => l.notifHubBattery,
       'hub_internet_lost' => l.notifHubInternet,
       'storage_low' => l.notifStorage,
+      'sim_data_high' => l.notifSimData,
       _ => t,
     };
 

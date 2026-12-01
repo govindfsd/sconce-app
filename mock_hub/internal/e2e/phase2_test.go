@@ -217,3 +217,50 @@ func TestActivityLog(t *testing.T) {
 		t.Fatalf("second page: %+v", rest.Items)
 	}
 }
+
+// SIM data meter: settings validated; crossing the warning level and the limit raises sim_data_high.
+func TestSIMData(t *testing.T) {
+	e, tok, _ := setupClaimed(t)
+	local := e.localClient()
+	var u api.SIMUsage
+	must(t, do(t, local, "GET", e.localURL("/api/v1/sim/usage"), tok, nil), 200).json(t, &u)
+	if u.LimitBytes != nil || u.WarnPercent != 80 || len(u.Daily) == 0 {
+		t.Fatalf("defaults: %+v", u)
+	}
+	var sum int64
+	for _, d := range u.Daily {
+		sum += d.Bytes
+	}
+	if sum != u.UsedBytes {
+		t.Fatalf("days add up to %d, used %d", sum, u.UsedBytes)
+	}
+	if r := do(t, local, "PUT", e.localURL("/api/v1/sim/usage-settings"), tok, map[string]any{"limitBytes": 1000, "warnPercent": 80, "resetDay": 1}); r.status != 400 {
+		t.Fatalf("tiny limit accepted: %d", r.status)
+	}
+	limit := u.UsedBytes + 1_000_000_000
+	must(t, do(t, local, "PUT", e.localURL("/api/v1/sim/usage-settings"), tok, map[string]any{"limitBytes": limit, "warnPercent": 80, "resetDay": 5}), 200).json(t, &u)
+	if u.ResetDay != 5 || *u.LimitBytes != limit {
+		t.Fatalf("settings not kept: %+v", u)
+	}
+	count := func() int {
+		var ev struct{ Items []api.Event }
+		must(t, do(t, local, "GET", e.localURL("/api/v1/events?type=sim_data_high"), tok, nil), 200).json(t, &ev)
+		return len(ev.Items)
+	}
+	add := func(n int64) {
+		must(t, do(t, http.DefaultClient, "POST", e.debug.URL+"/debug/hub", "", map[string]any{"simBytes": n}), 200)
+	}
+	add(500_000_000) // 50 % of the remaining: under the warning level
+	if count() != 0 {
+		t.Fatal("warned too early")
+	}
+	add(400_000_000) // past 80 %
+	if count() != 1 {
+		t.Fatal("no warning at 80 %")
+	}
+	add(50_000_000)  // still under the limit: no second warning
+	add(100_000_000) // past the limit
+	if count() != 2 {
+		t.Fatalf("want a second warning at the limit, got %d", count())
+	}
+}

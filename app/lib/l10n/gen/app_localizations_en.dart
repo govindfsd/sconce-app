@@ -1601,8 +1601,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hubStatusData => 'Mobile data this month';
 
   @override
-  String hubStatusDataValue(String mb) {
-    return '$mb MB';
+  String hubStatusDataValue(String size) {
+    return '$size';
   }
 
   @override
@@ -2103,4 +2103,79 @@ class AppLocalizationsEn extends AppLocalizations {
   String actOther(String who) {
     return '$who changed something';
   }
+
+  @override
+  String get notifSimData => 'SIM data running out';
+
+  @override
+  String get evSimData => 'SIM data running out';
+
+  @override
+  String get simTitle => 'Mobile data';
+
+  @override
+  String get simIntro =>
+      'Your hub uses its SIM only when the home internet is down. This counts what it used this month, so the data pack does not run out by surprise.';
+
+  @override
+  String simUsedOf(String used, String limit) {
+    return '$used of $limit';
+  }
+
+  @override
+  String simUsedNoLimit(String used) {
+    return '$used used';
+  }
+
+  @override
+  String simPeriod(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String get simNoLimitHint =>
+      'Set your data pack\'s size below to be warned before it runs out.';
+
+  @override
+  String get simDaily => 'Each day';
+
+  @override
+  String get simByUse => 'What used it';
+
+  @override
+  String get simUseLive => 'Live view and clips';
+
+  @override
+  String get simUseAlerts => 'Alerts and pictures';
+
+  @override
+  String get simUseControl => 'Staying connected';
+
+  @override
+  String get simUseOther => 'Other';
+
+  @override
+  String get simSettings => 'Your data pack';
+
+  @override
+  String get simLimit => 'Monthly data';
+
+  @override
+  String get simNoLimit => 'No limit';
+
+  @override
+  String simWarnAt(int percent) {
+    return 'Warn me at $percent%';
+  }
+
+  @override
+  String simResetDay(int day) {
+    return 'Renews on day $day of the month';
+  }
+
+  @override
+  String get simSaved => 'Saved';
+
+  @override
+  String get simAdminOnly => 'The owner or an admin can set the data pack.';
 }

@@ -136,6 +136,22 @@ class SettingsHubClient extends HubClient {
     return (items: [ActivityEntry(id: 'a4', at: now.subtract(const Duration(days: 3)), kind: 'new_phone', uid: 'u-amma')], nextBefore: null);
   }
 
+  SimUsage sim = const SimUsage(
+    periodStart: '2026-12-01',
+    periodEnd: '2026-12-31',
+    usedBytes: 1700000000,
+    limitBytes: 2000000000,
+    daily: [DayBytes(date: '2026-12-01', bytes: 900000000), DayBytes(date: '2026-12-02', bytes: 800000000)],
+    byUse: {'live': 1000000000, 'alerts': 500000000, 'control': 200000000},
+  );
+  @override
+  Future<SimUsage> simUsage() async => sim;
+  @override
+  Future<SimUsage> setSimSettings({required int? limitBytes, required int warnPercent, required int resetDay}) async {
+    calls.add('sim:$limitBytes:$warnPercent:$resetDay');
+    return sim = sim.copyWith(limitBytes: limitBytes, warnPercent: warnPercent, resetDay: resetDay);
+  }
+
   final spoken = <SpokenMessage>[];
   @override
   Future<List<SpokenMessage>> messages() async => List.of(spoken);
@@ -317,6 +333,28 @@ void main() {
     await settleUntil(tester, find.text('Front door is turned off'));
     await tapAndSettle(tester, find.byKey(const Key('privacy-turn-on')));
     expect(hub.calls, contains('privacy:false'));
+  });
+
+  testWidgets('SIM data: used of the pack, what used it; change the pack and renewal day', (tester) async {
+    final (_, hub) = await openSettings(tester);
+    await open(tester, 'settings-hub');
+    await settleUntil(tester, find.byKey(const Key('hub-status')));
+    await tapAndSettle(tester, find.byKey(const Key('hub-status')));
+    await settleUntil(tester, find.byKey(const Key('sim-data')));
+    await tapAndSettle(tester, find.byKey(const Key('sim-data')));
+    await settleUntil(tester, find.text('1.7 GB of 2.0 GB'));
+    expect(find.text('Live view and clips'), findsOneWidget);
+    expect(find.text('1.0 GB'), findsOneWidget);
+
+    await open(tester, 'sim-limit-5000000000');
+    await settleUntil(tester, find.text('Saved'));
+    expect(hub.calls, contains('sim:5000000000:80:1'));
+    expect(tester.widget<ChoiceChip>(find.byKey(const Key('sim-limit-5000000000'))).selected, isTrue);
+
+    await open(tester, 'sim-reset-day');
+    await tapAndSettle(tester, find.byKey(const Key('day-15')));
+    await settleUntil(tester, find.text('Renews on day 15 of the month'));
+    expect(hub.calls, contains('sim:5000000000:80:15'));
   });
 
   testWidgets('activity: plain sentences with names, older entries on request', (tester) async {

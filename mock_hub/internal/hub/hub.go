@@ -114,6 +114,7 @@ type hubState struct {
 	MessageAudio  map[string][]byte                `json:"messageAudio"`
 	Activity      []api.Activity                   `json:"activity"`    // newest first
 	KnownPhones   map[string][]string              `json:"knownPhones"` // member → session IDs seen
+	SIMSettings   api.SIMSettings                  `json:"simSettings"`
 }
 
 type wifiConfig struct {
@@ -223,6 +224,9 @@ func (h *Hub) freshState() *hubState {
 
 func (h *Hub) fillMaps() {
 	st := h.st
+	if st.SIMSettings.WarnPercent == 0 {
+		st.SIMSettings = api.SIMSettings{WarnPercent: 80, ResetDay: 1}
+	}
 	if st.RevokedSIDs == nil {
 		st.RevokedSIDs = map[string]int64{}
 	}

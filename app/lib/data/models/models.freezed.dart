@@ -3295,6 +3295,582 @@ as String?,
 
 
 /// @nodoc
+mixin _$SimUsage {
+
+ String get periodStart; String get periodEnd; int get usedBytes; int? get limitBytes; int get warnPercent; int get resetDay; List<DayBytes> get daily; Map<String, int> get byUse;
+/// Create a copy of SimUsage
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SimUsageCopyWith<SimUsage> get copyWith => _$SimUsageCopyWithImpl<SimUsage>(this as SimUsage, _$identity);
+
+  /// Serializes this SimUsage to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as SimUsage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SimUsage&&(identical(other.periodStart, _this.periodStart) || other.periodStart == _this.periodStart)&&(identical(other.periodEnd, _this.periodEnd) || other.periodEnd == _this.periodEnd)&&(identical(other.usedBytes, _this.usedBytes) || other.usedBytes == _this.usedBytes)&&(identical(other.limitBytes, _this.limitBytes) || other.limitBytes == _this.limitBytes)&&(identical(other.warnPercent, _this.warnPercent) || other.warnPercent == _this.warnPercent)&&(identical(other.resetDay, _this.resetDay) || other.resetDay == _this.resetDay)&&const DeepCollectionEquality().equals(other.daily, _this.daily)&&const DeepCollectionEquality().equals(other.byUse, _this.byUse));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as SimUsage;
+  return Object.hash(runtimeType,_this.periodStart,_this.periodEnd,_this.usedBytes,_this.limitBytes,_this.warnPercent,_this.resetDay,const DeepCollectionEquality().hash(_this.daily),const DeepCollectionEquality().hash(_this.byUse));
+}
+
+@override
+String toString() {
+  final _this = this as SimUsage;
+  return 'SimUsage(periodStart: ${_this.periodStart}, periodEnd: ${_this.periodEnd}, usedBytes: ${_this.usedBytes}, limitBytes: ${_this.limitBytes}, warnPercent: ${_this.warnPercent}, resetDay: ${_this.resetDay}, daily: ${_this.daily}, byUse: ${_this.byUse})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SimUsageCopyWith<$Res>  {
+  factory $SimUsageCopyWith(SimUsage value, $Res Function(SimUsage) _then) = _$SimUsageCopyWithImpl;
+@useResult
+$Res call({
+ String periodStart, String periodEnd, int usedBytes, int? limitBytes, int warnPercent, int resetDay, List<DayBytes> daily, Map<String, int> byUse
+});
+
+
+
+
+}
+/// @nodoc
+class _$SimUsageCopyWithImpl<$Res>
+    implements $SimUsageCopyWith<$Res> {
+  _$SimUsageCopyWithImpl(this._self, this._then);
+
+  final SimUsage _self;
+  final $Res Function(SimUsage) _then;
+
+/// Create a copy of SimUsage
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? periodStart = null,Object? periodEnd = null,Object? usedBytes = null,Object? limitBytes = freezed,Object? warnPercent = null,Object? resetDay = null,Object? daily = null,Object? byUse = null,}) {
+  return _then(SimUsage(
+periodStart: null == periodStart ? _self.periodStart : periodStart // ignore: cast_nullable_to_non_nullable
+as String,periodEnd: null == periodEnd ? _self.periodEnd : periodEnd // ignore: cast_nullable_to_non_nullable
+as String,usedBytes: null == usedBytes ? _self.usedBytes : usedBytes // ignore: cast_nullable_to_non_nullable
+as int,limitBytes: freezed == limitBytes ? _self.limitBytes : limitBytes // ignore: cast_nullable_to_non_nullable
+as int?,warnPercent: null == warnPercent ? _self.warnPercent : warnPercent // ignore: cast_nullable_to_non_nullable
+as int,resetDay: null == resetDay ? _self.resetDay : resetDay // ignore: cast_nullable_to_non_nullable
+as int,daily: null == daily ? _self.daily : daily // ignore: cast_nullable_to_non_nullable
+as List<DayBytes>,byUse: null == byUse ? _self.byUse : byUse // ignore: cast_nullable_to_non_nullable
+as Map<String, int>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [SimUsage].
+extension SimUsagePatterns on SimUsage {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SimUsage value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _SimUsage() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SimUsage value)  $default,){
+final _that = this;
+switch (_that) {
+case _SimUsage():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SimUsage value)?  $default,){
+final _that = this;
+switch (_that) {
+case _SimUsage() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String periodStart,  String periodEnd,  int usedBytes,  int? limitBytes,  int warnPercent,  int resetDay,  List<DayBytes> daily,  Map<String, int> byUse)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _SimUsage() when $default != null:
+return $default(_that.periodStart,_that.periodEnd,_that.usedBytes,_that.limitBytes,_that.warnPercent,_that.resetDay,_that.daily,_that.byUse);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String periodStart,  String periodEnd,  int usedBytes,  int? limitBytes,  int warnPercent,  int resetDay,  List<DayBytes> daily,  Map<String, int> byUse)  $default,) {final _that = this;
+switch (_that) {
+case _SimUsage():
+return $default(_that.periodStart,_that.periodEnd,_that.usedBytes,_that.limitBytes,_that.warnPercent,_that.resetDay,_that.daily,_that.byUse);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String periodStart,  String periodEnd,  int usedBytes,  int? limitBytes,  int warnPercent,  int resetDay,  List<DayBytes> daily,  Map<String, int> byUse)?  $default,) {final _that = this;
+switch (_that) {
+case _SimUsage() when $default != null:
+return $default(_that.periodStart,_that.periodEnd,_that.usedBytes,_that.limitBytes,_that.warnPercent,_that.resetDay,_that.daily,_that.byUse);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _SimUsage implements SimUsage {
+  const _SimUsage({required this.periodStart, required this.periodEnd, this.usedBytes = 0, this.limitBytes, this.warnPercent = 80, this.resetDay = 1,  List<DayBytes> daily = const <DayBytes>[],  Map<String, int> byUse = const <String, int>{}}): _daily = daily,_byUse = byUse;
+  factory _SimUsage.fromJson(Map<String, dynamic> json) => _$SimUsageFromJson(json);
+
+@override final  String periodStart;
+@override final  String periodEnd;
+@override@JsonKey() final  int usedBytes;
+@override final  int? limitBytes;
+@override@JsonKey() final  int warnPercent;
+@override@JsonKey() final  int resetDay;
+ final  List<DayBytes> _daily;
+@override@JsonKey() List<DayBytes> get daily {
+  if (_daily is EqualUnmodifiableListView) return _daily;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_daily);
+}
+
+ final  Map<String, int> _byUse;
+@override@JsonKey() Map<String, int> get byUse {
+  if (_byUse is EqualUnmodifiableMapView) return _byUse;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_byUse);
+}
+
+
+/// Create a copy of SimUsage
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SimUsageCopyWith<_SimUsage> get copyWith => __$SimUsageCopyWithImpl<_SimUsage>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SimUsageToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SimUsage&&(identical(other.periodStart, periodStart) || other.periodStart == periodStart)&&(identical(other.periodEnd, periodEnd) || other.periodEnd == periodEnd)&&(identical(other.usedBytes, usedBytes) || other.usedBytes == usedBytes)&&(identical(other.limitBytes, limitBytes) || other.limitBytes == limitBytes)&&(identical(other.warnPercent, warnPercent) || other.warnPercent == warnPercent)&&(identical(other.resetDay, resetDay) || other.resetDay == resetDay)&&const DeepCollectionEquality().equals(other.daily, _daily)&&const DeepCollectionEquality().equals(other.byUse, _byUse));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,periodStart,periodEnd,usedBytes,limitBytes,warnPercent,resetDay,const DeepCollectionEquality().hash(_daily),const DeepCollectionEquality().hash(_byUse));
+}
+
+@override
+String toString() {
+    return 'SimUsage(periodStart: $periodStart, periodEnd: $periodEnd, usedBytes: $usedBytes, limitBytes: $limitBytes, warnPercent: $warnPercent, resetDay: $resetDay, daily: $daily, byUse: $byUse)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SimUsageCopyWith<$Res> implements $SimUsageCopyWith<$Res> {
+  factory _$SimUsageCopyWith(_SimUsage value, $Res Function(_SimUsage) _then) = __$SimUsageCopyWithImpl;
+@override @useResult
+$Res call({
+ String periodStart, String periodEnd, int usedBytes, int? limitBytes, int warnPercent, int resetDay, List<DayBytes> daily, Map<String, int> byUse
+});
+
+
+
+
+}
+/// @nodoc
+class __$SimUsageCopyWithImpl<$Res>
+    implements _$SimUsageCopyWith<$Res> {
+  __$SimUsageCopyWithImpl(this._self, this._then);
+
+  final _SimUsage _self;
+  final $Res Function(_SimUsage) _then;
+
+/// Create a copy of SimUsage
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? periodStart = null,Object? periodEnd = null,Object? usedBytes = null,Object? limitBytes = freezed,Object? warnPercent = null,Object? resetDay = null,Object? daily = null,Object? byUse = null,}) {
+  return _then(_SimUsage(
+periodStart: null == periodStart ? _self.periodStart : periodStart // ignore: cast_nullable_to_non_nullable
+as String,periodEnd: null == periodEnd ? _self.periodEnd : periodEnd // ignore: cast_nullable_to_non_nullable
+as String,usedBytes: null == usedBytes ? _self.usedBytes : usedBytes // ignore: cast_nullable_to_non_nullable
+as int,limitBytes: freezed == limitBytes ? _self.limitBytes : limitBytes // ignore: cast_nullable_to_non_nullable
+as int?,warnPercent: null == warnPercent ? _self.warnPercent : warnPercent // ignore: cast_nullable_to_non_nullable
+as int,resetDay: null == resetDay ? _self.resetDay : resetDay // ignore: cast_nullable_to_non_nullable
+as int,daily: null == daily ? _self._daily : daily // ignore: cast_nullable_to_non_nullable
+as List<DayBytes>,byUse: null == byUse ? _self._byUse : byUse // ignore: cast_nullable_to_non_nullable
+as Map<String, int>,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$DayBytes {
+
+ String get date; int get bytes;
+/// Create a copy of DayBytes
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DayBytesCopyWith<DayBytes> get copyWith => _$DayBytesCopyWithImpl<DayBytes>(this as DayBytes, _$identity);
+
+  /// Serializes this DayBytes to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as DayBytes;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DayBytes&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.bytes, _this.bytes) || other.bytes == _this.bytes));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as DayBytes;
+  return Object.hash(runtimeType,_this.date,_this.bytes);
+}
+
+@override
+String toString() {
+  final _this = this as DayBytes;
+  return 'DayBytes(date: ${_this.date}, bytes: ${_this.bytes})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DayBytesCopyWith<$Res>  {
+  factory $DayBytesCopyWith(DayBytes value, $Res Function(DayBytes) _then) = _$DayBytesCopyWithImpl;
+@useResult
+$Res call({
+ String date, int bytes
+});
+
+
+
+
+}
+/// @nodoc
+class _$DayBytesCopyWithImpl<$Res>
+    implements $DayBytesCopyWith<$Res> {
+  _$DayBytesCopyWithImpl(this._self, this._then);
+
+  final DayBytes _self;
+  final $Res Function(DayBytes) _then;
+
+/// Create a copy of DayBytes
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? date = null,Object? bytes = null,}) {
+  return _then(DayBytes(
+date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
+as String,bytes: null == bytes ? _self.bytes : bytes // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [DayBytes].
+extension DayBytesPatterns on DayBytes {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _DayBytes value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _DayBytes() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _DayBytes value)  $default,){
+final _that = this;
+switch (_that) {
+case _DayBytes():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _DayBytes value)?  $default,){
+final _that = this;
+switch (_that) {
+case _DayBytes() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String date,  int bytes)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _DayBytes() when $default != null:
+return $default(_that.date,_that.bytes);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String date,  int bytes)  $default,) {final _that = this;
+switch (_that) {
+case _DayBytes():
+return $default(_that.date,_that.bytes);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String date,  int bytes)?  $default,) {final _that = this;
+switch (_that) {
+case _DayBytes() when $default != null:
+return $default(_that.date,_that.bytes);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _DayBytes implements DayBytes {
+  const _DayBytes({required this.date, this.bytes = 0});
+  factory _DayBytes.fromJson(Map<String, dynamic> json) => _$DayBytesFromJson(json);
+
+@override final  String date;
+@override@JsonKey() final  int bytes;
+
+/// Create a copy of DayBytes
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$DayBytesCopyWith<_DayBytes> get copyWith => __$DayBytesCopyWithImpl<_DayBytes>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$DayBytesToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DayBytes&&(identical(other.date, date) || other.date == date)&&(identical(other.bytes, bytes) || other.bytes == bytes));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,date,bytes);
+}
+
+@override
+String toString() {
+    return 'DayBytes(date: $date, bytes: $bytes)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$DayBytesCopyWith<$Res> implements $DayBytesCopyWith<$Res> {
+  factory _$DayBytesCopyWith(_DayBytes value, $Res Function(_DayBytes) _then) = __$DayBytesCopyWithImpl;
+@override @useResult
+$Res call({
+ String date, int bytes
+});
+
+
+
+
+}
+/// @nodoc
+class __$DayBytesCopyWithImpl<$Res>
+    implements _$DayBytesCopyWith<$Res> {
+  __$DayBytesCopyWithImpl(this._self, this._then);
+
+  final _DayBytes _self;
+  final $Res Function(_DayBytes) _then;
+
+/// Create a copy of DayBytes
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? date = null,Object? bytes = null,}) {
+  return _then(_DayBytes(
+date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
+as String,bytes: null == bytes ? _self.bytes : bytes // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$ActivityEntry {
 
  String get id; DateTime get at; String get kind; String get uid; String? get cameraId; Map<String, String> get detail;

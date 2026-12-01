@@ -162,7 +162,30 @@ type NotificationPrefs struct {
 
 // NotificationTypes are the user-switchable types (section 7.3).
 var NotificationTypes = []string{"motion", "person", "tamper", "camera_offline", "camera_battery_low",
-	"hub_on_battery", "hub_internet_lost", "storage_low"}
+	"hub_on_battery", "hub_internet_lost", "storage_low", "sim_data_high"}
+
+// SIMSettings: the member's data plan, for the SIM data meter (section 7.9).
+type SIMSettings struct {
+	LimitBytes  *int64 `json:"limitBytes"`
+	WarnPercent int    `json:"warnPercent"`
+	ResetDay    int    `json:"resetDay"`
+}
+
+type DayBytes struct {
+	Date  string `json:"date"`
+	Bytes int64  `json:"bytes"`
+}
+
+type SIMUsage struct {
+	PeriodStart string           `json:"periodStart"`
+	PeriodEnd   string           `json:"periodEnd"`
+	UsedBytes   int64            `json:"usedBytes"`
+	LimitBytes  *int64           `json:"limitBytes"`
+	WarnPercent int              `json:"warnPercent"`
+	ResetDay    int              `json:"resetDay"`
+	Daily       []DayBytes       `json:"daily"`
+	ByUse       map[string]int64 `json:"byUse"`
+}
 
 func DefaultNotificationPrefs() NotificationPrefs {
 	t := map[string]bool{}

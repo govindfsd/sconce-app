@@ -2965,8 +2965,8 @@ abstract class AppLocalizations {
   /// No description provided for @hubStatusDataValue.
   ///
   /// In en, this message translates to:
-  /// **'{mb} MB'**
-  String hubStatusDataValue(String mb);
+  /// **'{size}'**
+  String hubStatusDataValue(String size);
 
   /// No description provided for @hubStatusPower.
   ///
@@ -3759,6 +3759,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{who} changed something'**
   String actOther(String who);
+
+  /// No description provided for @notifSimData.
+  ///
+  /// In en, this message translates to:
+  /// **'SIM data running out'**
+  String get notifSimData;
+
+  /// No description provided for @evSimData.
+  ///
+  /// In en, this message translates to:
+  /// **'SIM data running out'**
+  String get evSimData;
+
+  /// No description provided for @simTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile data'**
+  String get simTitle;
+
+  /// No description provided for @simIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hub uses its SIM only when the home internet is down. This counts what it used this month, so the data pack does not run out by surprise.'**
+  String get simIntro;
+
+  /// No description provided for @simUsedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {limit}'**
+  String simUsedOf(String used, String limit);
+
+  /// No description provided for @simUsedNoLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} used'**
+  String simUsedNoLimit(String used);
+
+  /// No description provided for @simPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String simPeriod(String start, String end);
+
+  /// No description provided for @simNoLimitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your data pack\'s size below to be warned before it runs out.'**
+  String get simNoLimitHint;
+
+  /// No description provided for @simDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Each day'**
+  String get simDaily;
+
+  /// No description provided for @simByUse.
+  ///
+  /// In en, this message translates to:
+  /// **'What used it'**
+  String get simByUse;
+
+  /// No description provided for @simUseLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live view and clips'**
+  String get simUseLive;
+
+  /// No description provided for @simUseAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts and pictures'**
+  String get simUseAlerts;
+
+  /// No description provided for @simUseControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Staying connected'**
+  String get simUseControl;
+
+  /// No description provided for @simUseOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get simUseOther;
+
+  /// No description provided for @simSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data pack'**
+  String get simSettings;
+
+  /// No description provided for @simLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly data'**
+  String get simLimit;
+
+  /// No description provided for @simNoLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get simNoLimit;
+
+  /// No description provided for @simWarnAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn me at {percent}%'**
+  String simWarnAt(int percent);
+
+  /// No description provided for @simResetDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews on day {day} of the month'**
+  String simResetDay(int day);
+
+  /// No description provided for @simSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get simSaved;
+
+  /// No description provided for @simAdminOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner or an admin can set the data pack.'**
+  String get simAdminOnly;
 }
 
 class _AppLocalizationsDelegate

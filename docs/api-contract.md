@@ -526,7 +526,7 @@ Per-user notification settings:
 ```json
 { "types": { "motion": true, "person": true, "tamper": true, "camera_offline": true,
              "camera_battery_low": true, "hub_on_battery": true, "hub_internet_lost": true,
-             "storage_low": true },
+             "storage_low": true, "sim_data_high": true },
   "quietHours": { "enabled": false, "start": "23:00", "end": "06:00" } }
 ```
 
@@ -573,6 +573,7 @@ Event object:
 | `hub_on_battery` | – | – | – | hub lost mains power |
 | `hub_internet_lost` | – | – | – | broadband down (sent over the SIM if possible) |
 | `storage_low` | – | – | – | §7.5 |
+| `sim_data_high` | – | – | – | SIM data at the warning level or the limit (§7.9) |
 
 `labels` may contain `person`, `vehicle`, `animal` in later versions; the app ignores unknown ones.
 `alerted`: whether any notification was sent. `endedAt` is `null` while ongoing.
@@ -704,8 +705,32 @@ request from a session ID the hub has not seen for that member). Entries name th
 | `member_joined`, `member_role` | | `role` |
 | `member_left` | | |
 | `new_phone` | | |
+| `sim_settings_changed` | | |
 
 The app treats unknown kinds as "Something changed" so the hub can add kinds later.
+
+### 7.9 SIM data meter
+
+SIM data costs the household money, so the hub counts what it sends and receives over the SIM
+(not broadband), by day and by use, and warns before the plan runs out.
+
+**`GET /sim/usage`** (any member):
+```json
+{ "periodStart": "2026-12-01", "periodEnd": "2026-12-31", "usedBytes": 812000000,
+  "limitBytes": 2000000000, "warnPercent": 80, "resetDay": 1,
+  "daily": [ { "date": "2026-12-01", "bytes": 41000000 } ],
+  "byUse": { "live": 446600000, "alerts": 203000000, "control": 121800000, "other": 40600000 } }
+```
+`byUse`: `live` (live view and clips over the SIM), `alerts` (pushes and thumbnails), `control`
+(the relay link), `other`. `daily` covers the period so far and adds up to `usedBytes`.
+
+**`PUT /sim/usage-settings`** (admin) `{"limitBytes": 2000000000 | null, "warnPercent": 80,
+"resetDay": 1}` → usage. `limitBytes` ≥ 100 MB or null (no limit, no warnings); `warnPercent`
+50–95; `resetDay` 1–28 (the day the plan renews; the period runs from that day).
+
+When the month's use crosses `warnPercent` of the limit, and again when it reaches the limit,
+the hub raises a `sim_data_high` event (no camera, no clip). Like `storage_low`, quiet hours
+mute it.
 
 ### 7.7 Real-time channel
 
@@ -785,7 +810,8 @@ type is "manual"                                      → no
 U.types[E.type] is false                              → no
 E.type ∈ {motion, person, tamper} AND NOT armed(cam)  → no
 E.cameraId snoozed by U until after t                 → no
-U quiet hours contain t AND E.type ∈ {motion, person, storage_low, camera_battery_low}
+U quiet hours contain t AND E.type ∈ {motion, person, storage_low, camera_battery_low,
+                                        sim_data_high}
                                                       → no
 otherwise                                             → yes
 ```
@@ -831,7 +857,7 @@ otherwise                                             → yes
 * v1 draft 5 (Phase 2) – privacy mode: camera `privacy`, `CAMERA_PRIVATE`, `live.ended`
   reason `privacy`. Activity zones in the alert settings (`zones`). Sound (§7.6a): live
   `audio`, talk turn, siren, recorded messages, camera `sound` and `talking`. Activity log
-  (§7.8).
+  (§7.8). SIM data meter (§7.9) and the `sim_data_high` event and notification type.
 * v1 draft 4 – `notifyHubOffline` in `/me/hubs`, so each member sees their own choice.
 * v1 draft 3 – Bluetooth frame format after `auth` and its key test vector.
 * v1 draft 2 – `subscribed` message and `since: 0` meaning; default mode after claim; tunnel

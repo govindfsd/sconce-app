@@ -116,6 +116,7 @@ func (h *Hub) debugHub(w http.ResponseWriter, r *http.Request) error {
 		BatteryPercent *int    `json:"batteryPercent"`
 		InternetPath   *string `json:"internetPath"`
 		SIMSignal      *int    `json:"simSignal"`
+		SIMBytes       *int64  `json:"simBytes"` // add this much SIM data use
 		CardHealth     *string `json:"cardHealth"`
 		Relay          *bool   `json:"relay"`
 	}
@@ -155,6 +156,9 @@ func (h *Hub) debugHub(w http.ResponseWriter, r *http.Request) error {
 	}
 	if body.SIMSignal != nil {
 		h.sim.simSignal = *body.SIMSignal
+	}
+	if body.SIMBytes != nil {
+		h.addSIMBytesLocked(*body.SIMBytes)
 	}
 	if body.CardHealth != nil {
 		h.sim.cardHealth = *body.CardHealth

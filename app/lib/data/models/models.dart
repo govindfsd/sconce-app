@@ -131,6 +131,28 @@ abstract class CameraSound with _$CameraSound {
   factory CameraSound.fromJson(Map<String, dynamic> json) => _$CameraSoundFromJson(json);
 }
 
+/// SIM data use this billing month (contract 7.9).
+@freezed
+abstract class SimUsage with _$SimUsage {
+  const factory SimUsage({
+    required String periodStart,
+    required String periodEnd,
+    @Default(0) int usedBytes,
+    int? limitBytes,
+    @Default(80) int warnPercent,
+    @Default(1) int resetDay,
+    @Default(<DayBytes>[]) List<DayBytes> daily,
+    @Default(<String, int>{}) Map<String, int> byUse,
+  }) = _SimUsage;
+  factory SimUsage.fromJson(Map<String, dynamic> json) => _$SimUsageFromJson(json);
+}
+
+@freezed
+abstract class DayBytes with _$DayBytes {
+  const factory DayBytes({required String date, @Default(0) int bytes}) = _DayBytes;
+  factory DayBytes.fromJson(Map<String, dynamic> json) => _$DayBytesFromJson(json);
+}
+
 /// One line of the hub's activity log (contract 7.8).
 @freezed
 abstract class ActivityEntry with _$ActivityEntry {
@@ -227,6 +249,7 @@ const notificationTypes = [
   'hub_on_battery',
   'hub_internet_lost',
   'storage_low',
+  'sim_data_high',
 ];
 
 @freezed

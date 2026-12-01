@@ -30,6 +30,7 @@ var EventTypes = map[string]struct{ camera, clip bool }{
 	"motion": {true, true}, "person": {true, true}, "tamper": {true, true}, "manual": {true, true},
 	"camera_offline": {true, false}, "camera_battery_low": {true, false},
 	"hub_on_battery": {false, false}, "hub_internet_lost": {false, false}, "storage_low": {false, false},
+	"sim_data_high": {false, false},
 }
 
 func (h *Hub) usedBytesLocked() int64 {

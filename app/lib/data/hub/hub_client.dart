@@ -212,6 +212,11 @@ class HubClient {
         if (audio) 'audio': true,
       })));
 
+  // ---- SIM data (7.9) ----
+  Future<SimUsage> simUsage() async => SimUsage.fromJson(_m(await call('GET', '/sim/usage')));
+  Future<SimUsage> setSimSettings({required int? limitBytes, required int warnPercent, required int resetDay}) async =>
+      SimUsage.fromJson(_m(await call('PUT', '/sim/usage-settings', body: {'limitBytes': limitBytes, 'warnPercent': warnPercent, 'resetDay': resetDay})));
+
   // ---- activity log (7.8) ----
 
   /// Newest first; pass the previous page's `nextBefore` to get older entries.

@@ -767,10 +767,10 @@
   },
   "hubStatusNoSim": "No SIM",
   "hubStatusData": "Mobile data this month",
-  "hubStatusDataValue": "{mb} MB",
+  "hubStatusDataValue": "{size}",
   "@hubStatusDataValue": {
     "placeholders": {
-      "mb": {
+      "size": {
         "type": "String"
       }
     }
@@ -965,5 +965,31 @@
   "actNewPhone": "{who} signed in on a new phone",
   "@actNewPhone": {"placeholders": {"who": {"type": "String"}}},
   "actOther": "{who} changed something",
-  "@actOther": {"placeholders": {"who": {"type": "String"}}}
+  "@actOther": {"placeholders": {"who": {"type": "String"}}},
+  "notifSimData": "SIM data running out",
+  "evSimData": "SIM data running out",
+  "simTitle": "Mobile data",
+  "simIntro": "Your hub uses its SIM only when the home internet is down. This counts what it used this month, so the data pack does not run out by surprise.",
+  "simUsedOf": "{used} of {limit}",
+  "@simUsedOf": {"placeholders": {"used": {"type": "String"}, "limit": {"type": "String"}}},
+  "simUsedNoLimit": "{used} used",
+  "@simUsedNoLimit": {"placeholders": {"used": {"type": "String"}}},
+  "simPeriod": "{start} to {end}",
+  "@simPeriod": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "simNoLimitHint": "Set your data pack's size below to be warned before it runs out.",
+  "simDaily": "Each day",
+  "simByUse": "What used it",
+  "simUseLive": "Live view and clips",
+  "simUseAlerts": "Alerts and pictures",
+  "simUseControl": "Staying connected",
+  "simUseOther": "Other",
+  "simSettings": "Your data pack",
+  "simLimit": "Monthly data",
+  "simNoLimit": "No limit",
+  "simWarnAt": "Warn me at {percent}%",
+  "@simWarnAt": {"placeholders": {"percent": {"type": "int"}}},
+  "simResetDay": "Renews on day {day} of the month",
+  "@simResetDay": {"placeholders": {"day": {"type": "int"}}},
+  "simSaved": "Saved",
+  "simAdminOnly": "The owner or an admin can set the data pack."
 }

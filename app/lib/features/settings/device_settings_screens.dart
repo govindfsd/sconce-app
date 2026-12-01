@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../core/theme/theme.dart';
 import '../../core/util/messages.dart';
+import '../../core/util/units.dart';
 import '../../core/widgets/state_views.dart';
 import '../../data/hub/hub_connection.dart';
 import '../../data/models/models.dart';
@@ -324,7 +325,6 @@ class HubStatusScreen extends ConsumerWidget {
         h.internet.path == 'broadband' ? null : context.status.warning,
       ),
       (Icons.sim_card_outlined, l.hubStatusSim, sim.present && sim.signal != null ? l.hubStatusSimValue(sim.operator ?? '', sim.signal!) : l.hubStatusNoSim, null),
-      if (sim.present) (Icons.data_usage, l.hubStatusData, l.hubStatusDataValue((sim.dataUsedThisMonthBytes / 1e6).round().toString()), null),
       (
         Icons.power_outlined,
         l.hubStatusPower,
@@ -340,6 +340,15 @@ class HubStatusScreen extends ConsumerWidget {
     ];
     final storage = ref.watch(hubStatusStorageProvider(hubId)).value;
     return ListView(children: [
+      if (sim.present)
+        ListTile(
+          key: const Key('sim-data'),
+          leading: const Icon(Icons.data_usage),
+          title: Text(l.hubStatusData),
+          subtitle: Text(l.hubStatusDataValue(dataSize(sim.dataUsedThisMonthBytes))),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/settings/sim/$hubId'),
+        ),
       for (final r in rows)
         ListTile(
           leading: Icon(r.$1, color: r.$4),

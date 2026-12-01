@@ -73,7 +73,7 @@ func Armed(cameraID string, alerts api.Alerts, mode string, modes api.Modes, t t
 var SecurityTypes = []string{"motion", "person", "tamper"}
 
 // QuietTypes are muted during quiet hours.
-var QuietTypes = []string{"motion", "person", "storage_low", "camera_battery_low"}
+var QuietTypes = []string{"motion", "person", "storage_low", "camera_battery_low", "sim_data_high"}
 
 // ShouldNotify reports whether a member with prefs and snoozes is told about an event
 // of evType from cameraID (empty for hub events) at t. armed is armed(camera, t).
