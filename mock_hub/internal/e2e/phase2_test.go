@@ -357,3 +357,63 @@ func TestSMSFallback(t *testing.T) {
 		t.Fatal("texted the same alert type twice in an hour")
 	}
 }
+
+// Arming by location: the hub asks three times, then switches to Away itself; optional Home on arrival.
+func TestAutoArm(t *testing.T) {
+	e, tok, _ := setupClaimed(t)
+	local := e.localClient()
+	var info hub.DebugInfo
+	must(t, do(t, http.DefaultClient, "GET", e.debug.URL+"/debug/state", "", nil), 200).json(t, &info)
+	var a api.AutoArm
+	must(t, do(t, local, "PUT", e.localURL("/api/v1/auto-arm"), tok, map[string]bool{"enabled": true}), 200).json(t, &a)
+	if a.ConfirmationsLeft != 3 {
+		t.Fatalf("confirmations %d", a.ConfirmationsLeft)
+	}
+	presence := func(state string) {
+		must(t, do(t, http.DefaultClient, "PUT", e.relayURL+"/v1/hubs/"+info.HubID+"/presence", owner, map[string]string{"deviceId": "phone-1", "state": state}), 204)
+	}
+	mode := func() string {
+		var m struct{ Mode string }
+		must(t, do(t, local, "GET", e.localURL("/api/v1/mode"), tok, nil), 200).json(t, &m)
+		return m.Mode
+	}
+	setMode := func(m string) {
+		must(t, do(t, local, "PUT", e.localURL("/api/v1/mode"), tok, map[string]string{"mode": m}), 200)
+	}
+	events := func(typ string) int {
+		var ev struct{ Items []api.Event }
+		must(t, do(t, local, "GET", e.localURL("/api/v1/events?type="+typ), tok, nil), 200).json(t, &ev)
+		return len(ev.Items)
+	}
+	for i := 1; i <= 3; i++ {
+		setMode("home")
+		presence("home")
+		presence("away")
+		waitFor(t, "the hub to ask", func() bool { return events("everyone_left") == i })
+		if mode() != "home" {
+			t.Fatal("switched without asking")
+		}
+		setMode("away") // the person agrees
+	}
+	must(t, do(t, local, "GET", e.localURL("/api/v1/auto-arm"), tok, nil), 200).json(t, &a)
+	if a.ConfirmationsLeft != 0 || a.Phones != 1 {
+		t.Fatalf("after three yeses: %+v", a)
+	}
+	setMode("home")
+	presence("home")
+	presence("away")
+	waitFor(t, "the hub to switch itself", func() bool { return mode() == "away" })
+	if events("auto_mode") != 1 {
+		t.Fatal("no auto_mode event")
+	}
+	// Home on arrival is off by default; turn it on.
+	presence("home")
+	time.Sleep(100 * time.Millisecond)
+	if mode() != "away" {
+		t.Fatal("switched to Home without being asked to")
+	}
+	must(t, do(t, local, "PUT", e.localURL("/api/v1/auto-arm"), tok, map[string]bool{"enabled": true, "disarmOnArrival": true}), 200)
+	presence("away")
+	presence("home")
+	waitFor(t, "Home on arrival", func() bool { return mode() == "home" })
+}

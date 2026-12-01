@@ -24,6 +24,7 @@ func (h *Hub) Handler() http.Handler {
 	h.simRoutes(m)
 	h.updateRoutes(m)
 	h.smsRoutes(m)
+	h.autoArmRoutes(m)
 	viewer, admin := api.RoleViewer, api.RoleAdmin
 	m.HandleFunc("GET /api/v1/hub", h.auth(viewer, h.getHub))
 	m.HandleFunc("PATCH /api/v1/hub", h.auth(admin, h.patchHub))
@@ -569,21 +570,29 @@ func (h *Hub) putMode(w http.ResponseWriter, r *http.Request) error {
 	p := principalOf(r)
 	h.mu.Lock()
 	defer h.mu.Unlock()
-	now := time.Now()
 	if h.st.Mode != body.Mode {
 		h.logLocked("mode_changed", principalOf(r).UID, "", map[string]string{"mode": body.Mode})
 	}
-	h.st.Mode = body.Mode
+	if body.Mode == "away" {
+		h.confirmAwayLocked()
+	}
+	h.st.AutoArm.AutoSet = false
+	h.setModeLocked(body.Mode, p.UID)
+	api.WriteJSON(w, 200, h.modeViewLocked())
+	return nil
+}
+
+// setModeLocked changes the mode and tells everyone. uid "" means the hub did it (7.12).
+func (h *Hub) setModeLocked(mode, uid string) {
+	now := time.Now()
+	h.st.Mode = mode
 	h.st.ModeChangedAt = &now
-	h.st.ModeChangedBy = &changedBy{UID: p.UID}
+	h.st.ModeChangedBy = &changedBy{UID: uid}
 	h.saveLocked()
-	v := h.modeViewLocked()
-	h.broadcastLocked("mode.changed", v)
+	h.broadcastLocked("mode.changed", h.modeViewLocked())
 	for _, c := range h.st.Cameras {
 		h.cameraChangedLocked(c)
 	}
-	api.WriteJSON(w, 200, v)
-	return nil
 }
 
 func (h *Hub) getModes(w http.ResponseWriter, r *http.Request) error {

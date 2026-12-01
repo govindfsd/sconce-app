@@ -210,6 +210,20 @@ Map<String, dynamic> _$CameraSoundToJson(_CameraSound instance) =>
       'startedBy': instance.startedBy,
     };
 
+_AutoArm _$AutoArmFromJson(Map<String, dynamic> json) => _AutoArm(
+  enabled: json['enabled'] as bool? ?? false,
+  disarmOnArrival: json['disarmOnArrival'] as bool? ?? false,
+  confirmationsLeft: (json['confirmationsLeft'] as num?)?.toInt() ?? 3,
+  phones: (json['phones'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$AutoArmToJson(_AutoArm instance) => <String, dynamic>{
+  'enabled': instance.enabled,
+  'disarmOnArrival': instance.disarmOnArrival,
+  'confirmationsLeft': instance.confirmationsLeft,
+  'phones': instance.phones,
+};
+
 _SmsNumber _$SmsNumberFromJson(Map<String, dynamic> json) => _SmsNumber(
   name: json['name'] as String? ?? '',
   phone: json['phone'] as String,

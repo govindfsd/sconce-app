@@ -90,6 +90,10 @@ class RelayApi {
   Future<void> registerDevice({required String deviceId, required String fcmToken, required String platform, String appVersion = ''}) =>
       _call('POST', '/me/devices', body: {'deviceId': deviceId, 'fcmToken': fcmToken, 'platform': platform, 'appVersion': appVersion});
   Future<void> removeDevice(String deviceId) => _call('DELETE', '/me/devices/$deviceId');
+
+  /// Arming by location (contract 7.12): only "home", "away" or "off", never the location.
+  Future<void> setPresence(String hubId, {required String deviceId, required String state}) =>
+      _call('PUT', '/hubs/$hubId/presence', body: {'deviceId': deviceId, 'state': state});
   Future<void> signOutEverywhere() => _call('POST', '/me/sessions/revoke-all');
   Future<void> deleteAccount() => _call('DELETE', '/me');
 

@@ -249,6 +249,7 @@ func (r *Relay) Handler() http.Handler {
 	m.HandleFunc("POST /v1/hubs/{hubId}/token", h(r.auth(r.token)))
 	m.HandleFunc("GET /v1/hubs/{hubId}/tunnel", h(r.auth(r.tunnel)))
 	m.HandleFunc("GET /v1/hubs/{hubId}/members", h(r.auth(r.listMembers)))
+	m.HandleFunc("PUT /v1/hubs/{hubId}/presence", h(r.auth(r.putPresence)))
 	m.HandleFunc("PATCH /v1/hubs/{hubId}/members/{uid}", h(r.auth(r.patchMember)))
 	m.HandleFunc("DELETE /v1/hubs/{hubId}/members/{uid}", h(r.auth(r.deleteMember)))
 	m.HandleFunc("POST /v1/hubs/{hubId}/invites", h(r.auth(r.createInvite)))

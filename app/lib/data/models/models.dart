@@ -131,6 +131,13 @@ abstract class CameraSound with _$CameraSound {
   factory CameraSound.fromJson(Map<String, dynamic> json) => _$CameraSoundFromJson(json);
 }
 
+/// Arming by location (contract 7.12).
+@freezed
+abstract class AutoArm with _$AutoArm {
+  const factory AutoArm({@Default(false) bool enabled, @Default(false) bool disarmOnArrival, @Default(3) int confirmationsLeft, @Default(0) int phones}) = _AutoArm;
+  factory AutoArm.fromJson(Map<String, dynamic> json) => _$AutoArmFromJson(json);
+}
+
 /// SMS fallback (contract 7.11).
 @freezed
 abstract class SmsNumber with _$SmsNumber {
@@ -299,6 +306,8 @@ const notificationTypes = [
   'hub_internet_lost',
   'storage_low',
   'sim_data_high',
+  'everyone_left',
+  'auto_mode',
 ];
 
 @freezed

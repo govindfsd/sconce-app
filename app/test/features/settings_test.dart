@@ -19,6 +19,7 @@ import 'package:sconce/features/settings/profile_screen.dart';
 import 'package:sconce/features/onboarding/onboarding_providers.dart';
 import 'package:sconce/features/onboarding/setup_platform.dart';
 import 'package:sconce/features/settings/messages_screen.dart';
+import 'package:sconce/features/settings/presence.dart';
 
 import 'app_test_helpers.dart';
 
@@ -136,6 +137,15 @@ class SettingsHubClient extends HubClient {
     return (items: [ActivityEntry(id: 'a4', at: now.subtract(const Duration(days: 3)), kind: 'new_phone', uid: 'u-amma')], nextBefore: null);
   }
 
+  AutoArm auto = const AutoArm();
+  @override
+  Future<AutoArm> autoArm() async => auto;
+  @override
+  Future<AutoArm> setAutoArm({required bool enabled, required bool disarmOnArrival}) async {
+    calls.add('auto:$enabled:$disarmOnArrival');
+    return auto = auto.copyWith(enabled: enabled, disarmOnArrival: disarmOnArrival);
+  }
+
   SmsSettings smsValue = const SmsSettings();
   @override
   Future<SmsSettings> sms() async => smsValue;
@@ -212,6 +222,21 @@ class QuietRealtime extends HubRealtime {
   void start() {}
   @override
   Future<void> dispose() async {}
+}
+
+class FakePresence implements PresenceWatcher {
+  final on = <String>{};
+  void Function()? onStart;
+  @override
+  Future<bool> isOn(String hubId) async => on.contains(hubId);
+  @override
+  Future<void> start(String hubId) async {
+    on.add(hubId);
+    onStart?.call();
+  }
+
+  @override
+  Future<void> stop(String hubId) async => on.remove(hubId);
 }
 
 class FakeRecorder implements MessageRecorder {
@@ -366,6 +391,32 @@ void main() {
     expect(hub.calls, contains('privacy:false'));
   });
 
+  testWidgets('arming by location: home-wide switch, this phone takes part after saying why', (tester) async {
+    final presence = FakePresence();
+    late SettingsHubClient h;
+    presence.onStart = () => h.auto = h.auto.copyWith(phones: 1);
+    final (_, hub) = await openSettings(tester, extra: [
+      presenceWatcherProvider.overrideWithValue(presence),
+      permissionGateProvider.overrideWithValue(AllowMic()),
+    ]);
+    h = hub;
+    await open(tester, 'settings-hub');
+    await settleUntil(tester, find.byKey(const Key('hub-auto-arm')));
+    await open(tester, 'hub-auto-arm');
+    await settleUntil(tester, find.byKey(const Key('auto-enabled')));
+    expect(find.text('No phones take part yet'), findsOneWidget);
+
+    await tapAndSettle(tester, find.byKey(const Key('auto-enabled')));
+    expect(hub.calls, contains('auto:true:false'));
+    await settleUntil(tester, find.text('The first 3 times, it asks before switching.'));
+
+    await tapAndSettle(tester, find.byKey(const Key('auto-this-phone')));
+    expect(find.textContaining('It never sends your location anywhere'), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(const Key('location-continue')));
+    await settleUntil(tester, find.text('1 phone takes part'));
+    expect(presence.on, {hubId});
+  });
+
   testWidgets('SMS: cost and privacy said plainly; add a number, turn on, send a test', (tester) async {
     final (_, hub) = await openSettings(tester);
     await open(tester, 'settings-hub');
@@ -488,7 +539,7 @@ void main() {
     expect(relay.calls, contains('rename:Amma house'));
     expect(hub.calls, contains('rename:Amma house'));
 
-    await tapAndSettle(tester, find.byKey(const Key('hub-offline-alerts')));
+    await open(tester, 'hub-offline-alerts');
     expect(relay.calls, contains('offline:false'));
 
     await tapAndSettle(tester, find.byKey(const Key('hub-status')));

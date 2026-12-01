@@ -212,6 +212,11 @@ class HubClient {
         if (audio) 'audio': true,
       })));
 
+  // ---- arming by location (7.12) ----
+  Future<AutoArm> autoArm() async => AutoArm.fromJson(_m(await call('GET', '/auto-arm')));
+  Future<AutoArm> setAutoArm({required bool enabled, required bool disarmOnArrival}) async =>
+      AutoArm.fromJson(_m(await call('PUT', '/auto-arm', body: {'enabled': enabled, 'disarmOnArrival': disarmOnArrival})));
+
   // ---- SMS fallback (7.11) ----
   Future<SmsSettings> sms() async => SmsSettings.fromJson(_m(await call('GET', '/sms')));
   Future<SmsSettings> setSms({required bool enabled, required List<SmsNumber> numbers}) async =>

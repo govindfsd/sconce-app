@@ -4113,6 +4113,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The hub\'s SIM has no signal right now.'**
   String get errNoSimSignal;
+
+  /// No description provided for @autoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Arm when everyone leaves'**
+  String get autoTitle;
+
+  /// No description provided for @autoTileOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get autoTileOn;
+
+  /// No description provided for @autoTileOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get autoTileOff;
+
+  /// No description provided for @autoIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'When every phone taking part has left home, Sconce switches to Away. Each person chooses whether their phone takes part.'**
+  String get autoIntro;
+
+  /// No description provided for @autoEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Away when everyone has left'**
+  String get autoEnabled;
+
+  /// No description provided for @autoAsks.
+  ///
+  /// In en, this message translates to:
+  /// **'The first {count, plural, =1{time} other{{count} times}}, it asks before switching.'**
+  String autoAsks(int count);
+
+  /// No description provided for @autoNoMoreAsks.
+  ///
+  /// In en, this message translates to:
+  /// **'It now switches without asking.'**
+  String get autoNoMoreAsks;
+
+  /// No description provided for @autoDisarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Home when someone arrives'**
+  String get autoDisarm;
+
+  /// No description provided for @autoDisarmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only after Sconce itself switched to Away. A mode you chose stays.'**
+  String get autoDisarmHint;
+
+  /// No description provided for @autoPhones.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No phones take part yet} =1{1 phone takes part} other{{count} phones take part}}'**
+  String autoPhones(int count);
+
+  /// No description provided for @autoThisPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this phone\'s location'**
+  String get autoThisPhone;
+
+  /// No description provided for @autoThisPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on while you are at home. Your location stays on this phone; only \"left\" or \"arrived\" is sent.'**
+  String get autoThisPhoneHint;
+
+  /// No description provided for @autoWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'To notice when you leave, even with the app closed, Sconce needs your location \"all the time\". It never sends your location anywhere.'**
+  String get autoWhy;
+
+  /// No description provided for @autoAllowAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'On the next screen, choose \"Allow all the time\".'**
+  String get autoAllowAlways;
+
+  /// No description provided for @autoDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Without location \"all the time\", this phone cannot take part. You can change this in your phone\'s settings.'**
+  String get autoDenied;
+
+  /// No description provided for @autoAdminOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner or an admin can turn this on for the home.'**
+  String get autoAdminOnly;
+
+  /// No description provided for @evEveryoneLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone has left home'**
+  String get evEveryoneLeft;
+
+  /// No description provided for @evAutoMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode changed by location'**
+  String get evAutoMode;
+
+  /// No description provided for @notifEveryoneLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone has left home'**
+  String get notifEveryoneLeft;
+
+  /// No description provided for @notifAutoMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode changed by location'**
+  String get notifAutoMode;
+
+  /// No description provided for @noticeSwitchAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Away'**
+  String get noticeSwitchAway;
 }
 
 class _AppLocalizationsDelegate

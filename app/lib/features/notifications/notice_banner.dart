@@ -63,6 +63,14 @@ class _NoticeCardState extends ConsumerState<_NoticeCard> {
     unawaited(ref.read(routerProvider).push(location));
   }
 
+  Future<void> _away(EventNotice n) async {
+    _dismiss();
+    try {
+      final c = await ref.read(hubClientProvider(n.hubId).future);
+      await c.setMode('away');
+    } catch (_) {}
+  }
+
   Future<void> _snooze(EventNotice n) async {
     _dismiss();
     try {
@@ -85,6 +93,8 @@ class _NoticeCardState extends ConsumerState<_NoticeCard> {
           l.noticeAt(timeText(context, n.startedAt)),
           () => _go('/event/${n.hubId}/${n.eventId}'),
           [
+            if (n.type == 'everyone_left')
+              TextButton(key: const Key('notice-away'), onPressed: () => _away(n), child: Text(l.noticeSwitchAway)),
             if (n.cameraId != null) TextButton(key: const Key('notice-live'), onPressed: () => _go('/live/${n.hubId}/${n.cameraId}'), child: Text(l.noticeViewLive)),
             if (n.cameraId != null) TextButton(key: const Key('notice-snooze'), onPressed: () => _snooze(n), child: Text(l.noticeSnooze)),
           ],

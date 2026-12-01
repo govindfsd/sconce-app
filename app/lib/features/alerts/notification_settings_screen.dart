@@ -17,6 +17,8 @@ String notificationTypeText(AppLocalizations l, String t) => switch (t) {
       'hub_internet_lost' => l.notifHubInternet,
       'storage_low' => l.notifStorage,
       'sim_data_high' => l.notifSimData,
+      'everyone_left' => l.notifEveryoneLeft,
+      'auto_mode' => l.notifAutoMode,
       _ => t,
     };
 

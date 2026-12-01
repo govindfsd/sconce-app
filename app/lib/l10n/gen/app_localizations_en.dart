@@ -2323,4 +2323,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errNoSimSignal => 'The hub\'s SIM has no signal right now.';
+
+  @override
+  String get autoTitle => 'Arm when everyone leaves';
+
+  @override
+  String get autoTileOn => 'On';
+
+  @override
+  String get autoTileOff => 'Off';
+
+  @override
+  String get autoIntro =>
+      'When every phone taking part has left home, Sconce switches to Away. Each person chooses whether their phone takes part.';
+
+  @override
+  String get autoEnabled => 'Switch to Away when everyone has left';
+
+  @override
+  String autoAsks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: 'time',
+    );
+    return 'The first $_temp0, it asks before switching.';
+  }
+
+  @override
+  String get autoNoMoreAsks => 'It now switches without asking.';
+
+  @override
+  String get autoDisarm => 'Switch to Home when someone arrives';
+
+  @override
+  String get autoDisarmHint =>
+      'Only after Sconce itself switched to Away. A mode you chose stays.';
+
+  @override
+  String autoPhones(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count phones take part',
+      one: '1 phone takes part',
+      zero: 'No phones take part yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoThisPhone => 'Use this phone\'s location';
+
+  @override
+  String get autoThisPhoneHint =>
+      'Turn on while you are at home. Your location stays on this phone; only \"left\" or \"arrived\" is sent.';
+
+  @override
+  String get autoWhy =>
+      'To notice when you leave, even with the app closed, Sconce needs your location \"all the time\". It never sends your location anywhere.';
+
+  @override
+  String get autoAllowAlways =>
+      'On the next screen, choose \"Allow all the time\".';
+
+  @override
+  String get autoDenied =>
+      'Without location \"all the time\", this phone cannot take part. You can change this in your phone\'s settings.';
+
+  @override
+  String get autoAdminOnly =>
+      'The owner or an admin can turn this on for the home.';
+
+  @override
+  String get evEveryoneLeft => 'Everyone has left home';
+
+  @override
+  String get evAutoMode => 'Mode changed by location';
+
+  @override
+  String get notifEveryoneLeft => 'Everyone has left home';
+
+  @override
+  String get notifAutoMode => 'Mode changed by location';
+
+  @override
+  String get noticeSwitchAway => 'Switch to Away';
 }

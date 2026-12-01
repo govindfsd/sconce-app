@@ -12,6 +12,15 @@
 	<string>To save snapshots and clips from your cameras to your photos.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>To scan the code on your hub or camera.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>To remember where your home is. Your location stays on this phone.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>To switch your home to Away when everyone has left. Only "left" or "arrived" is sent; your location stays on this phone.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+		<string>remote-notification</string>
+	</array>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>To talk through your camera and to record messages it can play.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>

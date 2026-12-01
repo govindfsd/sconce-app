@@ -43,6 +43,13 @@ class _SconceAppState extends ConsumerState<SconceApp> {
 
   /// A tapped notification: open its screen (under the lock, if the app is locked).
   Future<void> _openNotification(NotificationTarget t) async {
+    if (t.action == 'away' && t.hubId != null) {
+      try {
+        await (await ref.read(hubClientProvider(t.hubId!).future)).setMode('away');
+      } catch (_) {}
+      unawaited(ref.read(routerProvider).push('/home'));
+      return;
+    }
     if (t.action == 'snooze' && t.hubId != null && t.cameraId != null) {
       try {
         final c = await ref.read(hubClientProvider(t.hubId!).future);

@@ -15,6 +15,8 @@ String eventTypeText(AppLocalizations l, String type) => switch (type) {
       'hub_internet_lost' => l.evHubInternetLost,
       'storage_low' => l.evStorageLow,
       'sim_data_high' => l.evSimData,
+      'everyone_left' => l.evEveryoneLeft,
+      'auto_mode' => l.evAutoMode,
       _ => l.evUnknown,
     };
 
@@ -29,6 +31,7 @@ IconData eventIcon(String type) => switch (type) {
       'hub_internet_lost' => Icons.signal_wifi_off,
       'storage_low' => Icons.sd_card_alert_outlined,
       'sim_data_high' => Icons.data_usage,
+      'everyone_left' || 'auto_mode' => Icons.location_on_outlined,
       _ => Icons.notifications_none,
     };
 

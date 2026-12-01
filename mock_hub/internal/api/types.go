@@ -162,7 +162,7 @@ type NotificationPrefs struct {
 
 // NotificationTypes are the user-switchable types (section 7.3).
 var NotificationTypes = []string{"motion", "person", "tamper", "camera_offline", "camera_battery_low",
-	"hub_on_battery", "hub_internet_lost", "storage_low", "sim_data_high"}
+	"hub_on_battery", "hub_internet_lost", "storage_low", "sim_data_high", "everyone_left", "auto_mode"}
 
 // SIMSettings: the member's data plan, for the SIM data meter (section 7.9).
 type SIMSettings struct {
@@ -444,6 +444,20 @@ type Control struct {
 
 	// status
 	Name string `json:"name,omitempty"`
+
+	// presence (section 7.12)
+	DeviceID string `json:"deviceId,omitempty"`
+	State    string `json:"state,omitempty"` // home | away | off
+}
+
+// AutoArm is arming by location (section 7.12).
+type AutoArm struct {
+	Enabled           bool      `json:"enabled"`
+	DisarmOnArrival   bool      `json:"disarmOnArrival"`
+	ConfirmationsLeft int       `json:"confirmationsLeft"`
+	Phones            int       `json:"phones"` // phones taking part
+	AskedAt           time.Time `json:"askedAt"`
+	AutoSet           bool      `json:"autoSet"` // the current Away was set by this feature
 }
 
 type JWK struct {

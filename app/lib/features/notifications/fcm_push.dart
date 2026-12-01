@@ -113,7 +113,9 @@ class SystemNotifications {
                   AndroidNotificationAction('live', l.noticeViewLive, showsUserInterface: true),
                   AndroidNotificationAction('snooze', l.noticeSnooze, showsUserInterface: true),
                 ]
-              : null,
+              : c.awayAction
+                  ? [AndroidNotificationAction('away', l.noticeSwitchAway, showsUserInterface: true)]
+                  : null,
         ),
       ),
     );

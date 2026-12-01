@@ -33,18 +33,24 @@ class SystemNoticeContent {
 
   /// View live and Snooze buttons (events from a known camera).
   final bool actions;
+
+  /// A "Switch to Away" button (everyone has left, contract 7.12).
+  bool get awayAction => payload.contains('"ask":"away"');
 }
 
 /// Where tapping a notification (or one of its buttons) goes.
 class NotificationTarget {
-  const NotificationTarget({required this.route, this.hubId, this.cameraId, this.action});
+  const NotificationTarget({required this.route, this.hubId, this.cameraId, this.action, this.askAway = false});
   final String route;
   final String? hubId, cameraId;
+
+  /// Offer "Switch to Away" (everyone has left, contract 7.12).
+  final bool askAway;
 
   /// null (the notification itself), `live` or `snooze`.
   final String? action;
 
-  String toJson() => jsonEncode({'route': route, 'hubId': ?hubId, 'cameraId': ?cameraId});
+  String toJson() => jsonEncode({'route': route, 'hubId': ?hubId, 'cameraId': ?cameraId, if (askAway) 'ask': 'away'});
 
   static NotificationTarget? parse(String? payload, {String? action}) {
     if (payload == null || payload.isEmpty) return null;
@@ -52,7 +58,7 @@ class NotificationTarget {
       final j = jsonDecode(payload) as Map<String, dynamic>;
       final route = j['route'] as String?;
       if (route == null || !route.startsWith('/')) return null;
-      return NotificationTarget(route: route, hubId: j['hubId'] as String?, cameraId: j['cameraId'] as String?, action: action);
+      return NotificationTarget(route: route, hubId: j['hubId'] as String?, cameraId: j['cameraId'] as String?, action: action, askAway: j['ask'] == 'away');
     } catch (_) {
       return null;
     }
@@ -75,6 +81,14 @@ String _time(DateTime t, String locale) {
 SystemNoticeContent systemNoticeContent(Notice? n, AppLocalizations l, {Map<String, String> data = const {}}) {
   int idOf(String s) => s.hashCode & 0x7fffffff;
   switch (n) {
+    case EventNotice(type: 'everyone_left' || 'auto_mode'):
+      return SystemNoticeContent(
+        id: idOf('${n.hubId}|${n.eventId}'),
+        title: eventTypeText(l, n.type),
+        body: l.noticeAt(_time(n.startedAt, l.localeName)),
+        channel: NoticeChannel.hub,
+        payload: NotificationTarget(route: '/home', hubId: n.hubId, askAway: n.type == 'everyone_left').toJson(),
+      );
     case EventNotice():
       return SystemNoticeContent(
         id: idOf('${n.hubId}|${n.eventId}'),

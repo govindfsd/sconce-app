@@ -171,6 +171,8 @@ func (l *relayLink) connect(parent context.Context) error {
 			l.send(h.verifyClaim(m))
 		case "members.sync":
 			h.applyMembers(m.Members)
+		case "presence":
+			h.applyPresence(m.UID, m.DeviceID, m.State)
 		case "revoke":
 			h.applyRevoke(m)
 		case "stream.open":

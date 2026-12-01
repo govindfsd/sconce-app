@@ -529,7 +529,7 @@ Per-user notification settings:
 ```json
 { "types": { "motion": true, "person": true, "tamper": true, "camera_offline": true,
              "camera_battery_low": true, "hub_on_battery": true, "hub_internet_lost": true,
-             "storage_low": true, "sim_data_high": true },
+             "storage_low": true, "sim_data_high": true, "everyone_left": true, "auto_mode": true },
   "quietHours": { "enabled": false, "start": "23:00", "end": "06:00" } }
 ```
 
@@ -577,6 +577,8 @@ Event object:
 | `hub_internet_lost` | – | – | – | broadband down (sent over the SIM if possible) |
 | `storage_low` | – | – | – | §7.5 |
 | `sim_data_high` | – | – | – | SIM data at the warning level or the limit (§7.9) |
+| `everyone_left` | – | – | – | every taking-part phone left; asks to switch to Away (§7.12) |
+| `auto_mode` | – | – | – | the hub changed the mode by location (§7.12) |
 
 `labels` may contain `person`, `vehicle`, `animal` in later versions; the app ignores unknown ones.
 `alerted`: whether any notification was sent. `endedAt` is `null` while ongoing.
@@ -702,13 +704,13 @@ request from a session ID the hub has not seen for that member). Entries name th
 | `privacy_on`, `privacy_off` | yes | |
 | `camera_renamed` | yes | `name` |
 | `alerts_changed`, `zones_changed` | yes | |
-| `mode_changed`, `modes_changed` | | `mode` |
+| `mode_changed`, `modes_changed` | | `mode`; `auto: "true"` and empty `uid` when the hub did it (§7.12) |
 | `hub_renamed` | | `name` |
 | `message_added`, `message_removed` | | `name` |
 | `member_joined`, `member_role` | | `role` |
 | `member_left` | | |
 | `new_phone` | | |
-| `sim_settings_changed`, `update_started`, `sms_changed`, `sms_test` | | |
+| `sim_settings_changed`, `update_started`, `sms_changed`, `sms_test`, `auto_arm_changed` | | |
 
 The app treats unknown kinds as "Something changed" so the hub can add kinds later.
 
@@ -774,6 +776,32 @@ Only alerts that some member would have received (§9) are texted.
 | POST | `/sms/test` | owner | texts every number now (counts toward the cap) → `202 {"sent": 2, "sms": {…}}`. `503 NO_SIM_SIGNAL`, `429 SMS_LIMIT` |
 
 The app offers the owner's phone and emergency contact from their profile (§5.1) as numbers.
+
+### 7.12 Arming by location
+
+Each person may let their phone tell the home when they leave and arrive. The phone keeps the
+home's location to itself and watches a circle around it (about 150 m) with the operating
+system's geofencing. On leaving or arriving it sends only the state, through the relay (the
+phone may be far from home):
+
+**`PUT /v1/hubs/{hubId}/presence`** (relay, any member) `{"deviceId": "<install ID>", "state":
+"home"|"away"|"off"}` → 204, passed to the hub as control message `presence {uid, deviceId,
+state, ts}`. `off` means this phone stopped taking part. The relay stores nothing.
+`503 HUB_OFFLINE` if the hub is not connected (the phone retries on the next change).
+
+The hub (**`GET /auto-arm`** any member, **`PUT /auto-arm`** admin `{enabled, disarmOnArrival}`):
+```json
+{ "enabled": true, "disarmOnArrival": false, "confirmationsLeft": 2, "phones": 3 }
+```
+* When **every** taking-part phone of every member is `away` and the mode is not `away`: while
+  `confirmationsLeft` > 0 the hub raises `everyone_left` (the app offers "Switch to Away"); a
+  member switching to Away within 15 minutes counts as a yes (`confirmationsLeft` − 1). With no
+  questions left the hub switches to Away itself (`mode.changed` with `changedBy.uid` empty) and
+  raises `auto_mode`. Turning the feature on again starts again at 3.
+* `disarmOnArrival` (off by default): when someone arrives and the current Away was set by this
+  feature, the hub switches to Home and raises `auto_mode`. A mode someone chose by hand is never
+  undone automatically.
+* Phones that do not take part are ignored; with none taking part nothing happens.
 
 ### 7.7 Real-time channel
 
@@ -902,7 +930,8 @@ otherwise                                             → yes
   reason `privacy`. Activity zones in the alert settings (`zones`). Sound (§7.6a): live
   `audio`, talk turn, siren, recorded messages, camera `sound` and `talking`. Activity log
   (§7.8). SIM data meter (§7.9) and the `sim_data_high` event and notification type.
-  Firmware updates (§7.10). SMS fallback (§7.11).
+  Firmware updates (§7.10). SMS fallback (§7.11). Arming by location (§7.12), relay
+  `PUT /hubs/{hubId}/presence`, events `everyone_left` and `auto_mode`.
 * v1 draft 4 – `notifyHubOffline` in `/me/hubs`, so each member sees their own choice.
 * v1 draft 3 – Bluetooth frame format after `auth` and its key test vector.
 * v1 draft 2 – `subscribed` message and `since: 0` meaning; default mode after claim; tunnel

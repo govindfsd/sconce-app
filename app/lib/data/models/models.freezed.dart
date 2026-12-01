@@ -3295,6 +3295,285 @@ as String?,
 
 
 /// @nodoc
+mixin _$AutoArm {
+
+ bool get enabled; bool get disarmOnArrival; int get confirmationsLeft; int get phones;
+/// Create a copy of AutoArm
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AutoArmCopyWith<AutoArm> get copyWith => _$AutoArmCopyWithImpl<AutoArm>(this as AutoArm, _$identity);
+
+  /// Serializes this AutoArm to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as AutoArm;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AutoArm&&(identical(other.enabled, _this.enabled) || other.enabled == _this.enabled)&&(identical(other.disarmOnArrival, _this.disarmOnArrival) || other.disarmOnArrival == _this.disarmOnArrival)&&(identical(other.confirmationsLeft, _this.confirmationsLeft) || other.confirmationsLeft == _this.confirmationsLeft)&&(identical(other.phones, _this.phones) || other.phones == _this.phones));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as AutoArm;
+  return Object.hash(runtimeType,_this.enabled,_this.disarmOnArrival,_this.confirmationsLeft,_this.phones);
+}
+
+@override
+String toString() {
+  final _this = this as AutoArm;
+  return 'AutoArm(enabled: ${_this.enabled}, disarmOnArrival: ${_this.disarmOnArrival}, confirmationsLeft: ${_this.confirmationsLeft}, phones: ${_this.phones})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AutoArmCopyWith<$Res>  {
+  factory $AutoArmCopyWith(AutoArm value, $Res Function(AutoArm) _then) = _$AutoArmCopyWithImpl;
+@useResult
+$Res call({
+ bool enabled, bool disarmOnArrival, int confirmationsLeft, int phones
+});
+
+
+
+
+}
+/// @nodoc
+class _$AutoArmCopyWithImpl<$Res>
+    implements $AutoArmCopyWith<$Res> {
+  _$AutoArmCopyWithImpl(this._self, this._then);
+
+  final AutoArm _self;
+  final $Res Function(AutoArm) _then;
+
+/// Create a copy of AutoArm
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? enabled = null,Object? disarmOnArrival = null,Object? confirmationsLeft = null,Object? phones = null,}) {
+  return _then(AutoArm(
+enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
+as bool,disarmOnArrival: null == disarmOnArrival ? _self.disarmOnArrival : disarmOnArrival // ignore: cast_nullable_to_non_nullable
+as bool,confirmationsLeft: null == confirmationsLeft ? _self.confirmationsLeft : confirmationsLeft // ignore: cast_nullable_to_non_nullable
+as int,phones: null == phones ? _self.phones : phones // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [AutoArm].
+extension AutoArmPatterns on AutoArm {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AutoArm value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AutoArm() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AutoArm value)  $default,){
+final _that = this;
+switch (_that) {
+case _AutoArm():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AutoArm value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AutoArm() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool enabled,  bool disarmOnArrival,  int confirmationsLeft,  int phones)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AutoArm() when $default != null:
+return $default(_that.enabled,_that.disarmOnArrival,_that.confirmationsLeft,_that.phones);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool enabled,  bool disarmOnArrival,  int confirmationsLeft,  int phones)  $default,) {final _that = this;
+switch (_that) {
+case _AutoArm():
+return $default(_that.enabled,_that.disarmOnArrival,_that.confirmationsLeft,_that.phones);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool enabled,  bool disarmOnArrival,  int confirmationsLeft,  int phones)?  $default,) {final _that = this;
+switch (_that) {
+case _AutoArm() when $default != null:
+return $default(_that.enabled,_that.disarmOnArrival,_that.confirmationsLeft,_that.phones);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _AutoArm implements AutoArm {
+  const _AutoArm({this.enabled = false, this.disarmOnArrival = false, this.confirmationsLeft = 3, this.phones = 0});
+  factory _AutoArm.fromJson(Map<String, dynamic> json) => _$AutoArmFromJson(json);
+
+@override@JsonKey() final  bool enabled;
+@override@JsonKey() final  bool disarmOnArrival;
+@override@JsonKey() final  int confirmationsLeft;
+@override@JsonKey() final  int phones;
+
+/// Create a copy of AutoArm
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AutoArmCopyWith<_AutoArm> get copyWith => __$AutoArmCopyWithImpl<_AutoArm>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$AutoArmToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AutoArm&&(identical(other.enabled, enabled) || other.enabled == enabled)&&(identical(other.disarmOnArrival, disarmOnArrival) || other.disarmOnArrival == disarmOnArrival)&&(identical(other.confirmationsLeft, confirmationsLeft) || other.confirmationsLeft == confirmationsLeft)&&(identical(other.phones, phones) || other.phones == phones));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,enabled,disarmOnArrival,confirmationsLeft,phones);
+}
+
+@override
+String toString() {
+    return 'AutoArm(enabled: $enabled, disarmOnArrival: $disarmOnArrival, confirmationsLeft: $confirmationsLeft, phones: $phones)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AutoArmCopyWith<$Res> implements $AutoArmCopyWith<$Res> {
+  factory _$AutoArmCopyWith(_AutoArm value, $Res Function(_AutoArm) _then) = __$AutoArmCopyWithImpl;
+@override @useResult
+$Res call({
+ bool enabled, bool disarmOnArrival, int confirmationsLeft, int phones
+});
+
+
+
+
+}
+/// @nodoc
+class __$AutoArmCopyWithImpl<$Res>
+    implements _$AutoArmCopyWith<$Res> {
+  __$AutoArmCopyWithImpl(this._self, this._then);
+
+  final _AutoArm _self;
+  final $Res Function(_AutoArm) _then;
+
+/// Create a copy of AutoArm
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? enabled = null,Object? disarmOnArrival = null,Object? confirmationsLeft = null,Object? phones = null,}) {
+  return _then(_AutoArm(
+enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
+as bool,disarmOnArrival: null == disarmOnArrival ? _self.disarmOnArrival : disarmOnArrival // ignore: cast_nullable_to_non_nullable
+as bool,confirmationsLeft: null == confirmationsLeft ? _self.confirmationsLeft : confirmationsLeft // ignore: cast_nullable_to_non_nullable
+as int,phones: null == phones ? _self.phones : phones // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$SmsNumber {
 
  String get name; String get phone;

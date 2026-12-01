@@ -725,3 +725,35 @@ func (r *Relay) getBlob(w http.ResponseWriter, req *http.Request) error {
 	_, _ = w.Write(b.data)
 	return nil
 }
+
+// putPresence passes a phone's "left home" / "arrived home" to the hub (section 7.12). The
+// relay keeps nothing: the location itself never leaves the phone.
+func (r *Relay) putPresence(w http.ResponseWriter, req *http.Request) error {
+	var body struct {
+		DeviceID string `json:"deviceId"`
+		State    string `json:"state"`
+	}
+	if err := api.ReadJSON(req, &body); err != nil {
+		return err
+	}
+	if body.State != "home" && body.State != "away" && body.State != "off" {
+		return api.Validation("state", "State must be home, away or off.")
+	}
+	if body.DeviceID == "" || len(body.DeviceID) > 64 {
+		return api.Validation("deviceId", "deviceId is required.")
+	}
+	p := principal(req)
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	h, _, err := r.hubAndRoleLocked(req.PathValue("hubId"), p.UID)
+	if err != nil {
+		return err
+	}
+	c := r.conns[h.ID]
+	if c == nil {
+		return api.Err(503, "HUB_OFFLINE", "The hub is not connected.")
+	}
+	c.send(api.Control{Type: "presence", UID: p.UID, DeviceID: body.DeviceID, State: body.State, TS: time.Now().Unix()})
+	w.WriteHeader(204)
+	return nil
+}

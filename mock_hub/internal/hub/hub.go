@@ -119,6 +119,8 @@ type hubState struct {
 	HubFirmware   string                           `json:"hubFirmware,omitempty"` // after an update
 	SMS           api.SMSSettings                  `json:"sms"`
 	SMSLog        []api.SMSRecord                  `json:"smsLog"`
+	AutoArm       api.AutoArm                      `json:"autoArm"`
+	Presence      map[string]map[string]string     `json:"presence"` // member → phone → home|away|off
 }
 
 type wifiConfig struct {

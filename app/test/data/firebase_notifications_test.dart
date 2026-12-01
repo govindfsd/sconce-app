@@ -67,6 +67,18 @@ void main() {
       expect(systemNoticeContent(const HubOnlineNotice('HUB-1', online: true), l).body, isEmpty);
     });
 
+    test('everyone has left: asks to switch to Away, opens home', () {
+      final c = systemNoticeContent(
+        EventNotice(hubId: 'HUB-1', eventId: 'evt_2', type: 'everyone_left', cameraId: null, cameraName: null, startedAt: DateTime(2026, 12, 1, 9)),
+        l,
+      );
+      expect(c.title, 'Everyone has left home');
+      expect(c.awayAction, isTrue);
+      expect(c.actions, isFalse);
+      final t = NotificationTarget.parse(c.payload, action: 'away')!;
+      expect((t.destination, t.askAway, t.hubId), ('/home', true, 'HUB-1'));
+    });
+
     test('a payload that is not ours opens nothing', () {
       expect(NotificationTarget.parse('not json'), isNull);
       expect(NotificationTarget.parse(jsonEncode({'route': 'https://evil.example'})), isNull);
