@@ -43,7 +43,10 @@ class SettingsHub extends HubClient {
   @override
   Future<Camera> camera(String id) async => const Camera(id: camId, name: 'Front door', online: true, armed: true);
   @override
-  Future<List<int>> snapshot(String id, {int maxWidth = 640}) async => throw ApiError('CAMERA_OFFLINE');
+  Future<List<int>> snapshot(String id, {int maxWidth = 640}) async => picture ?? (throw ApiError('CAMERA_OFFLINE'));
+
+  /// A camera picture for screenshots (null: offline, as in the tests).
+  static List<int>? picture;
   @override
   Future<NotificationPrefs> notificationPrefs() async => prefs;
   @override

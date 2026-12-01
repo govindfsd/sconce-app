@@ -57,6 +57,11 @@ class SettingsRelay extends RelayApi {
   @override
   Future<void> signOutEverywhere() async => calls.add('signOutEverywhere');
   @override
+  Future<List<CloudClip>> backups(String hubId) async => [
+        CloudClip(id: 'bk1', eventId: 'e1', keyId: 'k1', sizeBytes: 2100000, startedAt: DateTime(2026, 11, 30, 21, 4)),
+        CloudClip(id: 'bk2', eventId: 'e2', keyId: 'k1', sizeBytes: 2300000, startedAt: DateTime(2026, 11, 28, 2, 17)),
+      ];
+  @override
   Future<List<Member>> members(String hubId) async => const [
         Member(uid: 'u-arun', displayName: 'Arun', role: 'admin'),
         Member(uid: 'u-amma', displayName: 'Amma', role: 'viewer'),
@@ -103,7 +108,14 @@ class SettingsHubClient extends HubClient {
   @override
   Future<List<Camera>> cameras() async => cams;
   @override
-  Future<List<int>> snapshot(String id, {int maxWidth = 640}) async => throw UnimplementedError();
+  Future<List<int>> snapshot(String id, {int maxWidth = 640}) async => picture ?? (throw UnimplementedError());
+
+  /// A camera picture for screenshots (null: no picture, as in the tests).
+  static List<int>? picture;
+
+  BackupSettings backupValue = const BackupSettings(enabled: true, clips: 3, usedBytes: 6400000);
+  @override
+  Future<BackupSettings> backup() async => backupValue;
   @override
   Future<Camera> updateCamera(String id, {String? name, String? place, String? placeLabel, bool? privacy}) async {
     calls.add(privacy == null ? 'update:$name:$place' : 'privacy:$privacy');
