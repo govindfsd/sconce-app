@@ -4281,6 +4281,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last: {what} at {time}'**
   String widgetLast(String what, String time);
+
+  /// No description provided for @gridTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All cameras'**
+  String get gridTitle;
+
+  /// No description provided for @gridOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'See all cameras'**
+  String get gridOpen;
+
+  /// No description provided for @gridHintLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures refresh every 2 seconds. Tap a camera for live video.'**
+  String get gridHintLocal;
+
+  /// No description provided for @gridHintRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'Away from home, pictures refresh every 10 seconds to save data. Tap a camera for live video.'**
+  String get gridHintRemote;
 }
 
 class _AppLocalizationsDelegate

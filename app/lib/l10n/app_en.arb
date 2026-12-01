@@ -1071,5 +1071,9 @@
   "shortcutViewer": "Only the owner or an admin can change the mode.",
   "widgetNoAlerts": "No alerts yet",
   "widgetLast": "Last: {what} at {time}",
-  "@widgetLast": {"placeholders": {"what": {"type": "String"}, "time": {"type": "String"}}}
+  "@widgetLast": {"placeholders": {"what": {"type": "String"}, "time": {"type": "String"}}},
+  "gridTitle": "All cameras",
+  "gridOpen": "See all cameras",
+  "gridHintLocal": "Pictures refresh every 2 seconds. Tap a camera for live video.",
+  "gridHintRemote": "Away from home, pictures refresh every 10 seconds to save data. Tap a camera for live video."
 }

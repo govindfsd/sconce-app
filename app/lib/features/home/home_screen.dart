@@ -94,6 +94,7 @@ class _HubHome extends ConsumerWidget {
               onCamera: (cam) => context.push('/live/$hubId/${cam.id}'),
               onAddCamera: () => context.push('/add-camera/$hubId'),
               onHubStatus: () => context.push('/hub-status/$hubId'),
+              onGrid: () => context.push('/grid/$hubId'),
               header: [for (final inv in ref.watch(myInvitesProvider).value ?? const <Invite>[]) InviteCard(invite: inv)],
             ),
           ),
@@ -132,7 +133,11 @@ class HomeView extends StatelessWidget {
     required this.onAddCamera,
     this.header = const [],
     this.onHubStatus,
+    this.onGrid,
   });
+
+  /// "See all cameras" (shown with two or more).
+  final VoidCallback? onGrid;
 
   final VoidCallback? onHubStatus;
 
@@ -156,6 +161,10 @@ class HomeView extends StatelessWidget {
         for (final h in header) Padding(padding: const EdgeInsets.only(bottom: 12), child: h),
         ModeSelector(mode: state.hub.mode, enabled: state.canChangeMode, onChanged: onMode),
         const SizedBox(height: 16),
+        if (state.cameras.length >= 2 && onGrid != null) ...[
+          FilledButton.tonalIcon(key: const Key('open-grid'), onPressed: onGrid, icon: const Icon(Icons.grid_view), label: Text(l.gridOpen)),
+          const SizedBox(height: 12),
+        ],
         if (state.cameras.isEmpty)
           Card(
             child: Padding(

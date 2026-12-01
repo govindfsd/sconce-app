@@ -2436,4 +2436,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String widgetLast(String what, String time) {
     return 'Last: $what at $time';
   }
+
+  @override
+  String get gridTitle => 'All cameras';
+
+  @override
+  String get gridOpen => 'See all cameras';
+
+  @override
+  String get gridHintLocal =>
+      'Pictures refresh every 2 seconds. Tap a camera for live video.';
+
+  @override
+  String get gridHintRemote =>
+      'Away from home, pictures refresh every 10 seconds to save data. Tap a camera for live video.';
 }

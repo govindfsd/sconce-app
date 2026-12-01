@@ -4,6 +4,7 @@ import 'package:sconce/data/hub/hub_connection.dart';
 import 'package:sconce/data/models/models.dart' hide Clip;
 import 'package:sconce/features/home/home_controller.dart';
 import 'package:sconce/features/home/home_screen.dart';
+import 'package:sconce/features/live/grid_screen.dart';
 
 import 'app_test_helpers.dart';
 
@@ -33,6 +34,35 @@ void phone(WidgetTester tester) {
 final _list = find.byType(Scrollable).first;
 
 void main() {
+  testWidgets('two cameras or more: "See all cameras" opens the grid', (tester) async {
+    phone(tester);
+    var opened = 0;
+    await tester.pumpWidget(wrap(HomeView(
+      state: const HomeState(hub: _hub, cameras: [_front, _gate], role: 'viewer', path: HubPath.local),
+      snapshot: (_) => null,
+      onMode: (_) {},
+      onCamera: (_) {},
+      onAddCamera: () {},
+      onGrid: () => opened++,
+    )));
+    await tester.tap(find.byKey(const Key('open-grid')));
+    expect(opened, 1);
+    await tester.pumpWidget(wrap(HomeView(
+      state: const HomeState(hub: _hub, cameras: [_front], role: 'owner', path: HubPath.local),
+      snapshot: (_) => null,
+      onMode: (_) {},
+      onCamera: (_) {},
+      onAddCamera: () {},
+      onGrid: () => opened++,
+    )));
+    expect(find.byKey(const Key('open-grid')), findsNothing);
+  });
+
+  test('the grid refreshes less often away from home (data costs money)', () {
+    expect(gridEvery(HubPath.local), const Duration(seconds: 2));
+    expect(gridEvery(HubPath.remote), const Duration(seconds: 10));
+  });
+
   testWidgets('tiles show online/offline and whether alerts are on; hub status in one place', (tester) async {
     phone(tester);
     await tester.pumpWidget(_view(const HomeState(hub: _hub, cameras: [_front, _gate], role: 'owner', path: HubPath.local)));
