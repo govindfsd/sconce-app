@@ -3597,6 +3597,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get commonDelete;
+
+  /// No description provided for @activityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get activityTitle;
+
+  /// No description provided for @activityTileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Who watched, who changed what, new phones'**
+  String get activityTileHint;
+
+  /// No description provided for @activityIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened in your home over the last 90 days. Only the owner and admins see this.'**
+  String get activityIntro;
+
+  /// No description provided for @activityEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet'**
+  String get activityEmpty;
+
+  /// No description provided for @activityOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Show older'**
+  String get activityOlder;
+
+  /// No description provided for @activitySomeone.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get activitySomeone;
+
+  /// No description provided for @activityRemovedCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'a removed camera'**
+  String get activityRemovedCamera;
+
+  /// No description provided for @actLive.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} watched {camera} live'**
+  String actLive(String who, String camera);
+
+  /// No description provided for @actLiveRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} watched {camera} live from outside home'**
+  String actLiveRemote(String who, String camera);
+
+  /// No description provided for @actTalked.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} talked through {camera}'**
+  String actTalked(String who, String camera);
+
+  /// No description provided for @actSiren.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} sounded the siren on {camera}'**
+  String actSiren(String who, String camera);
+
+  /// No description provided for @actMessagePlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} played \"{name}\" on {camera}'**
+  String actMessagePlayed(String who, String name, String camera);
+
+  /// No description provided for @actPrivacyOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} turned {camera} off'**
+  String actPrivacyOn(String who, String camera);
+
+  /// No description provided for @actPrivacyOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} turned {camera} back on'**
+  String actPrivacyOff(String who, String camera);
+
+  /// No description provided for @actCameraRenamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} renamed a camera to {name}'**
+  String actCameraRenamed(String who, String name);
+
+  /// No description provided for @actAlertsChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} changed alerts for {camera}'**
+  String actAlertsChanged(String who, String camera);
+
+  /// No description provided for @actZonesChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} changed activity zones for {camera}'**
+  String actZonesChanged(String who, String camera);
+
+  /// No description provided for @actModeChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} switched the home to {mode}'**
+  String actModeChanged(String who, String mode);
+
+  /// No description provided for @actModesChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} changed which cameras alert in {mode}'**
+  String actModesChanged(String who, String mode);
+
+  /// No description provided for @actHubRenamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} renamed the home to {name}'**
+  String actHubRenamed(String who, String name);
+
+  /// No description provided for @actMessageAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} recorded \"{name}\"'**
+  String actMessageAdded(String who, String name);
+
+  /// No description provided for @actMessageRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} deleted \"{name}\"'**
+  String actMessageRemoved(String who, String name);
+
+  /// No description provided for @actMemberJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} joined the home'**
+  String actMemberJoined(String who);
+
+  /// No description provided for @actMemberRole.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} is now {role}'**
+  String actMemberRole(String who, String role);
+
+  /// No description provided for @actMemberLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} left the home'**
+  String actMemberLeft(String who);
+
+  /// No description provided for @actNewPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} signed in on a new phone'**
+  String actNewPhone(String who);
+
+  /// No description provided for @actOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} changed something'**
+  String actOther(String who);
 }
 
 class _AppLocalizationsDelegate

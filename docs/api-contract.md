@@ -675,6 +675,38 @@ Camera object additions: `"sound": null | {"sound": "siren"|"message", "messageI
 is in use. Message: `{"id", "name", "durationS", "sizeBytes", "createdAt"}`; changes arrive as
 `messages.updated {items}`. Sounds and talking make no event; the activity log records them.
 
+### 7.8 Activity log
+
+The hub keeps what happened in the home, for the owner and admins: who watched live, who changed
+settings, sounds played, members joining and leaving, and **sign-ins from new phones** (the first
+request from a session ID the hub has not seen for that member). Entries name the member by
+`uid` only; the app shows names from the relay's member list. Kept 90 days, at most 2000 entries.
+
+**`GET /activity?before=<id>&limit=50`** (admin; `limit` ≤ 200) → newest first:
+```json
+{ "items": [ { "id": "act_…", "at": "2026-12-01T21:04:11+05:30", "kind": "live_viewed",
+               "uid": "u_123", "cameraId": "CAM-4F2A1C", "detail": { "remote": "true" } } ],
+  "nextBefore": "act_…" }
+```
+`nextBefore` is null on the last page.
+
+| kind | cameraId | detail |
+|---|---|---|
+| `live_viewed` | yes | `remote`: `"true"` through the relay |
+| `talked`, `siren` | yes | |
+| `message_played` | yes | `name` |
+| `privacy_on`, `privacy_off` | yes | |
+| `camera_renamed` | yes | `name` |
+| `alerts_changed`, `zones_changed` | yes | |
+| `mode_changed`, `modes_changed` | | `mode` |
+| `hub_renamed` | | `name` |
+| `message_added`, `message_removed` | | `name` |
+| `member_joined`, `member_role` | | `role` |
+| `member_left` | | |
+| `new_phone` | | |
+
+The app treats unknown kinds as "Something changed" so the hub can add kinds later.
+
 ### 7.7 Real-time channel
 
 `GET /api/v1/ws` (WebSocket upgrade, hub token in the header). One per app.
@@ -798,7 +830,8 @@ otherwise                                             → yes
 * v1 draft 1 – first proposal.
 * v1 draft 5 (Phase 2) – privacy mode: camera `privacy`, `CAMERA_PRIVATE`, `live.ended`
   reason `privacy`. Activity zones in the alert settings (`zones`). Sound (§7.6a): live
-  `audio`, talk turn, siren, recorded messages, camera `sound` and `talking`.
+  `audio`, talk turn, siren, recorded messages, camera `sound` and `talking`. Activity log
+  (§7.8).
 * v1 draft 4 – `notifyHubOffline` in `/me/hubs`, so each member sees their own choice.
 * v1 draft 3 – Bluetooth frame format after `auth` and its key test vector.
 * v1 draft 2 – `subscribed` message and `since: 0` meaning; default mode after claim; tunnel

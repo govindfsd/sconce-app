@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"strconv"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -177,6 +178,7 @@ func (h *Hub) startLive(w http.ResponseWriter, r *http.Request) error {
 		ctx: ctx, cancel: cancel, qualityCh: make(chan string, 1), audio: req.Audio && req.Transport == "webrtc"}
 	s.lastBeat.Store(time.Now().UnixNano())
 	h.live[s.id] = s
+	h.logLocked("live_viewed", p.UID, c.ID, map[string]string{"remote": strconv.FormatBool(viaRelay(r))})
 	night := h.cameraViewLocked(c).NightVision
 	var ice []webrtc.ICEServer
 	if h.st.ICE != nil {

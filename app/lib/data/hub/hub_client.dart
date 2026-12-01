@@ -212,6 +212,18 @@ class HubClient {
         if (audio) 'audio': true,
       })));
 
+  // ---- activity log (7.8) ----
+
+  /// Newest first; pass the previous page's `nextBefore` to get older entries.
+  Future<({List<ActivityEntry> items, String? nextBefore})> activity({String? before, int limit = 50}) async {
+    final q = before == null ? '' : '&before=${Uri.encodeQueryComponent(before)}';
+    final r = _m(await call('GET', '/activity?limit=$limit$q'));
+    return (
+      items: ((r['items'] as List?) ?? const []).map((j) => ActivityEntry.fromJson(j as Map<String, dynamic>)).toList(),
+      nextBefore: r['nextBefore'] as String?,
+    );
+  }
+
   // ---- sound (7.6a) ----
 
   /// Takes (or gives back) the talk turn. Throws ApiError TALK_BUSY while someone else talks.

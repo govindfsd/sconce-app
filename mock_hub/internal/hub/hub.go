@@ -112,6 +112,8 @@ type hubState struct {
 	ICE           *api.TurnServers                 `json:"ice"`
 	Messages      []api.SpokenMessage              `json:"messages"`
 	MessageAudio  map[string][]byte                `json:"messageAudio"`
+	Activity      []api.Activity                   `json:"activity"`    // newest first
+	KnownPhones   map[string][]string              `json:"knownPhones"` // member → session IDs seen
 }
 
 type wifiConfig struct {

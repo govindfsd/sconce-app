@@ -1981,4 +1981,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonDelete => 'Delete';
+
+  @override
+  String get activityTitle => 'Activity';
+
+  @override
+  String get activityTileHint => 'Who watched, who changed what, new phones';
+
+  @override
+  String get activityIntro =>
+      'What happened in your home over the last 90 days. Only the owner and admins see this.';
+
+  @override
+  String get activityEmpty => 'Nothing yet';
+
+  @override
+  String get activityOlder => 'Show older';
+
+  @override
+  String get activitySomeone => 'Someone';
+
+  @override
+  String get activityRemovedCamera => 'a removed camera';
+
+  @override
+  String actLive(String who, String camera) {
+    return '$who watched $camera live';
+  }
+
+  @override
+  String actLiveRemote(String who, String camera) {
+    return '$who watched $camera live from outside home';
+  }
+
+  @override
+  String actTalked(String who, String camera) {
+    return '$who talked through $camera';
+  }
+
+  @override
+  String actSiren(String who, String camera) {
+    return '$who sounded the siren on $camera';
+  }
+
+  @override
+  String actMessagePlayed(String who, String name, String camera) {
+    return '$who played \"$name\" on $camera';
+  }
+
+  @override
+  String actPrivacyOn(String who, String camera) {
+    return '$who turned $camera off';
+  }
+
+  @override
+  String actPrivacyOff(String who, String camera) {
+    return '$who turned $camera back on';
+  }
+
+  @override
+  String actCameraRenamed(String who, String name) {
+    return '$who renamed a camera to $name';
+  }
+
+  @override
+  String actAlertsChanged(String who, String camera) {
+    return '$who changed alerts for $camera';
+  }
+
+  @override
+  String actZonesChanged(String who, String camera) {
+    return '$who changed activity zones for $camera';
+  }
+
+  @override
+  String actModeChanged(String who, String mode) {
+    return '$who switched the home to $mode';
+  }
+
+  @override
+  String actModesChanged(String who, String mode) {
+    return '$who changed which cameras alert in $mode';
+  }
+
+  @override
+  String actHubRenamed(String who, String name) {
+    return '$who renamed the home to $name';
+  }
+
+  @override
+  String actMessageAdded(String who, String name) {
+    return '$who recorded \"$name\"';
+  }
+
+  @override
+  String actMessageRemoved(String who, String name) {
+    return '$who deleted \"$name\"';
+  }
+
+  @override
+  String actMemberJoined(String who) {
+    return '$who joined the home';
+  }
+
+  @override
+  String actMemberRole(String who, String role) {
+    return '$who is now $role';
+  }
+
+  @override
+  String actMemberLeft(String who) {
+    return '$who left the home';
+  }
+
+  @override
+  String actNewPhone(String who) {
+    return '$who signed in on a new phone';
+  }
+
+  @override
+  String actOther(String who) {
+    return '$who changed something';
+  }
 }

@@ -59,6 +59,7 @@ func (h *Hub) Handler() http.Handler {
 	m.HandleFunc("PATCH /api/v1/live/{sid}", h.auth(viewer, h.patchLive))
 	m.HandleFunc("DELETE /api/v1/live/{sid}", h.auth(viewer, h.stopLive))
 	m.HandleFunc("GET /api/v1/live/{sid}/stream.mjpeg", h.auth(viewer, h.mjpegStream))
+	m.HandleFunc("GET /api/v1/activity", h.auth(admin, h.getActivity))
 	m.HandleFunc("GET /api/v1/ws", h.auth(viewer, h.serveWS))
 	m.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) { api.WriteErr(w, api.NotFound()) })
 	return m
@@ -187,6 +188,7 @@ func (h *Hub) patchHub(w http.ResponseWriter, r *http.Request) error {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	h.st.Name = name
+	h.logLocked("hub_renamed", principalOf(r).UID, "", map[string]string{"name": name})
 	h.saveLocked()
 	v := h.hubViewLocked()
 	h.broadcastLocked("hub.updated", map[string]any{"hub": v})
@@ -371,9 +373,13 @@ func (h *Hub) patchCamera(w http.ResponseWriter, r *http.Request) error {
 	if place != "custom" {
 		label = nil
 	}
+	if name != c.Name || place != c.Place {
+		h.logLocked("camera_renamed", principalOf(r).UID, c.ID, map[string]string{"name": name})
+	}
 	c.Name, c.Place, c.PlaceLabel = name, place, label
 	if p.Privacy != nil && *p.Privacy != c.Privacy {
 		c.Privacy = *p.Privacy
+		h.logLocked(map[bool]string{true: "privacy_on", false: "privacy_off"}[c.Privacy], principalOf(r).UID, c.ID, nil)
 		if c.Privacy {
 			// Off means off: anyone watching is cut off at once.
 			for id, s := range h.live {
@@ -477,6 +483,11 @@ func (h *Hub) putAlerts(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
+	what := "alerts"
+	if !sameZones(c.Alerts.Zones, a.Zones) {
+		what = "zones"
+	}
+	h.logLocked(what+"_changed", principalOf(r).UID, c.ID, nil)
 	c.Alerts = a
 	h.saveLocked()
 	h.broadcastLocked("alerts.updated", map[string]any{"cameraId": c.ID, "alerts": a})
@@ -556,6 +567,9 @@ func (h *Hub) putMode(w http.ResponseWriter, r *http.Request) error {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	now := time.Now()
+	if h.st.Mode != body.Mode {
+		h.logLocked("mode_changed", principalOf(r).UID, "", map[string]string{"mode": body.Mode})
+	}
 	h.st.Mode = body.Mode
 	h.st.ModeChangedAt = &now
 	h.st.ModeChangedBy = &changedBy{UID: p.UID}
@@ -597,6 +611,7 @@ func (h *Hub) putModeList(w http.ResponseWriter, r *http.Request) error {
 		}
 	}
 	list.CameraIDs = ids
+	h.logLocked("modes_changed", principalOf(r).UID, "", map[string]string{"mode": r.PathValue("mode")})
 	h.saveLocked()
 	h.broadcastLocked("modes.updated", map[string]any{"modes": h.st.Modes})
 	for _, c := range h.st.Cameras {
@@ -697,4 +712,10 @@ func (h *Hub) FactoryReset() error {
 		h.mdns.update(h)
 	}
 	return nil
+}
+
+func sameZones(a, b []api.Zone) bool {
+	ja, _ := json.Marshal(a)
+	jb, _ := json.Marshal(b)
+	return len(a) == len(b) && string(ja) == string(jb)
 }

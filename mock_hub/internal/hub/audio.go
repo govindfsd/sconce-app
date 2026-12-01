@@ -105,6 +105,9 @@ func (h *Hub) postTalk(w http.ResponseWriter, r *http.Request) error {
 	case body.On && holder != "" && holder != s.id:
 		return api.Err(409, "TALK_BUSY", "Someone else is talking through this camera.")
 	case body.On:
+		if holder != s.id {
+			h.logLocked("talked", s.p.UID, s.cameraID, nil)
+		}
 		h.talk[s.cameraID] = s.id
 	case holder == s.id:
 		delete(h.talk, s.cameraID)
@@ -172,6 +175,11 @@ func (h *Hub) playSound(w http.ResponseWriter, r *http.Request) error {
 	}
 	until := time.Now().Add(d).Truncate(time.Second).Add(time.Second)
 	c.Sound = &api.Sound{Sound: body.Sound, MessageID: body.MessageID, Until: until, StartedBy: principalOf(r).UID}
+	if body.Sound == "siren" {
+		h.logLocked("siren", principalOf(r).UID, c.ID, nil)
+	} else {
+		h.logLocked("message_played", principalOf(r).UID, c.ID, map[string]string{"name": h.messageLocked(*body.MessageID).Name})
+	}
 	h.cameraChangedLocked(c)
 	id := c.ID
 	time.AfterFunc(time.Until(until), func() {
@@ -253,6 +261,7 @@ func (h *Hub) addMessage(w http.ResponseWriter, r *http.Request) error {
 		h.st.MessageAudio = map[string][]byte{}
 	}
 	h.st.MessageAudio[m.ID] = data
+	h.logLocked("message_added", principalOf(r).UID, "", map[string]string{"name": name})
 	h.saveLocked()
 	h.broadcastLocked("messages.updated", map[string]any{"items": h.st.Messages})
 	api.WriteJSON(w, 201, m)
@@ -275,9 +284,11 @@ func (h *Hub) deleteMessage(w http.ResponseWriter, r *http.Request) error {
 	id := r.PathValue("id")
 	h.mu.Lock()
 	defer h.mu.Unlock()
-	if h.messageLocked(id) == nil {
+	gone := h.messageLocked(id)
+	if gone == nil {
 		return api.NotFound()
 	}
+	h.logLocked("message_removed", principalOf(r).UID, "", map[string]string{"name": gone.Name})
 	out := h.st.Messages[:0]
 	for _, m := range h.st.Messages {
 		if m.ID != id {

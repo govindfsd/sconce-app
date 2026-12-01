@@ -237,6 +237,16 @@ type Sound struct {
 	StartedBy string    `json:"startedBy"`
 }
 
+// Activity is one line of the hub's activity log (section 7.8).
+type Activity struct {
+	ID       string            `json:"id"`
+	At       time.Time         `json:"at"`
+	Kind     string            `json:"kind"`
+	UID      string            `json:"uid"`
+	CameraID *string           `json:"cameraId"`
+	Detail   map[string]string `json:"detail,omitempty"`
+}
+
 // SpokenMessage is a recorded message kept on the hub, played on a camera's speaker.
 type SpokenMessage struct {
 	ID        string    `json:"id"`

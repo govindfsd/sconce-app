@@ -210,6 +210,30 @@ Map<String, dynamic> _$CameraSoundToJson(_CameraSound instance) =>
       'startedBy': instance.startedBy,
     };
 
+_ActivityEntry _$ActivityEntryFromJson(Map<String, dynamic> json) =>
+    _ActivityEntry(
+      id: json['id'] as String,
+      at: DateTime.parse(json['at'] as String),
+      kind: json['kind'] as String,
+      uid: json['uid'] as String,
+      cameraId: json['cameraId'] as String?,
+      detail:
+          (json['detail'] as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(k, e as String),
+          ) ??
+          const <String, String>{},
+    );
+
+Map<String, dynamic> _$ActivityEntryToJson(_ActivityEntry instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'at': instance.at.toIso8601String(),
+      'kind': instance.kind,
+      'uid': instance.uid,
+      'cameraId': instance.cameraId,
+      'detail': instance.detail,
+    };
+
 _SpokenMessage _$SpokenMessageFromJson(Map<String, dynamic> json) =>
     _SpokenMessage(
       id: json['id'] as String,

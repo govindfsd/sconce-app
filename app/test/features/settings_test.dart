@@ -54,6 +54,11 @@ class SettingsRelay extends RelayApi {
   @override
   Future<void> signOutEverywhere() async => calls.add('signOutEverywhere');
   @override
+  Future<List<Member>> members(String hubId) async => const [
+        Member(uid: 'u-arun', displayName: 'Arun', role: 'admin'),
+        Member(uid: 'u-amma', displayName: 'Amma', role: 'viewer'),
+      ];
+  @override
   Future<void> removeDevice(String deviceId) async => calls.add('removeDevice');
   @override
   Future<void> deleteAccount() async => calls.add('deleteAccount');
@@ -113,6 +118,22 @@ class SettingsHubClient extends HubClient {
   Future<Hub> rename(String name) async {
     calls.add('rename:$name');
     return (await hub()).copyWith(name: name);
+  }
+
+  @override
+  Future<({List<ActivityEntry> items, String? nextBefore})> activity({String? before, int limit = 50}) async {
+    final now = DateTime.now();
+    if (before == null) {
+      return (
+        items: [
+          ActivityEntry(id: 'a1', at: now, kind: 'privacy_on', uid: 'u-arun', cameraId: camId),
+          ActivityEntry(id: 'a2', at: now.subtract(const Duration(minutes: 5)), kind: 'live_viewed', uid: 'u-amma', cameraId: camId, detail: const {'remote': 'true'}),
+          ActivityEntry(id: 'a3', at: now.subtract(const Duration(minutes: 9)), kind: 'mode_changed', uid: 'u-gone', detail: const {'mode': 'away'}),
+        ],
+        nextBefore: 'a3',
+      );
+    }
+    return (items: [ActivityEntry(id: 'a4', at: now.subtract(const Duration(days: 3)), kind: 'new_phone', uid: 'u-amma')], nextBefore: null);
   }
 
   final spoken = <SpokenMessage>[];
@@ -298,6 +319,20 @@ void main() {
     expect(hub.calls, contains('privacy:false'));
   });
 
+  testWidgets('activity: plain sentences with names, older entries on request', (tester) async {
+    await openSettings(tester);
+    await open(tester, 'settings-hub');
+    await settleUntil(tester, find.byKey(const Key('hub-activity')));
+    await tapAndSettle(tester, find.byKey(const Key('hub-activity')));
+    await settleUntil(tester, find.text('Arun turned Front door off'));
+    expect(find.text('Amma watched Front door live from outside home'), findsOneWidget);
+    expect(find.text('Someone switched the home to Away'), findsOneWidget); // no longer a member
+    expect(find.text('Today'), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(const Key('activity-more')));
+    await settleUntil(tester, find.text('Amma signed in on a new phone'));
+    expect(find.byKey(const Key('activity-more')), findsNothing);
+  });
+
   testWidgets('spoken messages: hold to record, name, save; delete asks first', (tester) async {
     final recorder = FakeRecorder();
     final (_, hub) = await openSettings(tester, extra: [
@@ -350,7 +385,8 @@ void main() {
     await tester.tap(find.byTooltip('Back').last);
     await settle(tester, const Duration(milliseconds: 800));
 
-    await tapAndSettle(tester, find.byKey(const Key('hub-release')));
+    await settle(tester, const Duration(seconds: 5)); // let the last message bar go away
+    await open(tester, 'hub-release');
     expect(find.textContaining('All recordings on the hub are deleted'), findsOneWidget);
     await tapAndSettle(tester, find.byKey(const Key('confirm')));
     expect(relay.calls, contains('release'));
@@ -362,6 +398,7 @@ void main() {
     await open(tester, 'settings-hub');
     await settleUntil(tester, find.byKey(const Key('hub-offline-alerts')));
     expect(find.byKey(const Key('hub-release')), findsNothing);
+    expect(find.byKey(const Key('hub-activity')), findsNothing, reason: 'only the owner and admins see the log');
     await tester.tap(find.byTooltip('Back').last);
     await settle(tester, const Duration(milliseconds: 800));
     await open(tester, 'settings-camera-$camId');

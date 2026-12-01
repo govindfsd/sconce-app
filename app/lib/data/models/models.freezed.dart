@@ -3295,6 +3295,297 @@ as String?,
 
 
 /// @nodoc
+mixin _$ActivityEntry {
+
+ String get id; DateTime get at; String get kind; String get uid; String? get cameraId; Map<String, String> get detail;
+/// Create a copy of ActivityEntry
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ActivityEntryCopyWith<ActivityEntry> get copyWith => _$ActivityEntryCopyWithImpl<ActivityEntry>(this as ActivityEntry, _$identity);
+
+  /// Serializes this ActivityEntry to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ActivityEntry;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActivityEntry&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.at, _this.at) || other.at == _this.at)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.uid, _this.uid) || other.uid == _this.uid)&&(identical(other.cameraId, _this.cameraId) || other.cameraId == _this.cameraId)&&const DeepCollectionEquality().equals(other.detail, _this.detail));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ActivityEntry;
+  return Object.hash(runtimeType,_this.id,_this.at,_this.kind,_this.uid,_this.cameraId,const DeepCollectionEquality().hash(_this.detail));
+}
+
+@override
+String toString() {
+  final _this = this as ActivityEntry;
+  return 'ActivityEntry(id: ${_this.id}, at: ${_this.at}, kind: ${_this.kind}, uid: ${_this.uid}, cameraId: ${_this.cameraId}, detail: ${_this.detail})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ActivityEntryCopyWith<$Res>  {
+  factory $ActivityEntryCopyWith(ActivityEntry value, $Res Function(ActivityEntry) _then) = _$ActivityEntryCopyWithImpl;
+@useResult
+$Res call({
+ String id, DateTime at, String kind, String uid, String? cameraId, Map<String, String> detail
+});
+
+
+
+
+}
+/// @nodoc
+class _$ActivityEntryCopyWithImpl<$Res>
+    implements $ActivityEntryCopyWith<$Res> {
+  _$ActivityEntryCopyWithImpl(this._self, this._then);
+
+  final ActivityEntry _self;
+  final $Res Function(ActivityEntry) _then;
+
+/// Create a copy of ActivityEntry
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? at = null,Object? kind = null,Object? uid = null,Object? cameraId = freezed,Object? detail = null,}) {
+  return _then(ActivityEntry(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,at: null == at ? _self.at : at // ignore: cast_nullable_to_non_nullable
+as DateTime,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as String,uid: null == uid ? _self.uid : uid // ignore: cast_nullable_to_non_nullable
+as String,cameraId: freezed == cameraId ? _self.cameraId : cameraId // ignore: cast_nullable_to_non_nullable
+as String?,detail: null == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ActivityEntry].
+extension ActivityEntryPatterns on ActivityEntry {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ActivityEntry value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ActivityEntry() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ActivityEntry value)  $default,){
+final _that = this;
+switch (_that) {
+case _ActivityEntry():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ActivityEntry value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ActivityEntry() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  DateTime at,  String kind,  String uid,  String? cameraId,  Map<String, String> detail)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ActivityEntry() when $default != null:
+return $default(_that.id,_that.at,_that.kind,_that.uid,_that.cameraId,_that.detail);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  DateTime at,  String kind,  String uid,  String? cameraId,  Map<String, String> detail)  $default,) {final _that = this;
+switch (_that) {
+case _ActivityEntry():
+return $default(_that.id,_that.at,_that.kind,_that.uid,_that.cameraId,_that.detail);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  DateTime at,  String kind,  String uid,  String? cameraId,  Map<String, String> detail)?  $default,) {final _that = this;
+switch (_that) {
+case _ActivityEntry() when $default != null:
+return $default(_that.id,_that.at,_that.kind,_that.uid,_that.cameraId,_that.detail);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _ActivityEntry implements ActivityEntry {
+  const _ActivityEntry({required this.id, required this.at, required this.kind, required this.uid, this.cameraId,  Map<String, String> detail = const <String, String>{}}): _detail = detail;
+  factory _ActivityEntry.fromJson(Map<String, dynamic> json) => _$ActivityEntryFromJson(json);
+
+@override final  String id;
+@override final  DateTime at;
+@override final  String kind;
+@override final  String uid;
+@override final  String? cameraId;
+ final  Map<String, String> _detail;
+@override@JsonKey() Map<String, String> get detail {
+  if (_detail is EqualUnmodifiableMapView) return _detail;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_detail);
+}
+
+
+/// Create a copy of ActivityEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ActivityEntryCopyWith<_ActivityEntry> get copyWith => __$ActivityEntryCopyWithImpl<_ActivityEntry>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ActivityEntryToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActivityEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.at, at) || other.at == at)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.uid, uid) || other.uid == uid)&&(identical(other.cameraId, cameraId) || other.cameraId == cameraId)&&const DeepCollectionEquality().equals(other.detail, _detail));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,at,kind,uid,cameraId,const DeepCollectionEquality().hash(_detail));
+}
+
+@override
+String toString() {
+    return 'ActivityEntry(id: $id, at: $at, kind: $kind, uid: $uid, cameraId: $cameraId, detail: $detail)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ActivityEntryCopyWith<$Res> implements $ActivityEntryCopyWith<$Res> {
+  factory _$ActivityEntryCopyWith(_ActivityEntry value, $Res Function(_ActivityEntry) _then) = __$ActivityEntryCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, DateTime at, String kind, String uid, String? cameraId, Map<String, String> detail
+});
+
+
+
+
+}
+/// @nodoc
+class __$ActivityEntryCopyWithImpl<$Res>
+    implements _$ActivityEntryCopyWith<$Res> {
+  __$ActivityEntryCopyWithImpl(this._self, this._then);
+
+  final _ActivityEntry _self;
+  final $Res Function(_ActivityEntry) _then;
+
+/// Create a copy of ActivityEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? at = null,Object? kind = null,Object? uid = null,Object? cameraId = freezed,Object? detail = null,}) {
+  return _then(_ActivityEntry(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,at: null == at ? _self.at : at // ignore: cast_nullable_to_non_nullable
+as DateTime,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as String,uid: null == uid ? _self.uid : uid // ignore: cast_nullable_to_non_nullable
+as String,cameraId: freezed == cameraId ? _self.cameraId : cameraId // ignore: cast_nullable_to_non_nullable
+as String?,detail: null == detail ? _self._detail : detail // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$SpokenMessage {
 
  String get id; String get name; double get durationS; int get sizeBytes; DateTime? get createdAt;

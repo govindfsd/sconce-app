@@ -195,6 +195,15 @@ class _HubSettingsScreenState extends ConsumerState<HubSettingsScreen> {
           trailing: admin ? const Icon(Icons.edit_outlined) : null,
           onTap: admin ? () => _rename(context, me.name) : null,
         ),
+        if (admin)
+          ListTile(
+            key: const Key('hub-activity'),
+            leading: const Icon(Icons.history),
+            title: Text(l.activityTitle),
+            subtitle: Text(l.activityTileHint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/settings/activity/${widget.hubId}'),
+          ),
         ListTile(
           key: const Key('hub-messages'),
           leading: const Icon(Icons.record_voice_over_outlined),

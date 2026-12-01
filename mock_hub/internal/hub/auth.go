@@ -76,6 +76,7 @@ func (h *Hub) verifyToken(raw string) (Principal, error) {
 	}
 	// The member list is the source of truth for the role.
 	p.Role = member.Role
+	h.seenPhoneLocked(p.UID, p.SID)
 	return p, nil
 }
 
@@ -172,6 +173,7 @@ func (h *Hub) applyMembers(ms []api.Member) {
 			delete(h.st.Snoozes, m.UID)
 		}
 	}
+	h.membersChangedLocked(h.st.Members, ms)
 	h.st.Members = ms
 	if removed {
 		h.rotateHomeKeyLocked()

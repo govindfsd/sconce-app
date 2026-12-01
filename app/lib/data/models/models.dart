@@ -131,6 +131,20 @@ abstract class CameraSound with _$CameraSound {
   factory CameraSound.fromJson(Map<String, dynamic> json) => _$CameraSoundFromJson(json);
 }
 
+/// One line of the hub's activity log (contract 7.8).
+@freezed
+abstract class ActivityEntry with _$ActivityEntry {
+  const factory ActivityEntry({
+    required String id,
+    required DateTime at,
+    required String kind,
+    required String uid,
+    String? cameraId,
+    @Default(<String, String>{}) Map<String, String> detail,
+  }) = _ActivityEntry;
+  factory ActivityEntry.fromJson(Map<String, dynamic> json) => _$ActivityEntryFromJson(json);
+}
+
 /// A recorded message kept on the hub, played on a camera's speaker (7.6a).
 @freezed
 abstract class SpokenMessage with _$SpokenMessage {

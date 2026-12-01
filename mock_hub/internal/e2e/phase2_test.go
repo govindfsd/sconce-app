@@ -182,3 +182,38 @@ func TestTalkSirenMessages(t *testing.T) {
 		t.Fatalf("siren while private: %d %s", r.status, r.code())
 	}
 }
+
+// Activity log: newest first, member IDs only, pages with nextBefore.
+func TestActivityLog(t *testing.T) {
+	e, tok, camID := setupClaimed(t)
+	local := e.localClient()
+	must(t, do(t, local, "POST", e.localURL("/api/v1/cameras/"+camID+"/live"), tok, api.LiveRequest{Transport: "mjpeg"}), 201)
+	must(t, do(t, local, "PATCH", e.localURL("/api/v1/cameras/"+camID), tok, map[string]any{"privacy": true}), 200)
+	must(t, do(t, local, "PUT", e.localURL("/api/v1/mode"), tok, map[string]string{"mode": "home"}), 200)
+
+	var page struct {
+		Items      []api.Activity
+		NextBefore *string
+	}
+	must(t, do(t, local, "GET", e.localURL("/api/v1/activity"), tok, nil), 200).json(t, &page)
+	var kinds []string
+	for _, a := range page.Items {
+		kinds = append(kinds, a.Kind)
+		if a.UID == "" {
+			t.Fatalf("entry without a member: %+v", a)
+		}
+	}
+	want := []string{"mode_changed", "privacy_on", "live_viewed"}
+	if len(kinds) < 4 || strings.Join(kinds[:3], ",") != strings.Join(want, ",") || kinds[len(kinds)-1] != "new_phone" {
+		t.Fatalf("kinds = %v", kinds)
+	}
+	must(t, do(t, local, "GET", e.localURL("/api/v1/activity?limit=2"), tok, nil), 200).json(t, &page)
+	if len(page.Items) != 2 || page.NextBefore == nil {
+		t.Fatalf("first page: %+v", page)
+	}
+	var rest struct{ Items []api.Activity }
+	must(t, do(t, local, "GET", e.localURL("/api/v1/activity?before="+*page.NextBefore), tok, nil), 200).json(t, &rest)
+	if len(rest.Items) == 0 || rest.Items[0].Kind != "live_viewed" {
+		t.Fatalf("second page: %+v", rest.Items)
+	}
+}
