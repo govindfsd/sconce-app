@@ -506,9 +506,9 @@ void main() {
     final (_, hub) = await openSettings(tester);
     await open(tester, 'settings-hub');
     await settleUntil(tester, find.byKey(const Key('hub-status')));
-    await tapAndSettle(tester, find.byKey(const Key('hub-status')));
+    await open(tester, 'hub-status');
     await settleUntil(tester, find.byKey(const Key('sim-data')));
-    await tapAndSettle(tester, find.byKey(const Key('sim-data')));
+    await open(tester, 'sim-data');
     await settleUntil(tester, find.text('1.7 GB of 2.0 GB'));
     expect(find.text('Live view and clips'), findsOneWidget);
     expect(find.text('1.0 GB'), findsOneWidget);
@@ -582,7 +582,7 @@ void main() {
     await open(tester, 'hub-offline-alerts');
     expect(relay.calls, contains('offline:false'));
 
-    await tapAndSettle(tester, find.byKey(const Key('hub-status')));
+    await open(tester, 'hub-status');
     await settleUntil(tester, find.text('Jio · signal 2 of 4'));
     expect(find.text('182 MB'), findsOneWidget);
     expect(find.text('On backup power, about 95 min left'), findsOneWidget);
