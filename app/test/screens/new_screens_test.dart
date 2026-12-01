@@ -1,5 +1,6 @@
 // Screenshots of the Phase 2 and 3 screens with sample data (run only when asked):
 //   SHOTS_DIR=/some/dir flutter test test/screens/new_screens_test.dart
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -53,7 +54,7 @@ Future<void> shot(WidgetTester tester, String name) async {
 }
 
 Future<void> go(WidgetTester tester, String path) async {
-  ProviderScope.containerOf(tester.element(find.byType(SconceApp))).read(routerProvider).push(path);
+  unawaited(ProviderScope.containerOf(tester.element(find.byType(SconceApp))).read(routerProvider).push(path));
   await settle(tester, const Duration(milliseconds: 800));
 }
 
