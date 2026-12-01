@@ -394,6 +394,7 @@ func (h *Hub) patchEvent(w http.ResponseWriter, r *http.Request) error {
 		}
 	}
 	e.Important = *body.Important
+	h.importantChangedLocked(e)
 	h.saveLocked()
 	h.broadcastLocked("event.updated", map[string]any{"event": e})
 	api.WriteJSON(w, 200, e)
@@ -404,8 +405,12 @@ func (h *Hub) deleteEvent(w http.ResponseWriter, r *http.Request) error {
 	id := r.PathValue("id")
 	h.mu.Lock()
 	defer h.mu.Unlock()
-	if _, err := h.eventLocked(id); err != nil {
+	gone, err := h.eventLocked(id)
+	if err != nil {
 		return err
+	}
+	if gone.BackedUp {
+		h.dropBackupLocked(gone)
 	}
 	h.st.Events = slices.DeleteFunc(h.st.Events, func(e *api.Event) bool { return e.ID == id })
 	delete(h.thumbs(), id)

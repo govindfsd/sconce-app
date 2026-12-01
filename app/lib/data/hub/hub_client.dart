@@ -214,6 +214,10 @@ class HubClient {
         if (audio) 'audio': true,
       })));
 
+  // ---- cloud backup (7.13) ----
+  Future<BackupSettings> backup() async => BackupSettings.fromJson(_m(await call('GET', '/backup')));
+  Future<BackupSettings> setBackup({required bool enabled}) async => BackupSettings.fromJson(_m(await call('PUT', '/backup', body: {'enabled': enabled})));
+
   // ---- arming by location (7.12) ----
   Future<AutoArm> autoArm() async => AutoArm.fromJson(_m(await call('GET', '/auto-arm')));
   Future<AutoArm> setAutoArm({required bool enabled, required bool disarmOnArrival}) async =>

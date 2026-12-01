@@ -1,7 +1,9 @@
 package e2e
 
 import (
+	"bytes"
 	"encoding/json"
+	"io"
 	"net/http"
 	"strings"
 	"testing"
@@ -448,5 +450,65 @@ func TestLabels(t *testing.T) {
 	}
 	if r := do(t, http.DefaultClient, "POST", e.debug.URL+"/debug/events", "", map[string]any{"type": "motion", "cameraId": camID, "labels": []string{"dragon"}}); r.status != 400 {
 		t.Fatalf("unknown label accepted: %d", r.status)
+	}
+}
+
+// Cloud backup (Phase 3): off by default; important clips are sealed with the home key before
+// they leave the hub; un-marking deletes the copy.
+func TestCloudBackup(t *testing.T) {
+	e, tok, camID := setupClaimed(t)
+	local := e.localClient()
+	var info hub.DebugInfo
+	must(t, do(t, http.DefaultClient, "GET", e.debug.URL+"/debug/state", "", nil), 200).json(t, &info)
+	var ev api.Event
+	must(t, do(t, http.DefaultClient, "POST", e.debug.URL+"/debug/events", "", map[string]any{"type": "motion", "cameraId": camID}), 201).json(t, &ev)
+	must(t, do(t, local, "PATCH", e.localURL("/api/v1/events/"+ev.ID), tok, map[string]bool{"important": true}), 200)
+	var b api.BackupSettings
+	must(t, do(t, local, "GET", e.localURL("/api/v1/backup"), tok, nil), 200).json(t, &b)
+	if b.Enabled || b.Clips != 0 {
+		t.Fatalf("backup on by default: %+v", b)
+	}
+	must(t, do(t, local, "PUT", e.localURL("/api/v1/backup"), tok, map[string]bool{"enabled": true}), 200)
+	waitFor(t, "the important clip to be backed up", func() bool {
+		var x api.Event
+		do(t, local, "GET", e.localURL("/api/v1/events/"+ev.ID), tok, nil).json(t, &x)
+		return x.BackedUp
+	})
+	var list struct {
+		Items     []struct{ ID, EventID, KeyID string }
+		UsedBytes int64
+	}
+	must(t, do(t, http.DefaultClient, "GET", e.relayURL+"/v1/hubs/"+info.HubID+"/backups", owner, nil), 200).json(t, &list)
+	if len(list.Items) != 1 || list.Items[0].EventID != ev.ID {
+		t.Fatalf("relay list: %+v", list)
+	}
+	var dl struct{ URL, KeyID string }
+	must(t, do(t, http.DefaultClient, "GET", e.relayURL+"/v1/hubs/"+info.HubID+"/backups/"+list.Items[0].ID+"/download", owner, nil), 200).json(t, &dl)
+	res, err := http.Get(dl.URL)
+	if err != nil || res.StatusCode != 200 {
+		t.Fatalf("download: %v %v", err, res)
+	}
+	sealed, _ := io.ReadAll(res.Body)
+	res.Body.Close()
+	if bytes.Contains(sealed, []byte("ftyp")) {
+		t.Fatal("the stored copy is not encrypted")
+	}
+	var hk api.HomeKeyResponse
+	must(t, do(t, local, "GET", e.localURL("/api/v1/home-key"), tok, nil), 200).json(t, &hk)
+	clip, err := api.Open(hk.Key, sealed, []byte(info.HubID+"|"+ev.ID+"|clip"))
+	if err != nil || !bytes.Contains(clip[:16], []byte("ftyp")) {
+		t.Fatalf("does not open with the home key: %v", err)
+	}
+	// A stranger cannot list this home's backups.
+	if r := do(t, http.DefaultClient, "GET", e.relayURL+"/v1/hubs/"+info.HubID+"/backups", "dev:uid-stranger:x@example.com", nil); r.status != 404 && r.status != 403 {
+		t.Fatalf("stranger saw backups: %d", r.status)
+	}
+	must(t, do(t, local, "PATCH", e.localURL("/api/v1/events/"+ev.ID), tok, map[string]bool{"important": false}), 200)
+	waitFor(t, "the copy to be deleted", func() bool {
+		do(t, http.DefaultClient, "GET", e.relayURL+"/v1/hubs/"+info.HubID+"/backups", owner, nil).json(t, &list)
+		return len(list.Items) == 0
+	})
+	if r, _ := http.Get(dl.URL); r.StatusCode != 404 {
+		t.Fatalf("object still there: %d", r.StatusCode)
 	}
 }

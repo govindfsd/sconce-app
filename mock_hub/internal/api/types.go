@@ -224,6 +224,7 @@ type Event struct {
 	EndedAt       *time.Time `json:"endedAt"`
 	ModeAtEvent   string     `json:"modeAtEvent"`
 	Alerted       bool       `json:"alerted"`
+	BackedUp      bool       `json:"backedUp"` // an encrypted copy is in the cloud (section 7.13)
 	Important     bool       `json:"important"`
 	Thumbnail     bool       `json:"thumbnail"`
 	Clip          Clip       `json:"clip"`
@@ -265,6 +266,15 @@ type Sound struct {
 	MessageID *string   `json:"messageId"`
 	Until     time.Time `json:"until"`
 	StartedBy string    `json:"startedBy"`
+}
+
+// BackupSettings: cloud backup of important clips (section 7.13).
+type BackupSettings struct {
+	Enabled    bool  `json:"enabled"`
+	Full       bool  `json:"full"`
+	Clips      int   `json:"clips"`
+	UsedBytes  int64 `json:"usedBytes"`
+	LimitBytes int64 `json:"limitBytes"`
 }
 
 // SMS fallback (section 7.11).
@@ -451,6 +461,12 @@ type Control struct {
 
 	// status
 	Name string `json:"name,omitempty"`
+
+	// backup.* (section 5.6)
+	EventID   string `json:"eventId,omitempty"`
+	KeyID     string `json:"keyId,omitempty"`
+	SizeBytes int64  `json:"sizeBytes,omitempty"`
+	URL       string `json:"url,omitempty"`
 
 	// presence (section 7.12)
 	DeviceID string `json:"deviceId,omitempty"`

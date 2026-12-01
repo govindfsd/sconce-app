@@ -73,22 +73,23 @@ type Hub struct {
 	identity ed25519.PrivateKey
 	factory  []FactoryCamera
 
-	mu         sync.Mutex
-	st         *hubState
-	cert       tls.Certificate
-	certSHA    string
-	setup      setupState
-	sim        simState
-	live       map[string]*liveSession
-	talk       map[string]string // camera ID → session ID holding the talk turn
-	update     *api.Updates      // nil until an update ran
-	ring       *ring
-	clients    map[*wsClient]struct{}
-	link       *relayLink
-	tunnels    *tunnelListener
-	mdns       *mdnsAdvert
-	lastCam    map[string]string // last broadcast camera view, to send changes on schedule edges
-	thumbStore map[string][]byte
+	mu             sync.Mutex
+	st             *hubState
+	cert           tls.Certificate
+	certSHA        string
+	setup          setupState
+	sim            simState
+	live           map[string]*liveSession
+	talk           map[string]string // camera ID → session ID holding the talk turn
+	update         *api.Updates      // nil until an update ran
+	pendingBackups map[string][]byte // sealed clips waiting for an upload link
+	ring           *ring
+	clients        map[*wsClient]struct{}
+	link           *relayLink
+	tunnels        *tunnelListener
+	mdns           *mdnsAdvert
+	lastCam        map[string]string // last broadcast camera view, to send changes on schedule edges
+	thumbStore     map[string][]byte
 }
 
 // hubState is persisted to hub.json.
@@ -121,7 +122,11 @@ type hubState struct {
 	SMS           api.SMSSettings                  `json:"sms"`
 	SMSLog        []api.SMSRecord                  `json:"smsLog"`
 	AutoArm       api.AutoArm                      `json:"autoArm"`
-	Presence      map[string]map[string]string     `json:"presence"` // member → phone → home|away|off
+	Backup        struct {
+		Enabled bool `json:"enabled"`
+		Full    bool `json:"full"`
+	} `json:"backup"`
+	Presence map[string]map[string]string `json:"presence"` // member → phone → home|away|off
 }
 
 type wifiConfig struct {

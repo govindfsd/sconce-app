@@ -3307,6 +3307,570 @@ as String?,
 
 
 /// @nodoc
+mixin _$BackupSettings {
+
+ bool get enabled; bool get full; int get clips; int get usedBytes; int get limitBytes;
+/// Create a copy of BackupSettings
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BackupSettingsCopyWith<BackupSettings> get copyWith => _$BackupSettingsCopyWithImpl<BackupSettings>(this as BackupSettings, _$identity);
+
+  /// Serializes this BackupSettings to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as BackupSettings;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackupSettings&&(identical(other.enabled, _this.enabled) || other.enabled == _this.enabled)&&(identical(other.full, _this.full) || other.full == _this.full)&&(identical(other.clips, _this.clips) || other.clips == _this.clips)&&(identical(other.usedBytes, _this.usedBytes) || other.usedBytes == _this.usedBytes)&&(identical(other.limitBytes, _this.limitBytes) || other.limitBytes == _this.limitBytes));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as BackupSettings;
+  return Object.hash(runtimeType,_this.enabled,_this.full,_this.clips,_this.usedBytes,_this.limitBytes);
+}
+
+@override
+String toString() {
+  final _this = this as BackupSettings;
+  return 'BackupSettings(enabled: ${_this.enabled}, full: ${_this.full}, clips: ${_this.clips}, usedBytes: ${_this.usedBytes}, limitBytes: ${_this.limitBytes})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BackupSettingsCopyWith<$Res>  {
+  factory $BackupSettingsCopyWith(BackupSettings value, $Res Function(BackupSettings) _then) = _$BackupSettingsCopyWithImpl;
+@useResult
+$Res call({
+ bool enabled, bool full, int clips, int usedBytes, int limitBytes
+});
+
+
+
+
+}
+/// @nodoc
+class _$BackupSettingsCopyWithImpl<$Res>
+    implements $BackupSettingsCopyWith<$Res> {
+  _$BackupSettingsCopyWithImpl(this._self, this._then);
+
+  final BackupSettings _self;
+  final $Res Function(BackupSettings) _then;
+
+/// Create a copy of BackupSettings
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? enabled = null,Object? full = null,Object? clips = null,Object? usedBytes = null,Object? limitBytes = null,}) {
+  return _then(BackupSettings(
+enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
+as bool,full: null == full ? _self.full : full // ignore: cast_nullable_to_non_nullable
+as bool,clips: null == clips ? _self.clips : clips // ignore: cast_nullable_to_non_nullable
+as int,usedBytes: null == usedBytes ? _self.usedBytes : usedBytes // ignore: cast_nullable_to_non_nullable
+as int,limitBytes: null == limitBytes ? _self.limitBytes : limitBytes // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [BackupSettings].
+extension BackupSettingsPatterns on BackupSettings {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _BackupSettings value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _BackupSettings() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _BackupSettings value)  $default,){
+final _that = this;
+switch (_that) {
+case _BackupSettings():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _BackupSettings value)?  $default,){
+final _that = this;
+switch (_that) {
+case _BackupSettings() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool enabled,  bool full,  int clips,  int usedBytes,  int limitBytes)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _BackupSettings() when $default != null:
+return $default(_that.enabled,_that.full,_that.clips,_that.usedBytes,_that.limitBytes);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool enabled,  bool full,  int clips,  int usedBytes,  int limitBytes)  $default,) {final _that = this;
+switch (_that) {
+case _BackupSettings():
+return $default(_that.enabled,_that.full,_that.clips,_that.usedBytes,_that.limitBytes);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool enabled,  bool full,  int clips,  int usedBytes,  int limitBytes)?  $default,) {final _that = this;
+switch (_that) {
+case _BackupSettings() when $default != null:
+return $default(_that.enabled,_that.full,_that.clips,_that.usedBytes,_that.limitBytes);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _BackupSettings implements BackupSettings {
+  const _BackupSettings({this.enabled = false, this.full = false, this.clips = 0, this.usedBytes = 0, this.limitBytes = 1073741824});
+  factory _BackupSettings.fromJson(Map<String, dynamic> json) => _$BackupSettingsFromJson(json);
+
+@override@JsonKey() final  bool enabled;
+@override@JsonKey() final  bool full;
+@override@JsonKey() final  int clips;
+@override@JsonKey() final  int usedBytes;
+@override@JsonKey() final  int limitBytes;
+
+/// Create a copy of BackupSettings
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BackupSettingsCopyWith<_BackupSettings> get copyWith => __$BackupSettingsCopyWithImpl<_BackupSettings>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$BackupSettingsToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackupSettings&&(identical(other.enabled, enabled) || other.enabled == enabled)&&(identical(other.full, full) || other.full == full)&&(identical(other.clips, clips) || other.clips == clips)&&(identical(other.usedBytes, usedBytes) || other.usedBytes == usedBytes)&&(identical(other.limitBytes, limitBytes) || other.limitBytes == limitBytes));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,enabled,full,clips,usedBytes,limitBytes);
+}
+
+@override
+String toString() {
+    return 'BackupSettings(enabled: $enabled, full: $full, clips: $clips, usedBytes: $usedBytes, limitBytes: $limitBytes)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$BackupSettingsCopyWith<$Res> implements $BackupSettingsCopyWith<$Res> {
+  factory _$BackupSettingsCopyWith(_BackupSettings value, $Res Function(_BackupSettings) _then) = __$BackupSettingsCopyWithImpl;
+@override @useResult
+$Res call({
+ bool enabled, bool full, int clips, int usedBytes, int limitBytes
+});
+
+
+
+
+}
+/// @nodoc
+class __$BackupSettingsCopyWithImpl<$Res>
+    implements _$BackupSettingsCopyWith<$Res> {
+  __$BackupSettingsCopyWithImpl(this._self, this._then);
+
+  final _BackupSettings _self;
+  final $Res Function(_BackupSettings) _then;
+
+/// Create a copy of BackupSettings
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? enabled = null,Object? full = null,Object? clips = null,Object? usedBytes = null,Object? limitBytes = null,}) {
+  return _then(_BackupSettings(
+enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
+as bool,full: null == full ? _self.full : full // ignore: cast_nullable_to_non_nullable
+as bool,clips: null == clips ? _self.clips : clips // ignore: cast_nullable_to_non_nullable
+as int,usedBytes: null == usedBytes ? _self.usedBytes : usedBytes // ignore: cast_nullable_to_non_nullable
+as int,limitBytes: null == limitBytes ? _self.limitBytes : limitBytes // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$CloudClip {
+
+ String get id; String get eventId; String get keyId; int get sizeBytes; DateTime get startedAt;
+/// Create a copy of CloudClip
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CloudClipCopyWith<CloudClip> get copyWith => _$CloudClipCopyWithImpl<CloudClip>(this as CloudClip, _$identity);
+
+  /// Serializes this CloudClip to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CloudClip;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CloudClip&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.eventId, _this.eventId) || other.eventId == _this.eventId)&&(identical(other.keyId, _this.keyId) || other.keyId == _this.keyId)&&(identical(other.sizeBytes, _this.sizeBytes) || other.sizeBytes == _this.sizeBytes)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CloudClip;
+  return Object.hash(runtimeType,_this.id,_this.eventId,_this.keyId,_this.sizeBytes,_this.startedAt);
+}
+
+@override
+String toString() {
+  final _this = this as CloudClip;
+  return 'CloudClip(id: ${_this.id}, eventId: ${_this.eventId}, keyId: ${_this.keyId}, sizeBytes: ${_this.sizeBytes}, startedAt: ${_this.startedAt})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CloudClipCopyWith<$Res>  {
+  factory $CloudClipCopyWith(CloudClip value, $Res Function(CloudClip) _then) = _$CloudClipCopyWithImpl;
+@useResult
+$Res call({
+ String id, String eventId, String keyId, int sizeBytes, DateTime startedAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$CloudClipCopyWithImpl<$Res>
+    implements $CloudClipCopyWith<$Res> {
+  _$CloudClipCopyWithImpl(this._self, this._then);
+
+  final CloudClip _self;
+  final $Res Function(CloudClip) _then;
+
+/// Create a copy of CloudClip
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? eventId = null,Object? keyId = null,Object? sizeBytes = null,Object? startedAt = null,}) {
+  return _then(CloudClip(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,eventId: null == eventId ? _self.eventId : eventId // ignore: cast_nullable_to_non_nullable
+as String,keyId: null == keyId ? _self.keyId : keyId // ignore: cast_nullable_to_non_nullable
+as String,sizeBytes: null == sizeBytes ? _self.sizeBytes : sizeBytes // ignore: cast_nullable_to_non_nullable
+as int,startedAt: null == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CloudClip].
+extension CloudClipPatterns on CloudClip {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CloudClip value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CloudClip() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CloudClip value)  $default,){
+final _that = this;
+switch (_that) {
+case _CloudClip():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CloudClip value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CloudClip() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String eventId,  String keyId,  int sizeBytes,  DateTime startedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CloudClip() when $default != null:
+return $default(_that.id,_that.eventId,_that.keyId,_that.sizeBytes,_that.startedAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String eventId,  String keyId,  int sizeBytes,  DateTime startedAt)  $default,) {final _that = this;
+switch (_that) {
+case _CloudClip():
+return $default(_that.id,_that.eventId,_that.keyId,_that.sizeBytes,_that.startedAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String eventId,  String keyId,  int sizeBytes,  DateTime startedAt)?  $default,) {final _that = this;
+switch (_that) {
+case _CloudClip() when $default != null:
+return $default(_that.id,_that.eventId,_that.keyId,_that.sizeBytes,_that.startedAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _CloudClip implements CloudClip {
+  const _CloudClip({required this.id, required this.eventId, required this.keyId, this.sizeBytes = 0, required this.startedAt});
+  factory _CloudClip.fromJson(Map<String, dynamic> json) => _$CloudClipFromJson(json);
+
+@override final  String id;
+@override final  String eventId;
+@override final  String keyId;
+@override@JsonKey() final  int sizeBytes;
+@override final  DateTime startedAt;
+
+/// Create a copy of CloudClip
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CloudClipCopyWith<_CloudClip> get copyWith => __$CloudClipCopyWithImpl<_CloudClip>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CloudClipToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CloudClip&&(identical(other.id, id) || other.id == id)&&(identical(other.eventId, eventId) || other.eventId == eventId)&&(identical(other.keyId, keyId) || other.keyId == keyId)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,eventId,keyId,sizeBytes,startedAt);
+}
+
+@override
+String toString() {
+    return 'CloudClip(id: $id, eventId: $eventId, keyId: $keyId, sizeBytes: $sizeBytes, startedAt: $startedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CloudClipCopyWith<$Res> implements $CloudClipCopyWith<$Res> {
+  factory _$CloudClipCopyWith(_CloudClip value, $Res Function(_CloudClip) _then) = __$CloudClipCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String eventId, String keyId, int sizeBytes, DateTime startedAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$CloudClipCopyWithImpl<$Res>
+    implements _$CloudClipCopyWith<$Res> {
+  __$CloudClipCopyWithImpl(this._self, this._then);
+
+  final _CloudClip _self;
+  final $Res Function(_CloudClip) _then;
+
+/// Create a copy of CloudClip
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? eventId = null,Object? keyId = null,Object? sizeBytes = null,Object? startedAt = null,}) {
+  return _then(_CloudClip(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,eventId: null == eventId ? _self.eventId : eventId // ignore: cast_nullable_to_non_nullable
+as String,keyId: null == keyId ? _self.keyId : keyId // ignore: cast_nullable_to_non_nullable
+as String,sizeBytes: null == sizeBytes ? _self.sizeBytes : sizeBytes // ignore: cast_nullable_to_non_nullable
+as int,startedAt: null == startedAt ? _self.startedAt : startedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$AutoArm {
 
  bool get enabled; bool get disarmOnArrival; int get confirmationsLeft; int get phones;
@@ -9063,7 +9627,8 @@ as int,
 /// @nodoc
 mixin _$HubEvent {
 
- String get id; int get seq; String? get cameraId; bool get cameraRemoved; String get type; List<String> get labels; DateTime get startedAt; DateTime? get endedAt; String get modeAtEvent; bool get alerted; bool get important; bool get thumbnail; Clip get clip;
+ String get id; int get seq; String? get cameraId; bool get cameraRemoved; String get type; List<String> get labels; DateTime get startedAt; DateTime? get endedAt; String get modeAtEvent; bool get alerted;/// An encrypted copy is in the cloud (Phase 3, contract 7.13).
+ bool get backedUp; bool get important; bool get thumbnail; Clip get clip;
 /// Create a copy of HubEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -9077,20 +9642,20 @@ $HubEventCopyWith<HubEvent> get copyWith => _$HubEventCopyWithImpl<HubEvent>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as HubEvent;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HubEvent&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.seq, _this.seq) || other.seq == _this.seq)&&(identical(other.cameraId, _this.cameraId) || other.cameraId == _this.cameraId)&&(identical(other.cameraRemoved, _this.cameraRemoved) || other.cameraRemoved == _this.cameraRemoved)&&(identical(other.type, _this.type) || other.type == _this.type)&&const DeepCollectionEquality().equals(other.labels, _this.labels)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&(identical(other.endedAt, _this.endedAt) || other.endedAt == _this.endedAt)&&(identical(other.modeAtEvent, _this.modeAtEvent) || other.modeAtEvent == _this.modeAtEvent)&&(identical(other.alerted, _this.alerted) || other.alerted == _this.alerted)&&(identical(other.important, _this.important) || other.important == _this.important)&&(identical(other.thumbnail, _this.thumbnail) || other.thumbnail == _this.thumbnail)&&(identical(other.clip, _this.clip) || other.clip == _this.clip));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HubEvent&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.seq, _this.seq) || other.seq == _this.seq)&&(identical(other.cameraId, _this.cameraId) || other.cameraId == _this.cameraId)&&(identical(other.cameraRemoved, _this.cameraRemoved) || other.cameraRemoved == _this.cameraRemoved)&&(identical(other.type, _this.type) || other.type == _this.type)&&const DeepCollectionEquality().equals(other.labels, _this.labels)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&(identical(other.endedAt, _this.endedAt) || other.endedAt == _this.endedAt)&&(identical(other.modeAtEvent, _this.modeAtEvent) || other.modeAtEvent == _this.modeAtEvent)&&(identical(other.alerted, _this.alerted) || other.alerted == _this.alerted)&&(identical(other.backedUp, _this.backedUp) || other.backedUp == _this.backedUp)&&(identical(other.important, _this.important) || other.important == _this.important)&&(identical(other.thumbnail, _this.thumbnail) || other.thumbnail == _this.thumbnail)&&(identical(other.clip, _this.clip) || other.clip == _this.clip));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as HubEvent;
-  return Object.hash(runtimeType,_this.id,_this.seq,_this.cameraId,_this.cameraRemoved,_this.type,const DeepCollectionEquality().hash(_this.labels),_this.startedAt,_this.endedAt,_this.modeAtEvent,_this.alerted,_this.important,_this.thumbnail,_this.clip);
+  return Object.hash(runtimeType,_this.id,_this.seq,_this.cameraId,_this.cameraRemoved,_this.type,const DeepCollectionEquality().hash(_this.labels),_this.startedAt,_this.endedAt,_this.modeAtEvent,_this.alerted,_this.backedUp,_this.important,_this.thumbnail,_this.clip);
 }
 
 @override
 String toString() {
   final _this = this as HubEvent;
-  return 'HubEvent(id: ${_this.id}, seq: ${_this.seq}, cameraId: ${_this.cameraId}, cameraRemoved: ${_this.cameraRemoved}, type: ${_this.type}, labels: ${_this.labels}, startedAt: ${_this.startedAt}, endedAt: ${_this.endedAt}, modeAtEvent: ${_this.modeAtEvent}, alerted: ${_this.alerted}, important: ${_this.important}, thumbnail: ${_this.thumbnail}, clip: ${_this.clip})';
+  return 'HubEvent(id: ${_this.id}, seq: ${_this.seq}, cameraId: ${_this.cameraId}, cameraRemoved: ${_this.cameraRemoved}, type: ${_this.type}, labels: ${_this.labels}, startedAt: ${_this.startedAt}, endedAt: ${_this.endedAt}, modeAtEvent: ${_this.modeAtEvent}, alerted: ${_this.alerted}, backedUp: ${_this.backedUp}, important: ${_this.important}, thumbnail: ${_this.thumbnail}, clip: ${_this.clip})';
 }
 
 
@@ -9101,7 +9666,7 @@ abstract mixin class $HubEventCopyWith<$Res>  {
   factory $HubEventCopyWith(HubEvent value, $Res Function(HubEvent) _then) = _$HubEventCopyWithImpl;
 @useResult
 $Res call({
- String id, int seq, String? cameraId, bool cameraRemoved, String type, List<String> labels, DateTime startedAt, DateTime? endedAt, String modeAtEvent, bool alerted, bool important, bool thumbnail, Clip clip
+ String id, int seq, String? cameraId, bool cameraRemoved, String type, List<String> labels, DateTime startedAt, DateTime? endedAt, String modeAtEvent, bool alerted, bool backedUp, bool important, bool thumbnail, Clip clip
 });
 
 
@@ -9118,7 +9683,7 @@ class _$HubEventCopyWithImpl<$Res>
 
 /// Create a copy of HubEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? seq = null,Object? cameraId = freezed,Object? cameraRemoved = null,Object? type = null,Object? labels = null,Object? startedAt = null,Object? endedAt = freezed,Object? modeAtEvent = null,Object? alerted = null,Object? important = null,Object? thumbnail = null,Object? clip = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? seq = null,Object? cameraId = freezed,Object? cameraRemoved = null,Object? type = null,Object? labels = null,Object? startedAt = null,Object? endedAt = freezed,Object? modeAtEvent = null,Object? alerted = null,Object? backedUp = null,Object? important = null,Object? thumbnail = null,Object? clip = null,}) {
   return _then(HubEvent(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,seq: null == seq ? _self.seq : seq // ignore: cast_nullable_to_non_nullable
@@ -9130,6 +9695,7 @@ as List<String>,startedAt: null == startedAt ? _self.startedAt : startedAt // ig
 as DateTime,endedAt: freezed == endedAt ? _self.endedAt : endedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,modeAtEvent: null == modeAtEvent ? _self.modeAtEvent : modeAtEvent // ignore: cast_nullable_to_non_nullable
 as String,alerted: null == alerted ? _self.alerted : alerted // ignore: cast_nullable_to_non_nullable
+as bool,backedUp: null == backedUp ? _self.backedUp : backedUp // ignore: cast_nullable_to_non_nullable
 as bool,important: null == important ? _self.important : important // ignore: cast_nullable_to_non_nullable
 as bool,thumbnail: null == thumbnail ? _self.thumbnail : thumbnail // ignore: cast_nullable_to_non_nullable
 as bool,clip: null == clip ? _self.clip : clip // ignore: cast_nullable_to_non_nullable
@@ -9227,10 +9793,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int seq,  String? cameraId,  bool cameraRemoved,  String type,  List<String> labels,  DateTime startedAt,  DateTime? endedAt,  String modeAtEvent,  bool alerted,  bool important,  bool thumbnail,  Clip clip)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int seq,  String? cameraId,  bool cameraRemoved,  String type,  List<String> labels,  DateTime startedAt,  DateTime? endedAt,  String modeAtEvent,  bool alerted,  bool backedUp,  bool important,  bool thumbnail,  Clip clip)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HubEvent() when $default != null:
-return $default(_that.id,_that.seq,_that.cameraId,_that.cameraRemoved,_that.type,_that.labels,_that.startedAt,_that.endedAt,_that.modeAtEvent,_that.alerted,_that.important,_that.thumbnail,_that.clip);case _:
+return $default(_that.id,_that.seq,_that.cameraId,_that.cameraRemoved,_that.type,_that.labels,_that.startedAt,_that.endedAt,_that.modeAtEvent,_that.alerted,_that.backedUp,_that.important,_that.thumbnail,_that.clip);case _:
   return orElse();
 
 }
@@ -9248,10 +9814,10 @@ return $default(_that.id,_that.seq,_that.cameraId,_that.cameraRemoved,_that.type
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int seq,  String? cameraId,  bool cameraRemoved,  String type,  List<String> labels,  DateTime startedAt,  DateTime? endedAt,  String modeAtEvent,  bool alerted,  bool important,  bool thumbnail,  Clip clip)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int seq,  String? cameraId,  bool cameraRemoved,  String type,  List<String> labels,  DateTime startedAt,  DateTime? endedAt,  String modeAtEvent,  bool alerted,  bool backedUp,  bool important,  bool thumbnail,  Clip clip)  $default,) {final _that = this;
 switch (_that) {
 case _HubEvent():
-return $default(_that.id,_that.seq,_that.cameraId,_that.cameraRemoved,_that.type,_that.labels,_that.startedAt,_that.endedAt,_that.modeAtEvent,_that.alerted,_that.important,_that.thumbnail,_that.clip);case _:
+return $default(_that.id,_that.seq,_that.cameraId,_that.cameraRemoved,_that.type,_that.labels,_that.startedAt,_that.endedAt,_that.modeAtEvent,_that.alerted,_that.backedUp,_that.important,_that.thumbnail,_that.clip);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -9268,10 +9834,10 @@ return $default(_that.id,_that.seq,_that.cameraId,_that.cameraRemoved,_that.type
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int seq,  String? cameraId,  bool cameraRemoved,  String type,  List<String> labels,  DateTime startedAt,  DateTime? endedAt,  String modeAtEvent,  bool alerted,  bool important,  bool thumbnail,  Clip clip)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int seq,  String? cameraId,  bool cameraRemoved,  String type,  List<String> labels,  DateTime startedAt,  DateTime? endedAt,  String modeAtEvent,  bool alerted,  bool backedUp,  bool important,  bool thumbnail,  Clip clip)?  $default,) {final _that = this;
 switch (_that) {
 case _HubEvent() when $default != null:
-return $default(_that.id,_that.seq,_that.cameraId,_that.cameraRemoved,_that.type,_that.labels,_that.startedAt,_that.endedAt,_that.modeAtEvent,_that.alerted,_that.important,_that.thumbnail,_that.clip);case _:
+return $default(_that.id,_that.seq,_that.cameraId,_that.cameraRemoved,_that.type,_that.labels,_that.startedAt,_that.endedAt,_that.modeAtEvent,_that.alerted,_that.backedUp,_that.important,_that.thumbnail,_that.clip);case _:
   return null;
 
 }
@@ -9283,7 +9849,7 @@ return $default(_that.id,_that.seq,_that.cameraId,_that.cameraRemoved,_that.type
 @JsonSerializable()
 
 class _HubEvent implements HubEvent {
-  const _HubEvent({required this.id, this.seq = 0, this.cameraId, this.cameraRemoved = false, required this.type,  List<String> labels = const <String>[], required this.startedAt, this.endedAt, this.modeAtEvent = 'home', this.alerted = false, this.important = false, this.thumbnail = false, this.clip = const Clip()}): _labels = labels;
+  const _HubEvent({required this.id, this.seq = 0, this.cameraId, this.cameraRemoved = false, required this.type,  List<String> labels = const <String>[], required this.startedAt, this.endedAt, this.modeAtEvent = 'home', this.alerted = false, this.backedUp = false, this.important = false, this.thumbnail = false, this.clip = const Clip()}): _labels = labels;
   factory _HubEvent.fromJson(Map<String, dynamic> json) => _$HubEventFromJson(json);
 
 @override final  String id;
@@ -9302,6 +9868,8 @@ class _HubEvent implements HubEvent {
 @override final  DateTime? endedAt;
 @override@JsonKey() final  String modeAtEvent;
 @override@JsonKey() final  bool alerted;
+/// An encrypted copy is in the cloud (Phase 3, contract 7.13).
+@override@JsonKey() final  bool backedUp;
 @override@JsonKey() final  bool important;
 @override@JsonKey() final  bool thumbnail;
 @override@JsonKey() final  Clip clip;
@@ -9319,18 +9887,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HubEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.seq, seq) || other.seq == seq)&&(identical(other.cameraId, cameraId) || other.cameraId == cameraId)&&(identical(other.cameraRemoved, cameraRemoved) || other.cameraRemoved == cameraRemoved)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other.labels, _labels)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.endedAt, endedAt) || other.endedAt == endedAt)&&(identical(other.modeAtEvent, modeAtEvent) || other.modeAtEvent == modeAtEvent)&&(identical(other.alerted, alerted) || other.alerted == alerted)&&(identical(other.important, important) || other.important == important)&&(identical(other.thumbnail, thumbnail) || other.thumbnail == thumbnail)&&(identical(other.clip, clip) || other.clip == clip));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HubEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.seq, seq) || other.seq == seq)&&(identical(other.cameraId, cameraId) || other.cameraId == cameraId)&&(identical(other.cameraRemoved, cameraRemoved) || other.cameraRemoved == cameraRemoved)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other.labels, _labels)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.endedAt, endedAt) || other.endedAt == endedAt)&&(identical(other.modeAtEvent, modeAtEvent) || other.modeAtEvent == modeAtEvent)&&(identical(other.alerted, alerted) || other.alerted == alerted)&&(identical(other.backedUp, backedUp) || other.backedUp == backedUp)&&(identical(other.important, important) || other.important == important)&&(identical(other.thumbnail, thumbnail) || other.thumbnail == thumbnail)&&(identical(other.clip, clip) || other.clip == clip));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,seq,cameraId,cameraRemoved,type,const DeepCollectionEquality().hash(_labels),startedAt,endedAt,modeAtEvent,alerted,important,thumbnail,clip);
+    return Object.hash(runtimeType,id,seq,cameraId,cameraRemoved,type,const DeepCollectionEquality().hash(_labels),startedAt,endedAt,modeAtEvent,alerted,backedUp,important,thumbnail,clip);
 }
 
 @override
 String toString() {
-    return 'HubEvent(id: $id, seq: $seq, cameraId: $cameraId, cameraRemoved: $cameraRemoved, type: $type, labels: $labels, startedAt: $startedAt, endedAt: $endedAt, modeAtEvent: $modeAtEvent, alerted: $alerted, important: $important, thumbnail: $thumbnail, clip: $clip)';
+    return 'HubEvent(id: $id, seq: $seq, cameraId: $cameraId, cameraRemoved: $cameraRemoved, type: $type, labels: $labels, startedAt: $startedAt, endedAt: $endedAt, modeAtEvent: $modeAtEvent, alerted: $alerted, backedUp: $backedUp, important: $important, thumbnail: $thumbnail, clip: $clip)';
 }
 
 
@@ -9341,7 +9909,7 @@ abstract mixin class _$HubEventCopyWith<$Res> implements $HubEventCopyWith<$Res>
   factory _$HubEventCopyWith(_HubEvent value, $Res Function(_HubEvent) _then) = __$HubEventCopyWithImpl;
 @override @useResult
 $Res call({
- String id, int seq, String? cameraId, bool cameraRemoved, String type, List<String> labels, DateTime startedAt, DateTime? endedAt, String modeAtEvent, bool alerted, bool important, bool thumbnail, Clip clip
+ String id, int seq, String? cameraId, bool cameraRemoved, String type, List<String> labels, DateTime startedAt, DateTime? endedAt, String modeAtEvent, bool alerted, bool backedUp, bool important, bool thumbnail, Clip clip
 });
 
 
@@ -9358,7 +9926,7 @@ class __$HubEventCopyWithImpl<$Res>
 
 /// Create a copy of HubEvent
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? seq = null,Object? cameraId = freezed,Object? cameraRemoved = null,Object? type = null,Object? labels = null,Object? startedAt = null,Object? endedAt = freezed,Object? modeAtEvent = null,Object? alerted = null,Object? important = null,Object? thumbnail = null,Object? clip = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? seq = null,Object? cameraId = freezed,Object? cameraRemoved = null,Object? type = null,Object? labels = null,Object? startedAt = null,Object? endedAt = freezed,Object? modeAtEvent = null,Object? alerted = null,Object? backedUp = null,Object? important = null,Object? thumbnail = null,Object? clip = null,}) {
   return _then(_HubEvent(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,seq: null == seq ? _self.seq : seq // ignore: cast_nullable_to_non_nullable
@@ -9370,6 +9938,7 @@ as List<String>,startedAt: null == startedAt ? _self.startedAt : startedAt // ig
 as DateTime,endedAt: freezed == endedAt ? _self.endedAt : endedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,modeAtEvent: null == modeAtEvent ? _self.modeAtEvent : modeAtEvent // ignore: cast_nullable_to_non_nullable
 as String,alerted: null == alerted ? _self.alerted : alerted // ignore: cast_nullable_to_non_nullable
+as bool,backedUp: null == backedUp ? _self.backedUp : backedUp // ignore: cast_nullable_to_non_nullable
 as bool,important: null == important ? _self.important : important // ignore: cast_nullable_to_non_nullable
 as bool,thumbnail: null == thumbnail ? _self.thumbnail : thumbnail // ignore: cast_nullable_to_non_nullable
 as bool,clip: null == clip ? _self.clip : clip // ignore: cast_nullable_to_non_nullable

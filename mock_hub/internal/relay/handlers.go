@@ -354,6 +354,7 @@ func (r *Relay) releaseLocked(h *HubRec, forgetWiFi bool) {
 		r.revokeLocked(h.ID, api.Control{UID: uid, Before: before})
 	}
 	h.Members = map[string]*MemberRec{}
+	r.dropAllLocked(h.ID) // backups go with the hub (real deletion)
 	h.Owner = ""
 	h.Name = ""
 	h.PendingRelease = true

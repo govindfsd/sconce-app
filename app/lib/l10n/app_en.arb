@@ -1081,5 +1081,21 @@
   "labelAnimal": "Animal",
   "notifLabelsTitle": "What movement alerts you",
   "notifLabelsHint": "Your hub can tell what moved. Movement it cannot name still alerts.",
-  "notifLabelAnimalHint": "Off at first: pets and street dogs cause many alerts."
+  "notifLabelAnimalHint": "Off at first: pets and street dogs cause many alerts.",
+  "backupTitle": "Cloud backup",
+  "backupTileHint": "Keep important clips if the hub is lost",
+  "backupIntro": "Clips you mark important are copied to the cloud, so they survive if the hub is stolen or its card fails. They are locked with your home's key before they leave the house: nobody else, not even Sconce, can watch them.",
+  "backupEnabled": "Back up important clips",
+  "backupOwnerOnly": "Only the owner can turn this on or off.",
+  "backupUsage": "{clips, plural, =0{No clips yet} =1{1 clip} other{{clips} clips}} \u00b7 {used} of {limit}",
+  "@backupUsage": {"placeholders": {"clips": {"type": "int"}, "used": {"type": "String"}, "limit": {"type": "String"}}},
+  "backupFull": "Backup space is full. Un-mark some important clips to make room.",
+  "backupOffNote": "Turning this off deletes every copy in the cloud.",
+  "backupOffTitle": "Turn off cloud backup?",
+  "backupOffAction": "Turn off and delete copies",
+  "backupInCloud": "In the cloud",
+  "backupSave": "Save to phone",
+  "backupSaved": "Saved to your photos",
+  "backupNoKey": "This phone does not have the key for that clip yet. Open the app at home once, then try again.",
+  "evDetailBackup": "Cloud copy"
 }

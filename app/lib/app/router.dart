@@ -13,6 +13,7 @@ import '../features/settings/sim_usage_screen.dart';
 import '../features/settings/sms_screen.dart';
 import '../features/settings/auto_arm_screen.dart';
 import '../features/live/grid_screen.dart';
+import '../features/settings/backup_screen.dart';
 import '../features/settings/updates_screen.dart';
 import '../features/events/event_detail_screen.dart';
 import '../features/events/events_screen.dart';
@@ -104,6 +105,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/settings/camera/:hubId/:cameraId/zones',
         builder: (_, st) => ZonesScreen(hubId: st.pathParameters['hubId']!, cameraId: st.pathParameters['cameraId']!),
       ),
+      GoRoute(path: '/settings/backup/:hubId', builder: (_, st) => BackupScreen(hubId: st.pathParameters['hubId']!)),
       GoRoute(path: '/grid/:hubId', builder: (_, st) => GridScreen(hubId: st.pathParameters['hubId']!)),
       GoRoute(path: '/settings/auto-arm/:hubId', builder: (_, st) => AutoArmScreen(hubId: st.pathParameters['hubId']!)),
       GoRoute(path: '/settings/sms/:hubId', builder: (_, st) => SmsScreen(hubId: st.pathParameters['hubId']!)),

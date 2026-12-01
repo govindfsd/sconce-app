@@ -171,6 +171,8 @@ func (l *relayLink) connect(parent context.Context) error {
 			l.send(h.verifyClaim(m))
 		case "members.sync":
 			h.applyMembers(m.Members)
+		case "backup.url":
+			h.backupURL(m)
 		case "presence":
 			h.applyPresence(m.UID, m.DeviceID, m.State)
 		case "revoke":

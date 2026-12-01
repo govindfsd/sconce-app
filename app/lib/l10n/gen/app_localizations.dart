@@ -4341,6 +4341,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Off at first: pets and street dogs cause many alerts.'**
   String get notifLabelAnimalHint;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud backup'**
+  String get backupTitle;
+
+  /// No description provided for @backupTileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep important clips if the hub is lost'**
+  String get backupTileHint;
+
+  /// No description provided for @backupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Clips you mark important are copied to the cloud, so they survive if the hub is stolen or its card fails. They are locked with your home\'s key before they leave the house: nobody else, not even Sconce, can watch them.'**
+  String get backupIntro;
+
+  /// No description provided for @backupEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up important clips'**
+  String get backupEnabled;
+
+  /// No description provided for @backupOwnerOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner can turn this on or off.'**
+  String get backupOwnerOnly;
+
+  /// No description provided for @backupUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{clips, plural, =0{No clips yet} =1{1 clip} other{{clips} clips}} · {used} of {limit}'**
+  String backupUsage(int clips, String used, String limit);
+
+  /// No description provided for @backupFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup space is full. Un-mark some important clips to make room.'**
+  String get backupFull;
+
+  /// No description provided for @backupOffNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Turning this off deletes every copy in the cloud.'**
+  String get backupOffNote;
+
+  /// No description provided for @backupOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off cloud backup?'**
+  String get backupOffTitle;
+
+  /// No description provided for @backupOffAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off and delete copies'**
+  String get backupOffAction;
+
+  /// No description provided for @backupInCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'In the cloud'**
+  String get backupInCloud;
+
+  /// No description provided for @backupSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to phone'**
+  String get backupSave;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your photos'**
+  String get backupSaved;
+
+  /// No description provided for @backupNoKey.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone does not have the key for that clip yet. Open the app at home once, then try again.'**
+  String get backupNoKey;
+
+  /// No description provided for @evDetailBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud copy'**
+  String get evDetailBackup;
 }
 
 class _AppLocalizationsDelegate

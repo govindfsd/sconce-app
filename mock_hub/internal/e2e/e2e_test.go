@@ -66,6 +66,7 @@ func start(t *testing.T) *env {
 	}
 	rs := httptest.NewServer(rl.Handler())
 	t.Cleanup(rs.Close)
+	rl.SetStoreBase(rs.URL)
 
 	ln, _ := net.Listen("tcp", "127.0.0.1:0")
 	addr := ln.Addr().String()

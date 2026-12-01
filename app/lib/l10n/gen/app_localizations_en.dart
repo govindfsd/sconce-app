@@ -2470,4 +2470,62 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notifLabelAnimalHint =>
       'Off at first: pets and street dogs cause many alerts.';
+
+  @override
+  String get backupTitle => 'Cloud backup';
+
+  @override
+  String get backupTileHint => 'Keep important clips if the hub is lost';
+
+  @override
+  String get backupIntro =>
+      'Clips you mark important are copied to the cloud, so they survive if the hub is stolen or its card fails. They are locked with your home\'s key before they leave the house: nobody else, not even Sconce, can watch them.';
+
+  @override
+  String get backupEnabled => 'Back up important clips';
+
+  @override
+  String get backupOwnerOnly => 'Only the owner can turn this on or off.';
+
+  @override
+  String backupUsage(int clips, String used, String limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      clips,
+      locale: localeName,
+      other: '$clips clips',
+      one: '1 clip',
+      zero: 'No clips yet',
+    );
+    return '$_temp0 · $used of $limit';
+  }
+
+  @override
+  String get backupFull =>
+      'Backup space is full. Un-mark some important clips to make room.';
+
+  @override
+  String get backupOffNote =>
+      'Turning this off deletes every copy in the cloud.';
+
+  @override
+  String get backupOffTitle => 'Turn off cloud backup?';
+
+  @override
+  String get backupOffAction => 'Turn off and delete copies';
+
+  @override
+  String get backupInCloud => 'In the cloud';
+
+  @override
+  String get backupSave => 'Save to phone';
+
+  @override
+  String get backupSaved => 'Saved to your photos';
+
+  @override
+  String get backupNoKey =>
+      'This phone does not have the key for that clip yet. Open the app at home once, then try again.';
+
+  @override
+  String get evDetailBackup => 'Cloud copy';
 }

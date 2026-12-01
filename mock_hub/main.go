@@ -32,6 +32,9 @@ func main() {
 		mdns         = flag.Bool("mdns", true, "advertise the hub with mDNS")
 		events       = flag.Duration("event-interval", 2*time.Minute, "raise a motion event this often (0 = never)")
 		person       = flag.Bool("person", false, "pretend the hub can tell people from other movement")
+		r2Account    = flag.String("r2-account", "", "Cloudflare account ID: keep clip backups in R2 (secret in R2_SECRET_ACCESS_KEY)")
+		r2Bucket     = flag.String("r2-bucket", "sconce-backups", "R2 bucket for clip backups")
+		r2KeyID      = flag.String("r2-key-id", "", "R2 access key ID")
 		labels       = flag.String("labels", "person,vehicle,animal", "what the hub pretends to recognise in movement (empty = nothing)")
 		ble          = flag.Bool("ble", true, "report Bluetooth setup as available")
 		maxCams      = flag.Int("max-cameras", 3, "cameras per hub")
@@ -62,6 +65,8 @@ func main() {
 	rl, err := relay.New(relay.Config{
 		DataDir: filepath.Join(*data, "relay"), PublicURL: relayPublic, TurnURLs: ice, TurnSecret: *turnSecret,
 		FirebaseEmulator: *emulator, FirebaseProject: *project, FCMCredentials: *fcm, HubOfflineAfter: *offlineAfter,
+		// The secret comes from the environment, never a flag (it would land in shell history).
+		R2Account: *r2Account, R2Bucket: *r2Bucket, R2KeyID: *r2KeyID, R2Secret: os.Getenv("R2_SECRET_ACCESS_KEY"),
 	})
 	if err != nil {
 		log.Fatalf("relay: %v", err)

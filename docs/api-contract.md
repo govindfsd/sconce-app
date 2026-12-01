@@ -360,6 +360,28 @@ return to the unclaimed state, where setup and the printed claim code work again
 is offline, the relay keeps the release pending and sends it on reconnect; access is already
 cut at the relay.
 
+### 5.6 Clip backups (Phase 3)
+
+Optional, off by default, per home (the owner turns it on, §7.13). Only clips marked important.
+The hub seals each clip with the current home key (AES-256-GCM, nonce ‖ ciphertext+tag, AAD =
+`hubId|eventId|clip`) before it leaves the house; the relay and the object store (Cloudflare R2)
+only ever hold ciphertext. The relay keeps a list per hub and signs short-lived links:
+
+* hub → relay `backup.put {id, eventId, keyId, sizeBytes, ts: startedAt}`; relay → hub
+  `backup.url {id, eventId, url}` (signed PUT, 15 min) or `{…, error: "BACKUP_FULL"}` (1 GB per
+  home). The hub uploads to `url`, then sends `backup.done {eventId}`.
+* hub → relay `backup.delete {eventId}` (or no `eventId`: all of this hub's) when a clip is
+  un-marked or deleted or backup is turned off. The relay deletes the objects.
+* Releasing a hub (§5.4) or deleting the owner's account deletes all of its backups.
+
+| method | path | role | notes |
+|---|---|---|---|
+| GET | `/hubs/{hubId}/backups` | member | `{items: [{id, eventId, keyId, sizeBytes, startedAt, createdAt}], usedBytes, limitBytes}` newest first |
+| GET | `/hubs/{hubId}/backups/{id}/download` | member | `{url, keyId, eventId}`: a signed GET, 5 min. The app opens it with the home key `keyId` |
+
+This is what keeps important clips when the hub is stolen or its card fails: any member's phone
+can still list, download and open them.
+
 ### 5.5 Tunnel
 
 `GET wss://relay/v1/hubs/{hubId}/tunnel` with the Firebase ID token header. The relay checks
@@ -717,6 +739,7 @@ request from a session ID the hub has not seen for that member). Entries name th
 | `member_left` | | |
 | `new_phone` | | |
 | `sim_settings_changed`, `update_started`, `sms_changed`, `sms_test`, `auto_arm_changed` | | |
+| `backup_changed` | | `enabled` |
 
 The app treats unknown kinds as "Something changed" so the hub can add kinds later.
 
@@ -808,6 +831,13 @@ The hub (**`GET /auto-arm`** any member, **`PUT /auto-arm`** admin `{enabled, di
   feature, the hub switches to Home and raises `auto_mode`. A mode someone chose by hand is never
   undone automatically.
 * Phones that do not take part are ignored; with none taking part nothing happens.
+
+### 7.13 Cloud backup (Phase 3)
+
+**`GET /backup`** (any member) `{"enabled": false, "full": false, "clips": 0, "usedBytes": 0,
+"limitBytes": 1073741824}`; **`PUT /backup`** (owner) `{"enabled": true}`. Turning it on backs up
+every clip already marked important; turning it off deletes every copy. Events carry
+`"backedUp": true` once their copy is uploaded (`event.updated`). Flow and keys: §5.6.
 
 ### 7.7 Real-time channel
 
@@ -937,7 +967,8 @@ otherwise                                             → yes
 
 * v1 draft 1 – first proposal.
 * v1 draft 6 (Phase 3) – labels: `features.labels`, event `labels`, `label` filter, member
-  `labels` choices and the rule in §9.
+  `labels` choices and the rule in §9. Cloud backup of important clips (§5.6, §7.13), event
+  `backedUp`.
 * v1 draft 5 (Phase 2) – privacy mode: camera `privacy`, `CAMERA_PRIVATE`, `live.ended`
   reason `privacy`. Activity zones in the alert settings (`zones`). Sound (§7.6a): live
   `audio`, talk turn, siren, recorded messages, camera `sound` and `talking`. Activity log

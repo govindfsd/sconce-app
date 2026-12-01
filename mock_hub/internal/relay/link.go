@@ -195,6 +195,8 @@ func (r *Relay) hubConnect(w http.ResponseWriter, req *http.Request) {
 			}
 		case "notify":
 			r.handleNotify(c, m)
+		case "backup.put", "backup.done", "backup.delete":
+			r.handleBackup(c, m)
 		case "status":
 			// The relay keeps the hub name it was given by the app; nothing else to record.
 		}

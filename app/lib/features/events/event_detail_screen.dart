@@ -159,6 +159,7 @@ class _DetailState extends ConsumerState<_Detail> {
       if (e.clip.available) (l.evDetailLength, l.evSeconds(e.clip.durationS)),
       (l.evDetailMode, modeName(l, e.modeAtEvent)),
       (l.evDetailAlert, e.alerted ? l.evYes : l.evNo),
+      if (e.backedUp) (l.evDetailBackup, l.evYes),
     ];
 
     return Scaffold(

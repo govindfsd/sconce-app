@@ -214,6 +214,41 @@ Map<String, dynamic> _$CameraSoundToJson(_CameraSound instance) =>
       'startedBy': instance.startedBy,
     };
 
+_BackupSettings _$BackupSettingsFromJson(Map<String, dynamic> json) =>
+    _BackupSettings(
+      enabled: json['enabled'] as bool? ?? false,
+      full: json['full'] as bool? ?? false,
+      clips: (json['clips'] as num?)?.toInt() ?? 0,
+      usedBytes: (json['usedBytes'] as num?)?.toInt() ?? 0,
+      limitBytes: (json['limitBytes'] as num?)?.toInt() ?? 1073741824,
+    );
+
+Map<String, dynamic> _$BackupSettingsToJson(_BackupSettings instance) =>
+    <String, dynamic>{
+      'enabled': instance.enabled,
+      'full': instance.full,
+      'clips': instance.clips,
+      'usedBytes': instance.usedBytes,
+      'limitBytes': instance.limitBytes,
+    };
+
+_CloudClip _$CloudClipFromJson(Map<String, dynamic> json) => _CloudClip(
+  id: json['id'] as String,
+  eventId: json['eventId'] as String,
+  keyId: json['keyId'] as String,
+  sizeBytes: (json['sizeBytes'] as num?)?.toInt() ?? 0,
+  startedAt: DateTime.parse(json['startedAt'] as String),
+);
+
+Map<String, dynamic> _$CloudClipToJson(_CloudClip instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'eventId': instance.eventId,
+      'keyId': instance.keyId,
+      'sizeBytes': instance.sizeBytes,
+      'startedAt': instance.startedAt.toIso8601String(),
+    };
+
 _AutoArm _$AutoArmFromJson(Map<String, dynamic> json) => _AutoArm(
   enabled: json['enabled'] as bool? ?? false,
   disarmOnArrival: json['disarmOnArrival'] as bool? ?? false,
@@ -563,6 +598,7 @@ _HubEvent _$HubEventFromJson(Map<String, dynamic> json) => _HubEvent(
       : DateTime.parse(json['endedAt'] as String),
   modeAtEvent: json['modeAtEvent'] as String? ?? 'home',
   alerted: json['alerted'] as bool? ?? false,
+  backedUp: json['backedUp'] as bool? ?? false,
   important: json['important'] as bool? ?? false,
   thumbnail: json['thumbnail'] as bool? ?? false,
   clip: json['clip'] == null
@@ -581,6 +617,7 @@ Map<String, dynamic> _$HubEventToJson(_HubEvent instance) => <String, dynamic>{
   'endedAt': instance.endedAt?.toIso8601String(),
   'modeAtEvent': instance.modeAtEvent,
   'alerted': instance.alerted,
+  'backedUp': instance.backedUp,
   'important': instance.important,
   'thumbnail': instance.thumbnail,
   'clip': instance.clip.toJson(),

@@ -134,6 +134,20 @@ abstract class CameraSound with _$CameraSound {
   factory CameraSound.fromJson(Map<String, dynamic> json) => _$CameraSoundFromJson(json);
 }
 
+/// Cloud backup of important clips (contract 5.6, 7.13).
+@freezed
+abstract class BackupSettings with _$BackupSettings {
+  const factory BackupSettings({@Default(false) bool enabled, @Default(false) bool full, @Default(0) int clips, @Default(0) int usedBytes, @Default(1073741824) int limitBytes}) =
+      _BackupSettings;
+  factory BackupSettings.fromJson(Map<String, dynamic> json) => _$BackupSettingsFromJson(json);
+}
+
+@freezed
+abstract class CloudClip with _$CloudClip {
+  const factory CloudClip({required String id, required String eventId, required String keyId, @Default(0) int sizeBytes, required DateTime startedAt}) = _CloudClip;
+  factory CloudClip.fromJson(Map<String, dynamic> json) => _$CloudClipFromJson(json);
+}
+
 /// Arming by location (contract 7.12).
 @freezed
 abstract class AutoArm with _$AutoArm {
@@ -352,6 +366,9 @@ abstract class HubEvent with _$HubEvent {
     DateTime? endedAt,
     @Default('home') String modeAtEvent,
     @Default(false) bool alerted,
+
+    /// An encrypted copy is in the cloud (Phase 3, contract 7.13).
+    @Default(false) bool backedUp,
     @Default(false) bool important,
     @Default(false) bool thumbnail,
     @Default(Clip()) Clip clip,

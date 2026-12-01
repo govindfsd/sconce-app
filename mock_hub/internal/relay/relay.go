@@ -40,6 +40,8 @@ type Config struct {
 	FCMCredentials string
 	// HubOfflineAfter is how long a hub may be disconnected before members are told.
 	HubOfflineAfter time.Duration
+	// R2*: Cloudflare R2 for clip backups. Without them backups go to the data folder.
+	R2Account, R2Bucket, R2KeyID, R2Secret string
 }
 
 // Relay is the mock relay.
@@ -47,6 +49,9 @@ type Relay struct {
 	cfg Config
 	mu  sync.Mutex
 	st  *state
+
+	store ObjectStore // clip backups (R2, or the stand-in)
+	local *localStore // set when the stand-in is used
 
 	signKey *ecdsa.PrivateKey
 	kid     string
@@ -64,11 +69,12 @@ type Relay struct {
 }
 
 type state struct {
-	Users      map[string]*User   `json:"users"`
-	Hubs       map[string]*HubRec `json:"hubs"`
-	Invites    map[string]*Invite `json:"invites"`
-	SignKeyPEM string             `json:"signKeyPem"`
-	Photos     map[string][]byte  `json:"photos"`
+	Users      map[string]*User        `json:"users"`
+	Hubs       map[string]*HubRec      `json:"hubs"`
+	Invites    map[string]*Invite      `json:"invites"`
+	SignKeyPEM string                  `json:"signKeyPem"`
+	Photos     map[string][]byte       `json:"photos"`
+	Backups    map[string][]*BackupRec `json:"backups"` // hub → encrypted clip backups
 }
 
 // User is an account.
@@ -178,6 +184,12 @@ func New(cfg Config) (*Relay, error) {
 	}
 	r.signKey = k
 	r.kid = jwkThumb(&k.PublicKey)
+	if cfg.R2Account != "" {
+		r.store = NewR2Store(cfg.R2Account, cfg.R2Bucket, cfg.R2KeyID, cfg.R2Secret)
+	} else {
+		r.local = &localStore{dir: cfg.DataDir + "/backups", base: strings.TrimRight(cfg.PublicURL, "/"), secret: []byte(r.st.SignKeyPEM)}
+		r.store = r.local
+	}
 	if cfg.FCMCredentials != "" {
 		f, err := newFCMSender(cfg.FCMCredentials)
 		if err != nil {
@@ -250,6 +262,10 @@ func (r *Relay) Handler() http.Handler {
 	m.HandleFunc("GET /v1/hubs/{hubId}/tunnel", h(r.auth(r.tunnel)))
 	m.HandleFunc("GET /v1/hubs/{hubId}/members", h(r.auth(r.listMembers)))
 	m.HandleFunc("PUT /v1/hubs/{hubId}/presence", h(r.auth(r.putPresence)))
+	m.HandleFunc("GET /v1/hubs/{hubId}/backups", h(r.auth(r.listBackups)))
+	m.HandleFunc("GET /v1/hubs/{hubId}/backups/{id}/download", h(r.auth(r.downloadBackup)))
+	m.HandleFunc("PUT /v1/store/{key...}", h(func(w http.ResponseWriter, req *http.Request) error { return r.serveStore(w, req) }))
+	m.HandleFunc("GET /v1/store/{key...}", h(func(w http.ResponseWriter, req *http.Request) error { return r.serveStore(w, req) }))
 	m.HandleFunc("PATCH /v1/hubs/{hubId}/members/{uid}", h(r.auth(r.patchMember)))
 	m.HandleFunc("DELETE /v1/hubs/{hubId}/members/{uid}", h(r.auth(r.deleteMember)))
 	m.HandleFunc("POST /v1/hubs/{hubId}/invites", h(r.auth(r.createInvite)))

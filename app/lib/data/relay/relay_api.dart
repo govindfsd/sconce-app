@@ -91,6 +91,24 @@ class RelayApi {
       _call('POST', '/me/devices', body: {'deviceId': deviceId, 'fcmToken': fcmToken, 'platform': platform, 'appVersion': appVersion});
   Future<void> removeDevice(String deviceId) => _call('DELETE', '/me/devices/$deviceId');
 
+  /// Encrypted clip backups (contract 5.6). Works without the hub.
+  Future<List<CloudClip>> backups(String hubId) async =>
+      ((_map(await _call('GET', '/hubs/$hubId/backups'))['items'] as List?) ?? const []).map((j) => CloudClip.fromJson(j as Map<String, dynamic>)).toList();
+
+  /// Downloads one backup: still sealed with the home key (the caller opens it).
+  Future<List<int>> downloadBackup(String hubId, String id) async {
+    final url = Uri.parse(_map(await _call('GET', '/hubs/$hubId/backups/$id/download'))['url'] as String);
+    final c = HttpClient();
+    try {
+      final res = await (await c.getUrl(url).timeout(const Duration(seconds: 15))).close();
+      final b = await res.fold<List<int>>(<int>[], (a, x) => a..addAll(x));
+      if (res.statusCode != 200) throw ApiError(ApiError.badResponse, status: res.statusCode);
+      return b;
+    } finally {
+      c.close(force: true);
+    }
+  }
+
   /// Arming by location (contract 7.12): only "home", "away" or "off", never the location.
   Future<void> setPresence(String hubId, {required String deviceId, required String state}) =>
       _call('PUT', '/hubs/$hubId/presence', body: {'deviceId': deviceId, 'state': state});

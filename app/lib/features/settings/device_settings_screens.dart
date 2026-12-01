@@ -220,6 +220,14 @@ class _HubSettingsScreenState extends ConsumerState<HubSettingsScreen> {
           onTap: () => context.push('/settings/updates/${widget.hubId}'),
         ),
         ListTile(
+          key: const Key('hub-backup'),
+          leading: const Icon(Icons.cloud_outlined),
+          title: Text(l.backupTitle),
+          subtitle: Text(l.backupTileHint),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/settings/backup/${widget.hubId}'),
+        ),
+        ListTile(
           key: const Key('hub-auto-arm'),
           leading: const Icon(Icons.location_on_outlined),
           title: Text(l.autoTitle),
