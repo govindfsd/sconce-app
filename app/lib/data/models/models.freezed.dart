@@ -3295,6 +3295,564 @@ as String?,
 
 
 /// @nodoc
+mixin _$SmsNumber {
+
+ String get name; String get phone;
+/// Create a copy of SmsNumber
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SmsNumberCopyWith<SmsNumber> get copyWith => _$SmsNumberCopyWithImpl<SmsNumber>(this as SmsNumber, _$identity);
+
+  /// Serializes this SmsNumber to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as SmsNumber;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SmsNumber&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.phone, _this.phone) || other.phone == _this.phone));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as SmsNumber;
+  return Object.hash(runtimeType,_this.name,_this.phone);
+}
+
+@override
+String toString() {
+  final _this = this as SmsNumber;
+  return 'SmsNumber(name: ${_this.name}, phone: ${_this.phone})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SmsNumberCopyWith<$Res>  {
+  factory $SmsNumberCopyWith(SmsNumber value, $Res Function(SmsNumber) _then) = _$SmsNumberCopyWithImpl;
+@useResult
+$Res call({
+ String name, String phone
+});
+
+
+
+
+}
+/// @nodoc
+class _$SmsNumberCopyWithImpl<$Res>
+    implements $SmsNumberCopyWith<$Res> {
+  _$SmsNumberCopyWithImpl(this._self, this._then);
+
+  final SmsNumber _self;
+  final $Res Function(SmsNumber) _then;
+
+/// Create a copy of SmsNumber
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? phone = null,}) {
+  return _then(SmsNumber(
+name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [SmsNumber].
+extension SmsNumberPatterns on SmsNumber {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SmsNumber value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _SmsNumber() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SmsNumber value)  $default,){
+final _that = this;
+switch (_that) {
+case _SmsNumber():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SmsNumber value)?  $default,){
+final _that = this;
+switch (_that) {
+case _SmsNumber() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String phone)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _SmsNumber() when $default != null:
+return $default(_that.name,_that.phone);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String phone)  $default,) {final _that = this;
+switch (_that) {
+case _SmsNumber():
+return $default(_that.name,_that.phone);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String phone)?  $default,) {final _that = this;
+switch (_that) {
+case _SmsNumber() when $default != null:
+return $default(_that.name,_that.phone);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _SmsNumber implements SmsNumber {
+  const _SmsNumber({this.name = '', required this.phone});
+  factory _SmsNumber.fromJson(Map<String, dynamic> json) => _$SmsNumberFromJson(json);
+
+@override@JsonKey() final  String name;
+@override final  String phone;
+
+/// Create a copy of SmsNumber
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SmsNumberCopyWith<_SmsNumber> get copyWith => __$SmsNumberCopyWithImpl<_SmsNumber>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SmsNumberToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SmsNumber&&(identical(other.name, name) || other.name == name)&&(identical(other.phone, phone) || other.phone == phone));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,name,phone);
+}
+
+@override
+String toString() {
+    return 'SmsNumber(name: $name, phone: $phone)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SmsNumberCopyWith<$Res> implements $SmsNumberCopyWith<$Res> {
+  factory _$SmsNumberCopyWith(_SmsNumber value, $Res Function(_SmsNumber) _then) = __$SmsNumberCopyWithImpl;
+@override @useResult
+$Res call({
+ String name, String phone
+});
+
+
+
+
+}
+/// @nodoc
+class __$SmsNumberCopyWithImpl<$Res>
+    implements _$SmsNumberCopyWith<$Res> {
+  __$SmsNumberCopyWithImpl(this._self, this._then);
+
+  final _SmsNumber _self;
+  final $Res Function(_SmsNumber) _then;
+
+/// Create a copy of SmsNumber
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? phone = null,}) {
+  return _then(_SmsNumber(
+name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$SmsSettings {
+
+ bool get enabled; List<SmsNumber> get numbers; int get dailyCap; int get sentToday;
+/// Create a copy of SmsSettings
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SmsSettingsCopyWith<SmsSettings> get copyWith => _$SmsSettingsCopyWithImpl<SmsSettings>(this as SmsSettings, _$identity);
+
+  /// Serializes this SmsSettings to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as SmsSettings;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SmsSettings&&(identical(other.enabled, _this.enabled) || other.enabled == _this.enabled)&&const DeepCollectionEquality().equals(other.numbers, _this.numbers)&&(identical(other.dailyCap, _this.dailyCap) || other.dailyCap == _this.dailyCap)&&(identical(other.sentToday, _this.sentToday) || other.sentToday == _this.sentToday));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as SmsSettings;
+  return Object.hash(runtimeType,_this.enabled,const DeepCollectionEquality().hash(_this.numbers),_this.dailyCap,_this.sentToday);
+}
+
+@override
+String toString() {
+  final _this = this as SmsSettings;
+  return 'SmsSettings(enabled: ${_this.enabled}, numbers: ${_this.numbers}, dailyCap: ${_this.dailyCap}, sentToday: ${_this.sentToday})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SmsSettingsCopyWith<$Res>  {
+  factory $SmsSettingsCopyWith(SmsSettings value, $Res Function(SmsSettings) _then) = _$SmsSettingsCopyWithImpl;
+@useResult
+$Res call({
+ bool enabled, List<SmsNumber> numbers, int dailyCap, int sentToday
+});
+
+
+
+
+}
+/// @nodoc
+class _$SmsSettingsCopyWithImpl<$Res>
+    implements $SmsSettingsCopyWith<$Res> {
+  _$SmsSettingsCopyWithImpl(this._self, this._then);
+
+  final SmsSettings _self;
+  final $Res Function(SmsSettings) _then;
+
+/// Create a copy of SmsSettings
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? enabled = null,Object? numbers = null,Object? dailyCap = null,Object? sentToday = null,}) {
+  return _then(SmsSettings(
+enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
+as bool,numbers: null == numbers ? _self.numbers : numbers // ignore: cast_nullable_to_non_nullable
+as List<SmsNumber>,dailyCap: null == dailyCap ? _self.dailyCap : dailyCap // ignore: cast_nullable_to_non_nullable
+as int,sentToday: null == sentToday ? _self.sentToday : sentToday // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [SmsSettings].
+extension SmsSettingsPatterns on SmsSettings {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SmsSettings value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _SmsSettings() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SmsSettings value)  $default,){
+final _that = this;
+switch (_that) {
+case _SmsSettings():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SmsSettings value)?  $default,){
+final _that = this;
+switch (_that) {
+case _SmsSettings() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool enabled,  List<SmsNumber> numbers,  int dailyCap,  int sentToday)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _SmsSettings() when $default != null:
+return $default(_that.enabled,_that.numbers,_that.dailyCap,_that.sentToday);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool enabled,  List<SmsNumber> numbers,  int dailyCap,  int sentToday)  $default,) {final _that = this;
+switch (_that) {
+case _SmsSettings():
+return $default(_that.enabled,_that.numbers,_that.dailyCap,_that.sentToday);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool enabled,  List<SmsNumber> numbers,  int dailyCap,  int sentToday)?  $default,) {final _that = this;
+switch (_that) {
+case _SmsSettings() when $default != null:
+return $default(_that.enabled,_that.numbers,_that.dailyCap,_that.sentToday);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _SmsSettings implements SmsSettings {
+  const _SmsSettings({this.enabled = false,  List<SmsNumber> numbers = const <SmsNumber>[], this.dailyCap = 10, this.sentToday = 0}): _numbers = numbers;
+  factory _SmsSettings.fromJson(Map<String, dynamic> json) => _$SmsSettingsFromJson(json);
+
+@override@JsonKey() final  bool enabled;
+ final  List<SmsNumber> _numbers;
+@override@JsonKey() List<SmsNumber> get numbers {
+  if (_numbers is EqualUnmodifiableListView) return _numbers;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_numbers);
+}
+
+@override@JsonKey() final  int dailyCap;
+@override@JsonKey() final  int sentToday;
+
+/// Create a copy of SmsSettings
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SmsSettingsCopyWith<_SmsSettings> get copyWith => __$SmsSettingsCopyWithImpl<_SmsSettings>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SmsSettingsToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SmsSettings&&(identical(other.enabled, enabled) || other.enabled == enabled)&&const DeepCollectionEquality().equals(other.numbers, _numbers)&&(identical(other.dailyCap, dailyCap) || other.dailyCap == dailyCap)&&(identical(other.sentToday, sentToday) || other.sentToday == sentToday));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,enabled,const DeepCollectionEquality().hash(_numbers),dailyCap,sentToday);
+}
+
+@override
+String toString() {
+    return 'SmsSettings(enabled: $enabled, numbers: $numbers, dailyCap: $dailyCap, sentToday: $sentToday)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SmsSettingsCopyWith<$Res> implements $SmsSettingsCopyWith<$Res> {
+  factory _$SmsSettingsCopyWith(_SmsSettings value, $Res Function(_SmsSettings) _then) = __$SmsSettingsCopyWithImpl;
+@override @useResult
+$Res call({
+ bool enabled, List<SmsNumber> numbers, int dailyCap, int sentToday
+});
+
+
+
+
+}
+/// @nodoc
+class __$SmsSettingsCopyWithImpl<$Res>
+    implements _$SmsSettingsCopyWith<$Res> {
+  __$SmsSettingsCopyWithImpl(this._self, this._then);
+
+  final _SmsSettings _self;
+  final $Res Function(_SmsSettings) _then;
+
+/// Create a copy of SmsSettings
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? enabled = null,Object? numbers = null,Object? dailyCap = null,Object? sentToday = null,}) {
+  return _then(_SmsSettings(
+enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
+as bool,numbers: null == numbers ? _self._numbers : numbers // ignore: cast_nullable_to_non_nullable
+as List<SmsNumber>,dailyCap: null == dailyCap ? _self.dailyCap : dailyCap // ignore: cast_nullable_to_non_nullable
+as int,sentToday: null == sentToday ? _self.sentToday : sentToday // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$FirmwareVersion {
 
  String get version; String get notes; int get sizeBytes;

@@ -23,6 +23,7 @@ func (h *Hub) Handler() http.Handler {
 	h.audioRoutes(m)
 	h.simRoutes(m)
 	h.updateRoutes(m)
+	h.smsRoutes(m)
 	viewer, admin := api.RoleViewer, api.RoleAdmin
 	m.HandleFunc("GET /api/v1/hub", h.auth(viewer, h.getHub))
 	m.HandleFunc("PATCH /api/v1/hub", h.auth(admin, h.patchHub))

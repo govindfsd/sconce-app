@@ -3993,6 +3993,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The owner or an admin can start updates.'**
   String get updAdminOnly;
+
+  /// No description provided for @smsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Text messages'**
+  String get smsTitle;
+
+  /// No description provided for @smsTileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When the hub cannot reach the internet'**
+  String get smsTileHint;
+
+  /// No description provided for @smsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'If the hub loses the internet but its SIM still has signal, it texts these numbers instead of sending notifications.'**
+  String get smsIntro;
+
+  /// No description provided for @smsEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Text me when notifications cannot get through'**
+  String get smsEnabled;
+
+  /// No description provided for @smsCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Texts are charged to the hub\'s SIM plan. To keep that small, the hub sends at most {cap} a day and the same kind of alert at most once an hour.'**
+  String smsCost(int cap);
+
+  /// No description provided for @smsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Texts are not encrypted, so they say only what happened, which camera and when.'**
+  String get smsPrivacy;
+
+  /// No description provided for @smsNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers'**
+  String get smsNumbers;
+
+  /// No description provided for @smsAddMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add my number ({phone})'**
+  String smsAddMine(String phone);
+
+  /// No description provided for @smsAddEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name} ({phone})'**
+  String smsAddEmergency(String name, String phone);
+
+  /// No description provided for @smsAddOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another number'**
+  String get smsAddOther;
+
+  /// No description provided for @smsMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 3 numbers.'**
+  String get smsMax;
+
+  /// No description provided for @smsNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get smsNameLabel;
+
+  /// No description provided for @smsPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get smsPhoneLabel;
+
+  /// No description provided for @smsBadPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 10-digit mobile number.'**
+  String get smsBadPhone;
+
+  /// No description provided for @smsTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test text'**
+  String get smsTest;
+
+  /// No description provided for @smsTestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Test sent to {count, plural, =1{1 number} other{{count} numbers}}'**
+  String smsTestSent(int count);
+
+  /// No description provided for @smsSentToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{sent} of {cap} texts sent today'**
+  String smsSentToday(int sent, int cap);
+
+  /// No description provided for @smsOwnerOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner can change text messages.'**
+  String get smsOwnerOnly;
+
+  /// No description provided for @errSmsLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The hub already sent its 10 texts today. Try again tomorrow.'**
+  String get errSmsLimit;
+
+  /// No description provided for @errNoSimSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'The hub\'s SIM has no signal right now.'**
+  String get errNoSimSignal;
 }
 
 class _AppLocalizationsDelegate

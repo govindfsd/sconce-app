@@ -25,6 +25,10 @@ String errorMessage(AppLocalizations l, Object error) {
       'UNAUTHENTICATED' || 'TOKEN_EXPIRED' => l.errorSignedOut,
       'FORBIDDEN' => l.errorForbidden,
       'RATE_LIMITED' => l.errorRateLimited,
+      'SMS_LIMIT' => l.errSmsLimit,
+      'NO_SIM_SIGNAL' => l.errNoSimSignal,
+      'CAMERA_PRIVATE' => l.privacyLiveOff,
+      'TALK_BUSY' => l.soundTalkBusy,
       _ => l.errorGeneric,
     };
   }

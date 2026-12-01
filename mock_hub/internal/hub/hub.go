@@ -117,6 +117,8 @@ type hubState struct {
 	KnownPhones   map[string][]string              `json:"knownPhones"` // member → session IDs seen
 	SIMSettings   api.SIMSettings                  `json:"simSettings"`
 	HubFirmware   string                           `json:"hubFirmware,omitempty"` // after an update
+	SMS           api.SMSSettings                  `json:"sms"`
+	SMSLog        []api.SMSRecord                  `json:"smsLog"`
 }
 
 type wifiConfig struct {

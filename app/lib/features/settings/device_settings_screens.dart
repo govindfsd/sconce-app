@@ -219,6 +219,15 @@ class _HubSettingsScreenState extends ConsumerState<HubSettingsScreen> {
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push('/settings/updates/${widget.hubId}'),
         ),
+        if (admin)
+          ListTile(
+            key: const Key('hub-sms'),
+            leading: const Icon(Icons.sms_outlined),
+            title: Text(l.smsTitle),
+            subtitle: Text(l.smsTileHint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/settings/sms/${widget.hubId}'),
+          ),
         ListTile(
           key: const Key('hub-messages'),
           leading: const Icon(Icons.record_voice_over_outlined),

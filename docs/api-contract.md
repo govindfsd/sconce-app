@@ -80,6 +80,8 @@ Every non-2xx response:
 | 409 | `CAMERA_PRIVATE` | the camera is turned off for privacy (live, snapshot, record, sound) |
 | 409 | `TALK_BUSY` | someone else is talking through this camera |
 | 409 | `UPDATE_RUNNING` | a firmware update is already running |
+| 429 | `SMS_LIMIT` | the hub already sent its 10 texts today |
+| 503 | `NO_SIM_SIGNAL` | the hub's SIM has no signal |
 | 409 | `MESSAGE_LIMIT` | the hub already keeps 6 recorded messages |
 | 429 | `RATE_LIMITED` | wait `retryAfterS` |
 | 501 | `UNSUPPORTED` | hub lacks this feature |
@@ -706,7 +708,7 @@ request from a session ID the hub has not seen for that member). Entries name th
 | `member_joined`, `member_role` | | `role` |
 | `member_left` | | |
 | `new_phone` | | |
-| `sim_settings_changed`, `update_started` | | |
+| `sim_settings_changed`, `update_started`, `sms_changed`, `sms_test` | | |
 
 The app treats unknown kinds as "Something changed" so the hub can add kinds later.
 
@@ -755,6 +757,23 @@ with an update) → `202` updates. `409 UPDATE_RUNNING` while one runs; `503 CAM
 a chosen camera is offline. Progress arrives as `update.progress {updates}`. While the hub
 restarts the app loses it for a minute; it reconnects on its own and reads `GET /updates`.
 The app tells people not to unplug anything until it says done.
+
+### 7.11 SMS fallback
+
+When an alert cannot go out as a push (no internet, relay unreachable) but the hub's SIM has
+signal, the hub texts the numbers the owner chose, from its own SIM. Texts cost money on the
+hub's SIM plan, so they are capped: **at most 10 a day per hub, and one per event type per
+hour**. An SMS is not encrypted, so it says only the home's name, what, which camera and when
+(`Sconce Home: movement at Front door, 9:04 PM. Open the app when you can.`), never a link.
+Only alerts that some member would have received (§9) are texted.
+
+| method | path | role | notes |
+|---|---|---|---|
+| GET | `/sms` | admin | `{"enabled": true, "numbers": [{"name": "Priya", "phone": "+919876543210"}], "dailyCap": 10, "sentToday": 2}` |
+| PUT | `/sms` | owner | `{enabled, numbers}`; at most 3 numbers, E.164 |
+| POST | `/sms/test` | owner | texts every number now (counts toward the cap) → `202 {"sent": 2, "sms": {…}}`. `503 NO_SIM_SIGNAL`, `429 SMS_LIMIT` |
+
+The app offers the owner's phone and emergency contact from their profile (§5.1) as numbers.
 
 ### 7.7 Real-time channel
 
@@ -883,7 +902,7 @@ otherwise                                             → yes
   reason `privacy`. Activity zones in the alert settings (`zones`). Sound (§7.6a): live
   `audio`, talk turn, siren, recorded messages, camera `sound` and `talking`. Activity log
   (§7.8). SIM data meter (§7.9) and the `sim_data_high` event and notification type.
-  Firmware updates (§7.10).
+  Firmware updates (§7.10). SMS fallback (§7.11).
 * v1 draft 4 – `notifyHubOffline` in `/me/hubs`, so each member sees their own choice.
 * v1 draft 3 – Bluetooth frame format after `auth` and its key test vector.
 * v1 draft 2 – `subscribed` message and `since: 0` meaning; default mode after claim; tunnel

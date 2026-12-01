@@ -131,6 +131,24 @@ abstract class CameraSound with _$CameraSound {
   factory CameraSound.fromJson(Map<String, dynamic> json) => _$CameraSoundFromJson(json);
 }
 
+/// SMS fallback (contract 7.11).
+@freezed
+abstract class SmsNumber with _$SmsNumber {
+  const factory SmsNumber({@Default('') String name, required String phone}) = _SmsNumber;
+  factory SmsNumber.fromJson(Map<String, dynamic> json) => _$SmsNumberFromJson(json);
+}
+
+@freezed
+abstract class SmsSettings with _$SmsSettings {
+  const factory SmsSettings({
+    @Default(false) bool enabled,
+    @Default(<SmsNumber>[]) List<SmsNumber> numbers,
+    @Default(10) int dailyCap,
+    @Default(0) int sentToday,
+  }) = _SmsSettings;
+  factory SmsSettings.fromJson(Map<String, dynamic> json) => _$SmsSettingsFromJson(json);
+}
+
 /// Firmware updates (contract 7.10).
 @freezed
 abstract class FirmwareVersion with _$FirmwareVersion {

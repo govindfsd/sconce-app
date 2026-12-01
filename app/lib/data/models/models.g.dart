@@ -210,6 +210,33 @@ Map<String, dynamic> _$CameraSoundToJson(_CameraSound instance) =>
       'startedBy': instance.startedBy,
     };
 
+_SmsNumber _$SmsNumberFromJson(Map<String, dynamic> json) => _SmsNumber(
+  name: json['name'] as String? ?? '',
+  phone: json['phone'] as String,
+);
+
+Map<String, dynamic> _$SmsNumberToJson(_SmsNumber instance) =>
+    <String, dynamic>{'name': instance.name, 'phone': instance.phone};
+
+_SmsSettings _$SmsSettingsFromJson(Map<String, dynamic> json) => _SmsSettings(
+  enabled: json['enabled'] as bool? ?? false,
+  numbers:
+      (json['numbers'] as List<dynamic>?)
+          ?.map((e) => SmsNumber.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <SmsNumber>[],
+  dailyCap: (json['dailyCap'] as num?)?.toInt() ?? 10,
+  sentToday: (json['sentToday'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$SmsSettingsToJson(_SmsSettings instance) =>
+    <String, dynamic>{
+      'enabled': instance.enabled,
+      'numbers': instance.numbers.map((e) => e.toJson()).toList(),
+      'dailyCap': instance.dailyCap,
+      'sentToday': instance.sentToday,
+    };
+
 _FirmwareVersion _$FirmwareVersionFromJson(Map<String, dynamic> json) =>
     _FirmwareVersion(
       version: json['version'] as String,

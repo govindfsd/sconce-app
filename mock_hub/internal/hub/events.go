@@ -158,6 +158,10 @@ func (h *Hub) createEventLocked(typ string, cam *camRec, seconds int) *api.Event
 	if len(recipients) > 0 && h.link != nil && len(h.st.HomeKeys) > 0 {
 		e.Alerted = h.link.send(h.notifyMessageLocked(e, cam, thumb, recipients))
 	}
+	// No way to push (no internet): text instead, if the owner set that up (section 7.11).
+	if len(recipients) > 0 && !e.Alerted && (h.sim.internetPath == "none" || !h.sim.relayConnected) {
+		h.smsForEventLocked(e, cam)
+	}
 	h.st.Events = append(h.st.Events, e)
 	if len(h.st.Events) > maxEvents {
 		for _, old := range h.st.Events[:len(h.st.Events)-maxEvents] {

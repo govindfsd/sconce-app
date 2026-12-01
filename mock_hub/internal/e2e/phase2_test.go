@@ -309,3 +309,51 @@ func TestFirmwareUpdate(t *testing.T) {
 		t.Fatalf("hub firmware %s", h.Firmware)
 	}
 }
+
+// SMS fallback: numbers validated, test text, alerts texted only when they cannot be pushed,
+// one per type per hour, 10 a day.
+func TestSMSFallback(t *testing.T) {
+	e, tok, camID := setupClaimed(t)
+	local := e.localClient()
+	if r := do(t, local, "PUT", e.localURL("/api/v1/sms"), tok, map[string]any{"enabled": true, "numbers": []map[string]string{{"name": "Me", "phone": "98765"}}}); r.status != 400 {
+		t.Fatalf("bad number accepted: %d", r.status)
+	}
+	nums := []map[string]string{{"name": "Priya", "phone": "+919876543210"}, {"name": "Arun (emergency)", "phone": "+919812345678"}}
+	must(t, do(t, local, "PUT", e.localURL("/api/v1/sms"), tok, map[string]any{"enabled": true, "numbers": nums}), 200)
+	var test struct {
+		Sent int
+		SMS  api.SMSSettings
+	}
+	must(t, do(t, local, "POST", e.localURL("/api/v1/sms/test"), tok, nil), 202).json(t, &test)
+	if test.Sent != 2 || test.SMS.SentToday != 2 || test.SMS.DailyCap != 10 {
+		t.Fatalf("test: %+v", test)
+	}
+	outbox := func() []api.SMSRecord {
+		var d hub.DebugInfo
+		must(t, do(t, http.DefaultClient, "GET", e.debug.URL+"/debug/state", "", nil), 200).json(t, &d)
+		return d.SMSOutbox
+	}
+	motion := func() {
+		must(t, do(t, http.DefaultClient, "POST", e.debug.URL+"/debug/events", "", map[string]any{"type": "motion", "cameraId": camID}), 201)
+	}
+	motion() // internet up: pushed, no text
+	if n := len(outbox()); n != 2 {
+		t.Fatalf("texted while online: %d", n)
+	}
+	must(t, do(t, http.DefaultClient, "POST", e.debug.URL+"/debug/hub", "", map[string]any{"internetPath": "none"}), 200)
+	waitFor(t, "relay link down", func() bool {
+		var d hub.DebugInfo
+		do(t, http.DefaultClient, "GET", e.debug.URL+"/debug/state", "", nil).json(t, &d)
+		return !d.RelayConnected
+	})
+	before := len(outbox())
+	motion()
+	box := outbox()
+	if len(box) != before+2 || !strings.Contains(box[len(box)-1].Text, "movement at Gate") {
+		t.Fatalf("no alert text: %+v", box[before:])
+	}
+	motion() // same type within the hour: not texted again
+	if len(outbox()) != before+2 {
+		t.Fatal("texted the same alert type twice in an hour")
+	}
+}

@@ -212,6 +212,12 @@ class HubClient {
         if (audio) 'audio': true,
       })));
 
+  // ---- SMS fallback (7.11) ----
+  Future<SmsSettings> sms() async => SmsSettings.fromJson(_m(await call('GET', '/sms')));
+  Future<SmsSettings> setSms({required bool enabled, required List<SmsNumber> numbers}) async =>
+      SmsSettings.fromJson(_m(await call('PUT', '/sms', body: {'enabled': enabled, 'numbers': [for (final n in numbers) n.toJson()]})));
+  Future<int> testSms() async => (_m(await call('POST', '/sms/test'))['sent'] as num).toInt();
+
   // ---- firmware updates (7.10) ----
   Future<Updates> updates() async => Updates.fromJson(_m(await call('GET', '/updates')));
   Future<Updates> installUpdates([List<String> targets = const []]) async =>

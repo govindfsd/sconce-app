@@ -42,20 +42,21 @@ func (h *Hub) DebugHandler() http.Handler {
 
 // DebugInfo is what GET /debug/state returns.
 type DebugInfo struct {
-	HubID          string         `json:"hubId"`
-	QR             string         `json:"qr"`
-	ClaimCode      string         `json:"claimCode"`
-	SoftAPSSID     string         `json:"softApSsid"`
-	SoftAPPassword string         `json:"softApPassword"`
-	CertSHA256     string         `json:"certSha256"`
-	Claimed        bool           `json:"claimed"`
-	Owner          string         `json:"owner"`
-	Members        []api.Member   `json:"members"`
-	WiFi           string         `json:"wifi"`
-	RelayConnected bool           `json:"relayConnected"`
-	LiveSessions   int            `json:"liveSessions"`
-	FactoryCameras []debugFactory `json:"factoryCameras"`
-	Hub            api.Hub        `json:"hub"`
+	HubID          string          `json:"hubId"`
+	QR             string          `json:"qr"`
+	ClaimCode      string          `json:"claimCode"`
+	SoftAPSSID     string          `json:"softApSsid"`
+	SoftAPPassword string          `json:"softApPassword"`
+	CertSHA256     string          `json:"certSha256"`
+	Claimed        bool            `json:"claimed"`
+	Owner          string          `json:"owner"`
+	Members        []api.Member    `json:"members"`
+	WiFi           string          `json:"wifi"`
+	RelayConnected bool            `json:"relayConnected"`
+	LiveSessions   int             `json:"liveSessions"`
+	FactoryCameras []debugFactory  `json:"factoryCameras"`
+	SMSOutbox      []api.SMSRecord `json:"smsOutbox"`
+	Hub            api.Hub         `json:"hub"`
 }
 
 type debugFactory struct {
@@ -74,6 +75,7 @@ func (h *Hub) debugInfo() DebugInfo {
 	if h.st.WiFi != nil {
 		d.WiFi = h.st.WiFi.SSID
 	}
+	d.SMSOutbox = h.st.SMSLog
 	for _, f := range h.factory {
 		_, err := h.camLocked(f.ID)
 		d.FactoryCameras = append(d.FactoryCameras, debugFactory{FactoryCamera: f, QR: f.QR(), Adopted: err == nil})

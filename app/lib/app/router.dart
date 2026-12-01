@@ -10,6 +10,7 @@ import '../features/alerts/zones_screen.dart';
 import '../features/settings/activity_screen.dart';
 import '../features/settings/messages_screen.dart';
 import '../features/settings/sim_usage_screen.dart';
+import '../features/settings/sms_screen.dart';
 import '../features/settings/updates_screen.dart';
 import '../features/events/event_detail_screen.dart';
 import '../features/events/events_screen.dart';
@@ -101,6 +102,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/settings/camera/:hubId/:cameraId/zones',
         builder: (_, st) => ZonesScreen(hubId: st.pathParameters['hubId']!, cameraId: st.pathParameters['cameraId']!),
       ),
+      GoRoute(path: '/settings/sms/:hubId', builder: (_, st) => SmsScreen(hubId: st.pathParameters['hubId']!)),
       GoRoute(path: '/settings/updates/:hubId', builder: (_, st) => UpdatesScreen(hubId: st.pathParameters['hubId']!)),
       GoRoute(path: '/settings/sim/:hubId', builder: (_, st) => SimUsageScreen(hubId: st.pathParameters['hubId']!)),
       GoRoute(path: '/settings/activity/:hubId', builder: (_, st) => ActivityScreen(hubId: st.pathParameters['hubId']!)),

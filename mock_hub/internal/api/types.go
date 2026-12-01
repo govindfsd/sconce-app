@@ -260,6 +260,26 @@ type Sound struct {
 	StartedBy string    `json:"startedBy"`
 }
 
+// SMS fallback (section 7.11).
+type SMSNumber struct {
+	Name  string `json:"name"`
+	Phone string `json:"phone"`
+}
+
+type SMSSettings struct {
+	Enabled   bool        `json:"enabled"`
+	Numbers   []SMSNumber `json:"numbers"`
+	DailyCap  int         `json:"dailyCap"`
+	SentToday int         `json:"sentToday"`
+}
+
+type SMSRecord struct {
+	At   time.Time `json:"at"`
+	Kind string    `json:"kind"`
+	To   string    `json:"to"`
+	Text string    `json:"text"`
+}
+
 // FirmwareVersion is an update that can be installed (section 7.10).
 type FirmwareVersion struct {
 	Version   string `json:"version"`

@@ -136,6 +136,21 @@ class SettingsHubClient extends HubClient {
     return (items: [ActivityEntry(id: 'a4', at: now.subtract(const Duration(days: 3)), kind: 'new_phone', uid: 'u-amma')], nextBefore: null);
   }
 
+  SmsSettings smsValue = const SmsSettings();
+  @override
+  Future<SmsSettings> sms() async => smsValue;
+  @override
+  Future<SmsSettings> setSms({required bool enabled, required List<SmsNumber> numbers}) async {
+    calls.add('sms:$enabled:${numbers.map((n) => n.phone).join(',')}');
+    return smsValue = smsValue.copyWith(enabled: enabled, numbers: numbers);
+  }
+
+  @override
+  Future<int> testSms() async {
+    smsValue = smsValue.copyWith(sentToday: smsValue.sentToday + smsValue.numbers.length);
+    return smsValue.numbers.length;
+  }
+
   static const _avail = FirmwareVersion(version: '0.2.0', notes: 'Faster live view.');
   Updates upd = const Updates(targets: [
     UpdateTarget(target: 'hub', current: '0.1.0', available: _avail),
@@ -349,6 +364,32 @@ void main() {
     await settleUntil(tester, find.text('Front door is turned off'));
     await tapAndSettle(tester, find.byKey(const Key('privacy-turn-on')));
     expect(hub.calls, contains('privacy:false'));
+  });
+
+  testWidgets('SMS: cost and privacy said plainly; add a number, turn on, send a test', (tester) async {
+    final (_, hub) = await openSettings(tester);
+    await open(tester, 'settings-hub');
+    await settleUntil(tester, find.byKey(const Key('hub-sms')));
+    await open(tester, 'hub-sms');
+    await settleUntil(tester, find.byKey(const Key('sms-enabled')));
+    expect(find.textContaining('at most 10 a day'), findsOneWidget);
+    expect(find.textContaining('not encrypted'), findsOneWidget);
+
+    await tapAndSettle(tester, find.byKey(const Key('sms-add-other')));
+    await tester.enterText(find.byKey(const Key('sms-name')), 'Arun');
+    await tester.enterText(find.byKey(const Key('sms-phone')), '123');
+    await tapAndSettle(tester, find.byKey(const Key('sms-add-save')));
+    expect(find.text('Enter a 10-digit mobile number.'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('sms-phone')), '98123 45678');
+    await tapAndSettle(tester, find.byKey(const Key('sms-add-save')));
+    await settleUntil(tester, find.byKey(const Key('sms-number-+919812345678')));
+    expect(hub.calls, contains('sms:false:+919812345678'));
+
+    await tapAndSettle(tester, find.byKey(const Key('sms-enabled')));
+    await settleUntil(tester, find.byKey(const Key('sms-test')));
+    expect(hub.calls, contains('sms:true:+919812345678'));
+    await tapAndSettle(tester, find.byKey(const Key('sms-test')));
+    await settleUntil(tester, find.text('1 of 10 texts sent today'));
   });
 
   testWidgets('updates: what is new, confirm, do-not-unplug while running, done', (tester) async {

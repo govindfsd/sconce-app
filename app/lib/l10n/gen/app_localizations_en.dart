@@ -2244,4 +2244,83 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updAdminOnly => 'The owner or an admin can start updates.';
+
+  @override
+  String get smsTitle => 'Text messages';
+
+  @override
+  String get smsTileHint => 'When the hub cannot reach the internet';
+
+  @override
+  String get smsIntro =>
+      'If the hub loses the internet but its SIM still has signal, it texts these numbers instead of sending notifications.';
+
+  @override
+  String get smsEnabled => 'Text me when notifications cannot get through';
+
+  @override
+  String smsCost(int cap) {
+    return 'Texts are charged to the hub\'s SIM plan. To keep that small, the hub sends at most $cap a day and the same kind of alert at most once an hour.';
+  }
+
+  @override
+  String get smsPrivacy =>
+      'Texts are not encrypted, so they say only what happened, which camera and when.';
+
+  @override
+  String get smsNumbers => 'Numbers';
+
+  @override
+  String smsAddMine(String phone) {
+    return 'Add my number ($phone)';
+  }
+
+  @override
+  String smsAddEmergency(String name, String phone) {
+    return 'Add $name ($phone)';
+  }
+
+  @override
+  String get smsAddOther => 'Add another number';
+
+  @override
+  String get smsMax => 'Up to 3 numbers.';
+
+  @override
+  String get smsNameLabel => 'Name';
+
+  @override
+  String get smsPhoneLabel => 'Mobile number';
+
+  @override
+  String get smsBadPhone => 'Enter a 10-digit mobile number.';
+
+  @override
+  String get smsTest => 'Send a test text';
+
+  @override
+  String smsTestSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count numbers',
+      one: '1 number',
+    );
+    return 'Test sent to $_temp0';
+  }
+
+  @override
+  String smsSentToday(int sent, int cap) {
+    return '$sent of $cap texts sent today';
+  }
+
+  @override
+  String get smsOwnerOnly => 'Only the owner can change text messages.';
+
+  @override
+  String get errSmsLimit =>
+      'The hub already sent its 10 texts today. Try again tomorrow.';
+
+  @override
+  String get errNoSimSignal => 'The hub\'s SIM has no signal right now.';
 }
