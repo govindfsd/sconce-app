@@ -2637,7 +2637,8 @@ as String,
 mixin _$Camera {
 
  String get id; String get name; String get place; String? get placeLabel; String get setupState; String? get setupError; bool get online; DateTime? get lastSeenAt; bool get armed; bool get nightVision;/// Turned off from the app: no video, snapshots, recording or alerts (contract 7.2).
- bool get privacy; Battery get battery;@JsonKey(name: 'wifi') WifiLink get wifi; String get firmware; DateTime? get lastSnapshotAt;
+ bool get privacy;/// What the camera's speaker is playing (siren or message), and whether someone talks (7.6a).
+ CameraSound? get sound; bool get talking; Battery get battery;@JsonKey(name: 'wifi') WifiLink get wifi; String get firmware; DateTime? get lastSnapshotAt;
 /// Create a copy of Camera
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2651,20 +2652,20 @@ $CameraCopyWith<Camera> get copyWith => _$CameraCopyWithImpl<Camera>(this as Cam
 @override
 bool operator ==(Object other) {
   final _this = this as Camera;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Camera&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.placeLabel, _this.placeLabel) || other.placeLabel == _this.placeLabel)&&(identical(other.setupState, _this.setupState) || other.setupState == _this.setupState)&&(identical(other.setupError, _this.setupError) || other.setupError == _this.setupError)&&(identical(other.online, _this.online) || other.online == _this.online)&&(identical(other.lastSeenAt, _this.lastSeenAt) || other.lastSeenAt == _this.lastSeenAt)&&(identical(other.armed, _this.armed) || other.armed == _this.armed)&&(identical(other.nightVision, _this.nightVision) || other.nightVision == _this.nightVision)&&(identical(other.privacy, _this.privacy) || other.privacy == _this.privacy)&&(identical(other.battery, _this.battery) || other.battery == _this.battery)&&(identical(other.wifi, _this.wifi) || other.wifi == _this.wifi)&&(identical(other.firmware, _this.firmware) || other.firmware == _this.firmware)&&(identical(other.lastSnapshotAt, _this.lastSnapshotAt) || other.lastSnapshotAt == _this.lastSnapshotAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Camera&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.placeLabel, _this.placeLabel) || other.placeLabel == _this.placeLabel)&&(identical(other.setupState, _this.setupState) || other.setupState == _this.setupState)&&(identical(other.setupError, _this.setupError) || other.setupError == _this.setupError)&&(identical(other.online, _this.online) || other.online == _this.online)&&(identical(other.lastSeenAt, _this.lastSeenAt) || other.lastSeenAt == _this.lastSeenAt)&&(identical(other.armed, _this.armed) || other.armed == _this.armed)&&(identical(other.nightVision, _this.nightVision) || other.nightVision == _this.nightVision)&&(identical(other.privacy, _this.privacy) || other.privacy == _this.privacy)&&(identical(other.sound, _this.sound) || other.sound == _this.sound)&&(identical(other.talking, _this.talking) || other.talking == _this.talking)&&(identical(other.battery, _this.battery) || other.battery == _this.battery)&&(identical(other.wifi, _this.wifi) || other.wifi == _this.wifi)&&(identical(other.firmware, _this.firmware) || other.firmware == _this.firmware)&&(identical(other.lastSnapshotAt, _this.lastSnapshotAt) || other.lastSnapshotAt == _this.lastSnapshotAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Camera;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.place,_this.placeLabel,_this.setupState,_this.setupError,_this.online,_this.lastSeenAt,_this.armed,_this.nightVision,_this.privacy,_this.battery,_this.wifi,_this.firmware,_this.lastSnapshotAt);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.place,_this.placeLabel,_this.setupState,_this.setupError,_this.online,_this.lastSeenAt,_this.armed,_this.nightVision,_this.privacy,_this.sound,_this.talking,_this.battery,_this.wifi,_this.firmware,_this.lastSnapshotAt);
 }
 
 @override
 String toString() {
   final _this = this as Camera;
-  return 'Camera(id: ${_this.id}, name: ${_this.name}, place: ${_this.place}, placeLabel: ${_this.placeLabel}, setupState: ${_this.setupState}, setupError: ${_this.setupError}, online: ${_this.online}, lastSeenAt: ${_this.lastSeenAt}, armed: ${_this.armed}, nightVision: ${_this.nightVision}, privacy: ${_this.privacy}, battery: ${_this.battery}, wifi: ${_this.wifi}, firmware: ${_this.firmware}, lastSnapshotAt: ${_this.lastSnapshotAt})';
+  return 'Camera(id: ${_this.id}, name: ${_this.name}, place: ${_this.place}, placeLabel: ${_this.placeLabel}, setupState: ${_this.setupState}, setupError: ${_this.setupError}, online: ${_this.online}, lastSeenAt: ${_this.lastSeenAt}, armed: ${_this.armed}, nightVision: ${_this.nightVision}, privacy: ${_this.privacy}, sound: ${_this.sound}, talking: ${_this.talking}, battery: ${_this.battery}, wifi: ${_this.wifi}, firmware: ${_this.firmware}, lastSnapshotAt: ${_this.lastSnapshotAt})';
 }
 
 
@@ -2675,11 +2676,11 @@ abstract mixin class $CameraCopyWith<$Res>  {
   factory $CameraCopyWith(Camera value, $Res Function(Camera) _then) = _$CameraCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String place, String? placeLabel, String setupState, String? setupError, bool online, DateTime? lastSeenAt, bool armed, bool nightVision, bool privacy, Battery battery,@JsonKey(name: 'wifi') WifiLink wifi, String firmware, DateTime? lastSnapshotAt
+ String id, String name, String place, String? placeLabel, String setupState, String? setupError, bool online, DateTime? lastSeenAt, bool armed, bool nightVision, bool privacy, CameraSound? sound, bool talking, Battery battery,@JsonKey(name: 'wifi') WifiLink wifi, String firmware, DateTime? lastSnapshotAt
 });
 
 
-$BatteryCopyWith<$Res> get battery;$WifiLinkCopyWith<$Res> get wifi;
+$CameraSoundCopyWith<$Res>? get sound;$BatteryCopyWith<$Res> get battery;$WifiLinkCopyWith<$Res> get wifi;
 
 }
 /// @nodoc
@@ -2692,7 +2693,7 @@ class _$CameraCopyWithImpl<$Res>
 
 /// Create a copy of Camera
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? place = null,Object? placeLabel = freezed,Object? setupState = null,Object? setupError = freezed,Object? online = null,Object? lastSeenAt = freezed,Object? armed = null,Object? nightVision = null,Object? privacy = null,Object? battery = null,Object? wifi = null,Object? firmware = null,Object? lastSnapshotAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? place = null,Object? placeLabel = freezed,Object? setupState = null,Object? setupError = freezed,Object? online = null,Object? lastSeenAt = freezed,Object? armed = null,Object? nightVision = null,Object? privacy = null,Object? sound = freezed,Object? talking = null,Object? battery = null,Object? wifi = null,Object? firmware = null,Object? lastSnapshotAt = freezed,}) {
   return _then(Camera(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -2705,6 +2706,8 @@ as bool,lastSeenAt: freezed == lastSeenAt ? _self.lastSeenAt : lastSeenAt // ign
 as DateTime?,armed: null == armed ? _self.armed : armed // ignore: cast_nullable_to_non_nullable
 as bool,nightVision: null == nightVision ? _self.nightVision : nightVision // ignore: cast_nullable_to_non_nullable
 as bool,privacy: null == privacy ? _self.privacy : privacy // ignore: cast_nullable_to_non_nullable
+as bool,sound: freezed == sound ? _self.sound : sound // ignore: cast_nullable_to_non_nullable
+as CameraSound?,talking: null == talking ? _self.talking : talking // ignore: cast_nullable_to_non_nullable
 as bool,battery: null == battery ? _self.battery : battery // ignore: cast_nullable_to_non_nullable
 as Battery,wifi: null == wifi ? _self.wifi : wifi // ignore: cast_nullable_to_non_nullable
 as WifiLink,firmware: null == firmware ? _self.firmware : firmware // ignore: cast_nullable_to_non_nullable
@@ -2713,6 +2716,18 @@ as DateTime?,
   ));
 }
 /// Create a copy of Camera
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CameraSoundCopyWith<$Res>? get sound {
+    if (_self.sound == null) {
+    return null;
+  }
+
+  return $CameraSoundCopyWith<$Res>(_self.sound!, (value) {
+    return _then(_self.copyWith(sound: value));
+  });
+}/// Create a copy of Camera
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -2812,10 +2827,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String place,  String? placeLabel,  String setupState,  String? setupError,  bool online,  DateTime? lastSeenAt,  bool armed,  bool nightVision,  bool privacy,  Battery battery, @JsonKey(name: 'wifi')  WifiLink wifi,  String firmware,  DateTime? lastSnapshotAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String place,  String? placeLabel,  String setupState,  String? setupError,  bool online,  DateTime? lastSeenAt,  bool armed,  bool nightVision,  bool privacy,  CameraSound? sound,  bool talking,  Battery battery, @JsonKey(name: 'wifi')  WifiLink wifi,  String firmware,  DateTime? lastSnapshotAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Camera() when $default != null:
-return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupState,_that.setupError,_that.online,_that.lastSeenAt,_that.armed,_that.nightVision,_that.privacy,_that.battery,_that.wifi,_that.firmware,_that.lastSnapshotAt);case _:
+return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupState,_that.setupError,_that.online,_that.lastSeenAt,_that.armed,_that.nightVision,_that.privacy,_that.sound,_that.talking,_that.battery,_that.wifi,_that.firmware,_that.lastSnapshotAt);case _:
   return orElse();
 
 }
@@ -2833,10 +2848,10 @@ return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupStat
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String place,  String? placeLabel,  String setupState,  String? setupError,  bool online,  DateTime? lastSeenAt,  bool armed,  bool nightVision,  bool privacy,  Battery battery, @JsonKey(name: 'wifi')  WifiLink wifi,  String firmware,  DateTime? lastSnapshotAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String place,  String? placeLabel,  String setupState,  String? setupError,  bool online,  DateTime? lastSeenAt,  bool armed,  bool nightVision,  bool privacy,  CameraSound? sound,  bool talking,  Battery battery, @JsonKey(name: 'wifi')  WifiLink wifi,  String firmware,  DateTime? lastSnapshotAt)  $default,) {final _that = this;
 switch (_that) {
 case _Camera():
-return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupState,_that.setupError,_that.online,_that.lastSeenAt,_that.armed,_that.nightVision,_that.privacy,_that.battery,_that.wifi,_that.firmware,_that.lastSnapshotAt);case _:
+return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupState,_that.setupError,_that.online,_that.lastSeenAt,_that.armed,_that.nightVision,_that.privacy,_that.sound,_that.talking,_that.battery,_that.wifi,_that.firmware,_that.lastSnapshotAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2853,10 +2868,10 @@ return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupStat
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String place,  String? placeLabel,  String setupState,  String? setupError,  bool online,  DateTime? lastSeenAt,  bool armed,  bool nightVision,  bool privacy,  Battery battery, @JsonKey(name: 'wifi')  WifiLink wifi,  String firmware,  DateTime? lastSnapshotAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String place,  String? placeLabel,  String setupState,  String? setupError,  bool online,  DateTime? lastSeenAt,  bool armed,  bool nightVision,  bool privacy,  CameraSound? sound,  bool talking,  Battery battery, @JsonKey(name: 'wifi')  WifiLink wifi,  String firmware,  DateTime? lastSnapshotAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Camera() when $default != null:
-return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupState,_that.setupError,_that.online,_that.lastSeenAt,_that.armed,_that.nightVision,_that.privacy,_that.battery,_that.wifi,_that.firmware,_that.lastSnapshotAt);case _:
+return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupState,_that.setupError,_that.online,_that.lastSeenAt,_that.armed,_that.nightVision,_that.privacy,_that.sound,_that.talking,_that.battery,_that.wifi,_that.firmware,_that.lastSnapshotAt);case _:
   return null;
 
 }
@@ -2868,7 +2883,7 @@ return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupStat
 @JsonSerializable()
 
 class _Camera implements Camera {
-  const _Camera({required this.id, required this.name, this.place = 'custom', this.placeLabel, this.setupState = 'online', this.setupError, this.online = false, this.lastSeenAt, this.armed = false, this.nightVision = false, this.privacy = false, this.battery = const Battery(), @JsonKey(name: 'wifi') this.wifi = const WifiLink(), this.firmware = '', this.lastSnapshotAt});
+  const _Camera({required this.id, required this.name, this.place = 'custom', this.placeLabel, this.setupState = 'online', this.setupError, this.online = false, this.lastSeenAt, this.armed = false, this.nightVision = false, this.privacy = false, this.sound, this.talking = false, this.battery = const Battery(), @JsonKey(name: 'wifi') this.wifi = const WifiLink(), this.firmware = '', this.lastSnapshotAt});
   factory _Camera.fromJson(Map<String, dynamic> json) => _$CameraFromJson(json);
 
 @override final  String id;
@@ -2883,6 +2898,9 @@ class _Camera implements Camera {
 @override@JsonKey() final  bool nightVision;
 /// Turned off from the app: no video, snapshots, recording or alerts (contract 7.2).
 @override@JsonKey() final  bool privacy;
+/// What the camera's speaker is playing (siren or message), and whether someone talks (7.6a).
+@override final  CameraSound? sound;
+@override@JsonKey() final  bool talking;
 @override@JsonKey() final  Battery battery;
 @override@JsonKey(name: 'wifi') final  WifiLink wifi;
 @override@JsonKey() final  String firmware;
@@ -2901,18 +2919,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Camera&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.place, place) || other.place == place)&&(identical(other.placeLabel, placeLabel) || other.placeLabel == placeLabel)&&(identical(other.setupState, setupState) || other.setupState == setupState)&&(identical(other.setupError, setupError) || other.setupError == setupError)&&(identical(other.online, online) || other.online == online)&&(identical(other.lastSeenAt, lastSeenAt) || other.lastSeenAt == lastSeenAt)&&(identical(other.armed, armed) || other.armed == armed)&&(identical(other.nightVision, nightVision) || other.nightVision == nightVision)&&(identical(other.privacy, privacy) || other.privacy == privacy)&&(identical(other.battery, battery) || other.battery == battery)&&(identical(other.wifi, wifi) || other.wifi == wifi)&&(identical(other.firmware, firmware) || other.firmware == firmware)&&(identical(other.lastSnapshotAt, lastSnapshotAt) || other.lastSnapshotAt == lastSnapshotAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Camera&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.place, place) || other.place == place)&&(identical(other.placeLabel, placeLabel) || other.placeLabel == placeLabel)&&(identical(other.setupState, setupState) || other.setupState == setupState)&&(identical(other.setupError, setupError) || other.setupError == setupError)&&(identical(other.online, online) || other.online == online)&&(identical(other.lastSeenAt, lastSeenAt) || other.lastSeenAt == lastSeenAt)&&(identical(other.armed, armed) || other.armed == armed)&&(identical(other.nightVision, nightVision) || other.nightVision == nightVision)&&(identical(other.privacy, privacy) || other.privacy == privacy)&&(identical(other.sound, sound) || other.sound == sound)&&(identical(other.talking, talking) || other.talking == talking)&&(identical(other.battery, battery) || other.battery == battery)&&(identical(other.wifi, wifi) || other.wifi == wifi)&&(identical(other.firmware, firmware) || other.firmware == firmware)&&(identical(other.lastSnapshotAt, lastSnapshotAt) || other.lastSnapshotAt == lastSnapshotAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,place,placeLabel,setupState,setupError,online,lastSeenAt,armed,nightVision,privacy,battery,wifi,firmware,lastSnapshotAt);
+    return Object.hash(runtimeType,id,name,place,placeLabel,setupState,setupError,online,lastSeenAt,armed,nightVision,privacy,sound,talking,battery,wifi,firmware,lastSnapshotAt);
 }
 
 @override
 String toString() {
-    return 'Camera(id: $id, name: $name, place: $place, placeLabel: $placeLabel, setupState: $setupState, setupError: $setupError, online: $online, lastSeenAt: $lastSeenAt, armed: $armed, nightVision: $nightVision, privacy: $privacy, battery: $battery, wifi: $wifi, firmware: $firmware, lastSnapshotAt: $lastSnapshotAt)';
+    return 'Camera(id: $id, name: $name, place: $place, placeLabel: $placeLabel, setupState: $setupState, setupError: $setupError, online: $online, lastSeenAt: $lastSeenAt, armed: $armed, nightVision: $nightVision, privacy: $privacy, sound: $sound, talking: $talking, battery: $battery, wifi: $wifi, firmware: $firmware, lastSnapshotAt: $lastSnapshotAt)';
 }
 
 
@@ -2923,11 +2941,11 @@ abstract mixin class _$CameraCopyWith<$Res> implements $CameraCopyWith<$Res> {
   factory _$CameraCopyWith(_Camera value, $Res Function(_Camera) _then) = __$CameraCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String place, String? placeLabel, String setupState, String? setupError, bool online, DateTime? lastSeenAt, bool armed, bool nightVision, bool privacy, Battery battery,@JsonKey(name: 'wifi') WifiLink wifi, String firmware, DateTime? lastSnapshotAt
+ String id, String name, String place, String? placeLabel, String setupState, String? setupError, bool online, DateTime? lastSeenAt, bool armed, bool nightVision, bool privacy, CameraSound? sound, bool talking, Battery battery,@JsonKey(name: 'wifi') WifiLink wifi, String firmware, DateTime? lastSnapshotAt
 });
 
 
-@override $BatteryCopyWith<$Res> get battery;@override $WifiLinkCopyWith<$Res> get wifi;
+@override $CameraSoundCopyWith<$Res>? get sound;@override $BatteryCopyWith<$Res> get battery;@override $WifiLinkCopyWith<$Res> get wifi;
 
 }
 /// @nodoc
@@ -2940,7 +2958,7 @@ class __$CameraCopyWithImpl<$Res>
 
 /// Create a copy of Camera
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? place = null,Object? placeLabel = freezed,Object? setupState = null,Object? setupError = freezed,Object? online = null,Object? lastSeenAt = freezed,Object? armed = null,Object? nightVision = null,Object? privacy = null,Object? battery = null,Object? wifi = null,Object? firmware = null,Object? lastSnapshotAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? place = null,Object? placeLabel = freezed,Object? setupState = null,Object? setupError = freezed,Object? online = null,Object? lastSeenAt = freezed,Object? armed = null,Object? nightVision = null,Object? privacy = null,Object? sound = freezed,Object? talking = null,Object? battery = null,Object? wifi = null,Object? firmware = null,Object? lastSnapshotAt = freezed,}) {
   return _then(_Camera(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -2953,6 +2971,8 @@ as bool,lastSeenAt: freezed == lastSeenAt ? _self.lastSeenAt : lastSeenAt // ign
 as DateTime?,armed: null == armed ? _self.armed : armed // ignore: cast_nullable_to_non_nullable
 as bool,nightVision: null == nightVision ? _self.nightVision : nightVision // ignore: cast_nullable_to_non_nullable
 as bool,privacy: null == privacy ? _self.privacy : privacy // ignore: cast_nullable_to_non_nullable
+as bool,sound: freezed == sound ? _self.sound : sound // ignore: cast_nullable_to_non_nullable
+as CameraSound?,talking: null == talking ? _self.talking : talking // ignore: cast_nullable_to_non_nullable
 as bool,battery: null == battery ? _self.battery : battery // ignore: cast_nullable_to_non_nullable
 as Battery,wifi: null == wifi ? _self.wifi : wifi // ignore: cast_nullable_to_non_nullable
 as WifiLink,firmware: null == firmware ? _self.firmware : firmware // ignore: cast_nullable_to_non_nullable
@@ -2962,6 +2982,18 @@ as DateTime?,
 }
 
 /// Create a copy of Camera
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CameraSoundCopyWith<$Res>? get sound {
+    if (_self.sound == null) {
+    return null;
+  }
+
+  return $CameraSoundCopyWith<$Res>(_self.sound!, (value) {
+    return _then(_self.copyWith(sound: value));
+  });
+}/// Create a copy of Camera
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -2980,6 +3012,567 @@ $WifiLinkCopyWith<$Res> get wifi {
     return _then(_self.copyWith(wifi: value));
   });
 }
+}
+
+
+/// @nodoc
+mixin _$CameraSound {
+
+ String get sound; String? get messageId; DateTime get until; String? get startedBy;
+/// Create a copy of CameraSound
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CameraSoundCopyWith<CameraSound> get copyWith => _$CameraSoundCopyWithImpl<CameraSound>(this as CameraSound, _$identity);
+
+  /// Serializes this CameraSound to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as CameraSound;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CameraSound&&(identical(other.sound, _this.sound) || other.sound == _this.sound)&&(identical(other.messageId, _this.messageId) || other.messageId == _this.messageId)&&(identical(other.until, _this.until) || other.until == _this.until)&&(identical(other.startedBy, _this.startedBy) || other.startedBy == _this.startedBy));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as CameraSound;
+  return Object.hash(runtimeType,_this.sound,_this.messageId,_this.until,_this.startedBy);
+}
+
+@override
+String toString() {
+  final _this = this as CameraSound;
+  return 'CameraSound(sound: ${_this.sound}, messageId: ${_this.messageId}, until: ${_this.until}, startedBy: ${_this.startedBy})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CameraSoundCopyWith<$Res>  {
+  factory $CameraSoundCopyWith(CameraSound value, $Res Function(CameraSound) _then) = _$CameraSoundCopyWithImpl;
+@useResult
+$Res call({
+ String sound, String? messageId, DateTime until, String? startedBy
+});
+
+
+
+
+}
+/// @nodoc
+class _$CameraSoundCopyWithImpl<$Res>
+    implements $CameraSoundCopyWith<$Res> {
+  _$CameraSoundCopyWithImpl(this._self, this._then);
+
+  final CameraSound _self;
+  final $Res Function(CameraSound) _then;
+
+/// Create a copy of CameraSound
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? sound = null,Object? messageId = freezed,Object? until = null,Object? startedBy = freezed,}) {
+  return _then(CameraSound(
+sound: null == sound ? _self.sound : sound // ignore: cast_nullable_to_non_nullable
+as String,messageId: freezed == messageId ? _self.messageId : messageId // ignore: cast_nullable_to_non_nullable
+as String?,until: null == until ? _self.until : until // ignore: cast_nullable_to_non_nullable
+as DateTime,startedBy: freezed == startedBy ? _self.startedBy : startedBy // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CameraSound].
+extension CameraSoundPatterns on CameraSound {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CameraSound value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CameraSound() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CameraSound value)  $default,){
+final _that = this;
+switch (_that) {
+case _CameraSound():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CameraSound value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CameraSound() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String sound,  String? messageId,  DateTime until,  String? startedBy)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CameraSound() when $default != null:
+return $default(_that.sound,_that.messageId,_that.until,_that.startedBy);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String sound,  String? messageId,  DateTime until,  String? startedBy)  $default,) {final _that = this;
+switch (_that) {
+case _CameraSound():
+return $default(_that.sound,_that.messageId,_that.until,_that.startedBy);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String sound,  String? messageId,  DateTime until,  String? startedBy)?  $default,) {final _that = this;
+switch (_that) {
+case _CameraSound() when $default != null:
+return $default(_that.sound,_that.messageId,_that.until,_that.startedBy);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _CameraSound implements CameraSound {
+  const _CameraSound({required this.sound, this.messageId, required this.until, this.startedBy});
+  factory _CameraSound.fromJson(Map<String, dynamic> json) => _$CameraSoundFromJson(json);
+
+@override final  String sound;
+@override final  String? messageId;
+@override final  DateTime until;
+@override final  String? startedBy;
+
+/// Create a copy of CameraSound
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CameraSoundCopyWith<_CameraSound> get copyWith => __$CameraSoundCopyWithImpl<_CameraSound>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CameraSoundToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CameraSound&&(identical(other.sound, sound) || other.sound == sound)&&(identical(other.messageId, messageId) || other.messageId == messageId)&&(identical(other.until, until) || other.until == until)&&(identical(other.startedBy, startedBy) || other.startedBy == startedBy));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,sound,messageId,until,startedBy);
+}
+
+@override
+String toString() {
+    return 'CameraSound(sound: $sound, messageId: $messageId, until: $until, startedBy: $startedBy)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CameraSoundCopyWith<$Res> implements $CameraSoundCopyWith<$Res> {
+  factory _$CameraSoundCopyWith(_CameraSound value, $Res Function(_CameraSound) _then) = __$CameraSoundCopyWithImpl;
+@override @useResult
+$Res call({
+ String sound, String? messageId, DateTime until, String? startedBy
+});
+
+
+
+
+}
+/// @nodoc
+class __$CameraSoundCopyWithImpl<$Res>
+    implements _$CameraSoundCopyWith<$Res> {
+  __$CameraSoundCopyWithImpl(this._self, this._then);
+
+  final _CameraSound _self;
+  final $Res Function(_CameraSound) _then;
+
+/// Create a copy of CameraSound
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? sound = null,Object? messageId = freezed,Object? until = null,Object? startedBy = freezed,}) {
+  return _then(_CameraSound(
+sound: null == sound ? _self.sound : sound // ignore: cast_nullable_to_non_nullable
+as String,messageId: freezed == messageId ? _self.messageId : messageId // ignore: cast_nullable_to_non_nullable
+as String?,until: null == until ? _self.until : until // ignore: cast_nullable_to_non_nullable
+as DateTime,startedBy: freezed == startedBy ? _self.startedBy : startedBy // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$SpokenMessage {
+
+ String get id; String get name; double get durationS; int get sizeBytes; DateTime? get createdAt;
+/// Create a copy of SpokenMessage
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SpokenMessageCopyWith<SpokenMessage> get copyWith => _$SpokenMessageCopyWithImpl<SpokenMessage>(this as SpokenMessage, _$identity);
+
+  /// Serializes this SpokenMessage to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as SpokenMessage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SpokenMessage&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.durationS, _this.durationS) || other.durationS == _this.durationS)&&(identical(other.sizeBytes, _this.sizeBytes) || other.sizeBytes == _this.sizeBytes)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as SpokenMessage;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.durationS,_this.sizeBytes,_this.createdAt);
+}
+
+@override
+String toString() {
+  final _this = this as SpokenMessage;
+  return 'SpokenMessage(id: ${_this.id}, name: ${_this.name}, durationS: ${_this.durationS}, sizeBytes: ${_this.sizeBytes}, createdAt: ${_this.createdAt})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SpokenMessageCopyWith<$Res>  {
+  factory $SpokenMessageCopyWith(SpokenMessage value, $Res Function(SpokenMessage) _then) = _$SpokenMessageCopyWithImpl;
+@useResult
+$Res call({
+ String id, String name, double durationS, int sizeBytes, DateTime? createdAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$SpokenMessageCopyWithImpl<$Res>
+    implements $SpokenMessageCopyWith<$Res> {
+  _$SpokenMessageCopyWithImpl(this._self, this._then);
+
+  final SpokenMessage _self;
+  final $Res Function(SpokenMessage) _then;
+
+/// Create a copy of SpokenMessage
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? durationS = null,Object? sizeBytes = null,Object? createdAt = freezed,}) {
+  return _then(SpokenMessage(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,durationS: null == durationS ? _self.durationS : durationS // ignore: cast_nullable_to_non_nullable
+as double,sizeBytes: null == sizeBytes ? _self.sizeBytes : sizeBytes // ignore: cast_nullable_to_non_nullable
+as int,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [SpokenMessage].
+extension SpokenMessagePatterns on SpokenMessage {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SpokenMessage value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _SpokenMessage() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SpokenMessage value)  $default,){
+final _that = this;
+switch (_that) {
+case _SpokenMessage():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SpokenMessage value)?  $default,){
+final _that = this;
+switch (_that) {
+case _SpokenMessage() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  double durationS,  int sizeBytes,  DateTime? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _SpokenMessage() when $default != null:
+return $default(_that.id,_that.name,_that.durationS,_that.sizeBytes,_that.createdAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  double durationS,  int sizeBytes,  DateTime? createdAt)  $default,) {final _that = this;
+switch (_that) {
+case _SpokenMessage():
+return $default(_that.id,_that.name,_that.durationS,_that.sizeBytes,_that.createdAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  double durationS,  int sizeBytes,  DateTime? createdAt)?  $default,) {final _that = this;
+switch (_that) {
+case _SpokenMessage() when $default != null:
+return $default(_that.id,_that.name,_that.durationS,_that.sizeBytes,_that.createdAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _SpokenMessage implements SpokenMessage {
+  const _SpokenMessage({required this.id, required this.name, required this.durationS, this.sizeBytes = 0, this.createdAt});
+  factory _SpokenMessage.fromJson(Map<String, dynamic> json) => _$SpokenMessageFromJson(json);
+
+@override final  String id;
+@override final  String name;
+@override final  double durationS;
+@override@JsonKey() final  int sizeBytes;
+@override final  DateTime? createdAt;
+
+/// Create a copy of SpokenMessage
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SpokenMessageCopyWith<_SpokenMessage> get copyWith => __$SpokenMessageCopyWithImpl<_SpokenMessage>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SpokenMessageToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SpokenMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.durationS, durationS) || other.durationS == durationS)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,name,durationS,sizeBytes,createdAt);
+}
+
+@override
+String toString() {
+    return 'SpokenMessage(id: $id, name: $name, durationS: $durationS, sizeBytes: $sizeBytes, createdAt: $createdAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SpokenMessageCopyWith<$Res> implements $SpokenMessageCopyWith<$Res> {
+  factory _$SpokenMessageCopyWith(_SpokenMessage value, $Res Function(_SpokenMessage) _then) = __$SpokenMessageCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String name, double durationS, int sizeBytes, DateTime? createdAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$SpokenMessageCopyWithImpl<$Res>
+    implements _$SpokenMessageCopyWith<$Res> {
+  __$SpokenMessageCopyWithImpl(this._self, this._then);
+
+  final _SpokenMessage _self;
+  final $Res Function(_SpokenMessage) _then;
+
+/// Create a copy of SpokenMessage
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? durationS = null,Object? sizeBytes = null,Object? createdAt = freezed,}) {
+  return _then(_SpokenMessage(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,durationS: null == durationS ? _self.durationS : durationS // ignore: cast_nullable_to_non_nullable
+as double,sizeBytes: null == sizeBytes ? _self.sizeBytes : sizeBytes // ignore: cast_nullable_to_non_nullable
+as int,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+
 }
 
 

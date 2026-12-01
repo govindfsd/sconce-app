@@ -15,7 +15,10 @@ import '../../app/providers.dart';
 import '../../data/errors.dart';
 import '../../data/hub/hub_client.dart';
 import '../../data/hub/hub_connection.dart';
+import '../../data/models/models.dart' show LiveSession;
 import '../home/home_controller.dart';
+import '../onboarding/onboarding_providers.dart' show permissionGateProvider;
+import '../onboarding/setup_platform.dart' show AppPermission, PermissionResult;
 import 'live_sources.dart';
 import 'webrtc_source.dart';
 import '../../core/util/streams.dart';
@@ -36,15 +39,22 @@ final networkKindProvider = StreamProvider<NetworkKind>((ref) async* {
   yield* c.onConnectivityChanged.map(map);
 });
 
-typedef LiveSourceFactory = LiveSource Function(HubClient client, String cameraId, {required bool remote, required bool fallback});
+typedef LiveSourceFactory = LiveSource Function(HubClient client, String cameraId, {required bool remote, required bool fallback, bool audio});
 
 final liveSourceFactoryProvider = Provider<LiveSourceFactory>((ref) {
   final relay = ref.watch(relayApiProvider);
-  return (client, cameraId, {required remote, required fallback}) {
+  return (client, cameraId, {required remote, required fallback, audio = false}) {
     if (fallback) return SnapshotSource(client, cameraId);
+    // Sound needs WebRTC, also at home (MJPEG has no audio).
+    if (audio) return WebRtcSource(client, relay, cameraId, audio: true);
     return remote ? WebRtcSource(client, relay, cameraId) : MjpegSource(client, cameraId);
   };
 });
+
+/// The person said no to the microphone (Talk explains how to allow it in Settings).
+class MicDenied implements Exception {
+  const MicDenied();
+}
 
 /// Saves to the phone's photo library (album "Sconce").
 abstract class MediaSaver {
@@ -111,6 +121,8 @@ class LiveViewState {
     this.nightVision = false,
     this.error,
     this.recording = false,
+    this.sound = false,
+    this.talking = false,
   });
 
   final LiveStatus status;
@@ -125,6 +137,10 @@ class LiveViewState {
   final bool nightVision;
   final Object? error;
   final bool recording;
+
+  /// Sound is on (WebRTC with audio); [talking] while the person holds Talk.
+  final bool sound;
+  final bool talking;
 
   bool get onMobileData => network == NetworkKind.mobile;
 
@@ -145,6 +161,8 @@ class LiveViewState {
     Object? error,
     bool clearError = false,
     bool? recording,
+    bool? sound,
+    bool? talking,
   }) =>
       LiveViewState(
         status: status ?? this.status,
@@ -159,6 +177,8 @@ class LiveViewState {
         nightVision: nightVision ?? this.nightVision,
         error: clearError ? null : (error ?? this.error),
         recording: recording ?? this.recording,
+        sound: sound ?? this.sound,
+        talking: talking ?? this.talking,
       );
 }
 
@@ -217,7 +237,7 @@ class LiveController extends Notifier<LiveViewState> {
       final remote = client.path == HubPath.remote;
       final net = await _network();
       final quality = await _preferredQuality(net, remote);
-      final source = ref.read(liveSourceFactoryProvider)(client, cameraId, remote: remote, fallback: _fallback);
+      final source = ref.read(liveSourceFactoryProvider)(client, cameraId, remote: remote, fallback: _fallback, audio: _audio && !_fallback);
       _source = source;
       _sub = source.pictures.listen(_onPicture, onError: (Object e) => _onSourceError(e, gen));
       _startedAt = clock.now();
@@ -227,7 +247,10 @@ class LiveController extends Notifier<LiveViewState> {
         await source.stop();
         return;
       }
+      _session = session;
       _s = state.copy(
+        sound: _audio && source.transport == 'webrtc',
+        talking: false,
         transport: source.transport,
         path: client.path,
         network: net,
@@ -378,6 +401,51 @@ class LiveController extends Notifier<LiveViewState> {
 
   Future<void> resume() async {
     if (state.status == LiveStatus.paused) await start();
+  }
+
+  bool _audio = false;
+  LiveSession? _session;
+
+  /// Turns sound on: restarts the stream with audio (WebRTC, also at home).
+  Future<void> enableSound() async {
+    if (state.sound) return;
+    _audio = true;
+    _fallback = false;
+    await start();
+  }
+
+  /// Hold to talk: asks for the microphone the first time, then takes the talk turn.
+  /// Throws [MicDenied], or ApiError TALK_BUSY while someone else talks.
+  Future<void> startTalking() async {
+    if (!state.sound) await enableSound();
+    final gate = ref.read(permissionGateProvider);
+    if (await gate.status(AppPermission.microphone) != PermissionResult.granted &&
+        await gate.request(AppPermission.microphone) != PermissionResult.granted) {
+      throw const MicDenied();
+    }
+    final source = _source, session = _session;
+    if (source == null || session == null) throw ApiError(ApiError.network);
+    await source.setMic(true);
+    try {
+      await (await _getClient()).talk(session.sessionId, on: true);
+    } catch (_) {
+      await source.setMic(false);
+      rethrow;
+    }
+    _s = state.copy(talking: true);
+  }
+
+  Future<void> stopTalking() async {
+    if (!state.talking) return;
+    _s = state.copy(talking: false);
+    await _source?.setMic(false);
+    final session = _session;
+    if (session == null) return;
+    try {
+      await (await _getClient()).talk(session.sessionId, on: false);
+    } catch (_) {
+      // The turn also ends with the session.
+    }
   }
 
   /// Retry after an error (also tries the full stream again after a snapshot fallback).

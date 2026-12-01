@@ -33,6 +33,8 @@ type liveSession struct {
 	pc                      *webrtc.PeerConnection
 	qualityCh               chan string
 	streaming               atomic.Bool
+	audio                   bool
+	heardBytes              int64 // phone audio played on the speaker (talk turn held); under Hub.mu
 }
 
 func (s *liveSession) getQuality() string {
@@ -172,7 +174,7 @@ func (h *Hub) startLive(w http.ResponseWriter, r *http.Request) error {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	s := &liveSession{id: api.RandomID("live_"), cameraID: c.ID, transport: req.Transport, p: p, quality: req.Quality,
-		ctx: ctx, cancel: cancel, qualityCh: make(chan string, 1)}
+		ctx: ctx, cancel: cancel, qualityCh: make(chan string, 1), audio: req.Audio && req.Transport == "webrtc"}
 	s.lastBeat.Store(time.Now().UnixNano())
 	h.live[s.id] = s
 	night := h.cameraViewLocked(c).NightVision
@@ -226,6 +228,12 @@ func (h *Hub) negotiate(s *liveSession, offer string, ice []webrtc.ICEServer) (s
 			}
 		}
 	}()
+	var audioTrack *webrtc.TrackLocalStaticSample
+	if s.audio {
+		if audioTrack, err = h.addAudio(s, pc); err != nil {
+			return "", err
+		}
+	}
 	connected := make(chan struct{})
 	var once sync.Once
 	pc.OnConnectionStateChange(func(st webrtc.PeerConnectionState) {
@@ -252,6 +260,9 @@ func (h *Hub) negotiate(s *liveSession, offer string, ice []webrtc.ICEServer) (s
 	case <-time.After(3 * time.Second):
 	}
 	go h.pumpVideo(s, track, connected)
+	if audioTrack != nil {
+		go h.pumpAudio(s, audioTrack, connected)
+	}
 	return pc.LocalDescription().SDP, nil
 }
 
@@ -319,6 +330,9 @@ func (h *Hub) endLive(id, reason string) {
 	h.mu.Lock()
 	s := h.live[id]
 	delete(h.live, id)
+	if s != nil {
+		h.releaseTalkLocked(s)
+	}
 	if s != nil && reason != "" {
 		h.broadcastLocked("live.ended", map[string]string{"sessionId": id, "reason": reason})
 	}

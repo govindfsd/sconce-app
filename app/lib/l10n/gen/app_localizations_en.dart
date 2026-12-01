@@ -1852,4 +1852,133 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zonesDiscard => 'Leave';
+
+  @override
+  String get soundTitle => 'Sound';
+
+  @override
+  String get soundTurnOn => 'Listen and talk';
+
+  @override
+  String get soundListening =>
+      'You can hear the camera. Hold the button to talk through it.';
+
+  @override
+  String get soundHoldToTalk => 'Hold to talk';
+
+  @override
+  String get soundTalking => 'Talking…';
+
+  @override
+  String get soundTalkBusy =>
+      'Someone else is talking through this camera. Try again when they stop.';
+
+  @override
+  String get soundSomeoneTalking =>
+      'Someone in your home is talking through this camera.';
+
+  @override
+  String get soundMicDenied =>
+      'To talk, allow the microphone for Sconce in your phone\'s settings.';
+
+  @override
+  String get soundSiren => 'Siren';
+
+  @override
+  String soundSirenTitle(String camera) {
+    return 'Sound the siren on $camera?';
+  }
+
+  @override
+  String get soundSirenBody =>
+      'It plays loudly for 30 seconds. You can stop it sooner.';
+
+  @override
+  String get soundSirenPlay => 'Sound siren';
+
+  @override
+  String get soundSirenPlaying => 'Siren playing';
+
+  @override
+  String get soundMessage => 'Message';
+
+  @override
+  String get soundMessagePlaying => 'Message playing';
+
+  @override
+  String get soundStop => 'Stop';
+
+  @override
+  String get soundPlayMessage => 'Play a message';
+
+  @override
+  String get soundNoMessages =>
+      'No messages yet. Record one in Settings › Hub › Spoken messages.';
+
+  @override
+  String soundSeconds(int n) {
+    return '$n s';
+  }
+
+  @override
+  String get messagesTitle => 'Spoken messages';
+
+  @override
+  String get messagesTileHint => 'Short recordings a camera can play';
+
+  @override
+  String get messagesIntro =>
+      'Record a short message, like \"Please leave the parcel at the gate\". Anyone in your home can play it through a camera from live view.';
+
+  @override
+  String get messagesNone => 'No messages yet.';
+
+  @override
+  String get messagesListen => 'Listen';
+
+  @override
+  String get messagesRecordTitle => 'Record a message';
+
+  @override
+  String messagesRecordHint(int seconds) {
+    return 'Hold the button and speak, up to $seconds seconds. The microphone is on only while you hold it.';
+  }
+
+  @override
+  String get messagesHoldToRecord => 'Hold to record';
+
+  @override
+  String get messagesRecording => 'Recording… let go to finish';
+
+  @override
+  String messagesListenTake(int seconds) {
+    return 'Listen ($seconds s)';
+  }
+
+  @override
+  String get messagesName => 'Name';
+
+  @override
+  String get messagesNameHint => 'For example: Parcel at the gate';
+
+  @override
+  String messagesSaved(String name) {
+    return 'Saved \"$name\"';
+  }
+
+  @override
+  String messagesFull(int count) {
+    return 'The hub keeps $count messages. Delete one to record another.';
+  }
+
+  @override
+  String messagesDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get messagesDeleteBody => 'It is removed from the hub for everyone.';
+
+  @override
+  String get commonDelete => 'Delete';
 }

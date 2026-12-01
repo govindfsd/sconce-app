@@ -159,6 +159,10 @@ _Camera _$CameraFromJson(Map<String, dynamic> json) => _Camera(
   armed: json['armed'] as bool? ?? false,
   nightVision: json['nightVision'] as bool? ?? false,
   privacy: json['privacy'] as bool? ?? false,
+  sound: json['sound'] == null
+      ? null
+      : CameraSound.fromJson(json['sound'] as Map<String, dynamic>),
+  talking: json['talking'] as bool? ?? false,
   battery: json['battery'] == null
       ? const Battery()
       : Battery.fromJson(json['battery'] as Map<String, dynamic>),
@@ -183,11 +187,48 @@ Map<String, dynamic> _$CameraToJson(_Camera instance) => <String, dynamic>{
   'armed': instance.armed,
   'nightVision': instance.nightVision,
   'privacy': instance.privacy,
+  'sound': instance.sound?.toJson(),
+  'talking': instance.talking,
   'battery': instance.battery.toJson(),
   'wifi': instance.wifi.toJson(),
   'firmware': instance.firmware,
   'lastSnapshotAt': instance.lastSnapshotAt?.toIso8601String(),
 };
+
+_CameraSound _$CameraSoundFromJson(Map<String, dynamic> json) => _CameraSound(
+  sound: json['sound'] as String,
+  messageId: json['messageId'] as String?,
+  until: DateTime.parse(json['until'] as String),
+  startedBy: json['startedBy'] as String?,
+);
+
+Map<String, dynamic> _$CameraSoundToJson(_CameraSound instance) =>
+    <String, dynamic>{
+      'sound': instance.sound,
+      'messageId': instance.messageId,
+      'until': instance.until.toIso8601String(),
+      'startedBy': instance.startedBy,
+    };
+
+_SpokenMessage _$SpokenMessageFromJson(Map<String, dynamic> json) =>
+    _SpokenMessage(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      durationS: (json['durationS'] as num).toDouble(),
+      sizeBytes: (json['sizeBytes'] as num?)?.toInt() ?? 0,
+      createdAt: json['createdAt'] == null
+          ? null
+          : DateTime.parse(json['createdAt'] as String),
+    );
+
+Map<String, dynamic> _$SpokenMessageToJson(_SpokenMessage instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'durationS': instance.durationS,
+      'sizeBytes': instance.sizeBytes,
+      'createdAt': instance.createdAt?.toIso8601String(),
+    };
 
 _Window _$WindowFromJson(Map<String, dynamic> json) => _Window(
   days: (json['days'] as List<dynamic>).map((e) => e as String).toList(),

@@ -77,7 +77,9 @@ Every non-2xx response:
 | 409 | `HUB_ALREADY_OWNED` | hub has an owner; it must be released or reset first |
 | 409 | `CAMERA_LIMIT` | hub has `limits.maxCameras` cameras |
 | 409 | `IMPORTANT_LIMIT` | important clips would exceed their share of the card |
-| 409 | `CAMERA_PRIVATE` | the camera is turned off for privacy (live, snapshot, record) |
+| 409 | `CAMERA_PRIVATE` | the camera is turned off for privacy (live, snapshot, record, sound) |
+| 409 | `TALK_BUSY` | someone else is talking through this camera |
+| 409 | `MESSAGE_LIMIT` | the hub already keeps 6 recorded messages |
 | 429 | `RATE_LIMITED` | wait `retryAfterS` |
 | 501 | `UNSUPPORTED` | hub lacks this feature |
 | 503 | `HUB_OFFLINE` | relay cannot reach the hub |
@@ -616,7 +618,7 @@ Rules the app explains to the user:
 
 Request:
 ```json
-{ "transport": "webrtc", "quality": "low", "sdpOffer": "v=0…" }
+{ "transport": "webrtc", "quality": "low", "sdpOffer": "v=0…", "audio": false }
 ```
 Response `201`:
 ```json
@@ -650,6 +652,29 @@ Response `201`:
 * Snapshot and record in live view: the app may grab a frame locally; "record" uses
   `POST /cameras/{id}/record`.
 
+### 7.6a Sound: talk, siren, messages
+
+**Two-way audio** rides on a WebRTC live session started with `"audio": true`: the offer adds
+an audio m-line (`sendrecv`, Opus 48 kHz). The hub sends the camera's microphone all the time
+and plays the phone's audio on the camera speaker **only while that session holds the talk
+turn**. MJPEG has no sound, so on the home network the app switches to WebRTC (host
+candidates are enough) when the person wants sound.
+
+| method | path | role | notes |
+|---|---|---|---|
+| POST | `/live/{sessionId}/talk` | any | `{"on": true}` takes the turn, `{"on": false}` gives it back → 204. `409 TALK_BUSY` while someone else talks to this camera. Ending the session gives the turn back |
+| POST | `/cameras/{id}/sound` | any | `{"sound": "siren", "seconds": 30}` (5–120, default 30) or `{"sound": "message", "messageId": "msg_…"}` → `202 {playing: sound}`. Replaces what is playing. `CAMERA_OFFLINE`, `CAMERA_PRIVATE` |
+| DELETE | `/cameras/{id}/sound` | any | stop → 204 |
+| GET | `/messages` | any | `{items: [message]}` |
+| POST | `/messages?name=…&durationS=…` | admin | body: the recording, `Content-Type: audio/mp4` (AAC), ≤ 15 s, ≤ 400 KB → `201 message`. At most 6: `409 MESSAGE_LIMIT` |
+| GET | `/messages/{id}/audio` | any | `audio/mp4` |
+| DELETE | `/messages/{id}` | admin | → 204 |
+
+Camera object additions: `"sound": null | {"sound": "siren"|"message", "messageId": …, "until":
+"…", "startedBy": "<uid>"}` and `"talking": true|false`, so every phone shows that the speaker
+is in use. Message: `{"id", "name", "durationS", "sizeBytes", "createdAt"}`; changes arrive as
+`messages.updated {items}`. Sounds and talking make no event; the activity log records them.
+
 ### 7.7 Real-time channel
 
 `GET /api/v1/ws` (WebSocket upgrade, hub token in the header). One per app.
@@ -676,6 +701,7 @@ app refetches everything.
 | `hub.updated` | `{hub}` |
 | `mode.changed` | `{mode, changedBy}` |
 | `modes.updated` | `{modes}` |
+| `messages.updated` | `{items}` (recorded messages, §7.6a) |
 | `alerts.updated` | `{cameraId, alerts}` |
 | `storage.updated` | `{storage}` |
 | `live.ended` | `{sessionId, reason: "idle"\|"camera_offline"\|"revoked"\|"failed"\|"busy"\|"privacy"}` |
@@ -771,7 +797,8 @@ otherwise                                             → yes
 
 * v1 draft 1 – first proposal.
 * v1 draft 5 (Phase 2) – privacy mode: camera `privacy`, `CAMERA_PRIVATE`, `live.ended`
-  reason `privacy`. Activity zones in the alert settings (`zones`).
+  reason `privacy`. Activity zones in the alert settings (`zones`). Sound (§7.6a): live
+  `audio`, talk turn, siren, recorded messages, camera `sound` and `talking`.
 * v1 draft 4 – `notifyHubOffline` in `/me/hubs`, so each member sees their own choice.
 * v1 draft 3 – Bluetooth frame format after `auth` and its key test vector.
 * v1 draft 2 – `subscribed` message and `since: 0` meaning; default mode after claim; tunnel

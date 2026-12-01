@@ -39,6 +39,8 @@ class BrokenWebRtc implements LiveSource {
   @override
   Future<LiveSession?> start(String quality) => Future.error(StateError('no WebRTC in tests'));
   @override
+  Future<void> setMic(bool on) async {}
+  @override
   Future<void> setQuality(String quality) async {}
   @override
   Future<void> stop() async {}
@@ -82,7 +84,7 @@ void main() {
       tempDirProvider.overrideWithValue(() async => Directory.systemTemp),
       liveTimingsProvider.overrideWithValue(const LiveTimings(meterEvery: Duration(milliseconds: 500), clipPollEvery: Duration(milliseconds: 100))),
       liveSourceFactoryProvider.overrideWith((ref) => factory ??
-          (client, cameraId, {required remote, required fallback}) =>
+          (client, cameraId, {required remote, required fallback, audio = false}) =>
               fallback || remote ? SnapshotSource(client, cameraId, every: const Duration(milliseconds: 300)) : MjpegSource(client, cameraId)),
     ]);
     addTearDown(c.dispose);
@@ -141,7 +143,7 @@ void main() {
     final c = container(
       remote: true,
       net: NetworkKind.mobile,
-      factory: (client, cameraId, {required remote, required fallback}) =>
+      factory: (client, cameraId, {required remote, required fallback, audio = false}) =>
           fallback ? SnapshotSource(client, cameraId, every: const Duration(milliseconds: 300)) : BrokenWebRtc(),
     );
     final key = (hub.hubId, hub.cameraId);

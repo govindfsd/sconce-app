@@ -79,6 +79,7 @@ type Hub struct {
 	setup      setupState
 	sim        simState
 	live       map[string]*liveSession
+	talk       map[string]string // camera ID → session ID holding the talk turn
 	ring       *ring
 	clients    map[*wsClient]struct{}
 	link       *relayLink
@@ -109,6 +110,8 @@ type hubState struct {
 	HomeKeys      []api.HomeKeyEntry               `json:"homeKeys"` // newest first
 	JWKS          *api.JWKS                        `json:"jwks"`
 	ICE           *api.TurnServers                 `json:"ice"`
+	Messages      []api.SpokenMessage              `json:"messages"`
+	MessageAudio  map[string][]byte                `json:"messageAudio"`
 }
 
 type wifiConfig struct {
@@ -173,6 +176,7 @@ func New(cfg Config) (*Hub, error) {
 		claim:    seeded(cfg.Seed, "claim:"+cfg.HubID),
 		identity: ed25519.NewKeyFromSeed(seedBytes(cfg.Seed, "identity:"+cfg.HubID)),
 		live:     map[string]*liveSession{},
+		talk:     map[string]string{},
 		ring:     newRing(500),
 		clients:  map[*wsClient]struct{}{},
 		tunnels:  newTunnelListener(),

@@ -9,7 +9,7 @@ import 'package:plugin_wifi_connect/plugin_wifi_connect.dart';
 import '../../data/setup/ble_setup_transport.dart';
 import '../../data/setup/setup_client.dart';
 
-enum AppPermission { camera, bluetooth, notifications }
+enum AppPermission { camera, bluetooth, notifications, microphone }
 
 enum PermissionResult { granted, denied, permanentlyDenied }
 
@@ -26,6 +26,7 @@ class PlatformPermissionGate implements PermissionGate {
         // Android 12+: scan and connect; older Android: location; iOS: bluetooth.
         AppPermission.bluetooth => Platform.isIOS ? [Permission.bluetooth] : [Permission.bluetoothScan, Permission.bluetoothConnect],
         AppPermission.notifications => [Permission.notification],
+        AppPermission.microphone => [Permission.microphone],
       };
 
   PermissionResult _map(Iterable<PermissionStatus> all) {

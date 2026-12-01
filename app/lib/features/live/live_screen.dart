@@ -11,7 +11,8 @@ import '../../data/hub/hub_connection.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../home/home_controller.dart';
 import '../settings/device_settings_screens.dart' show setCameraPrivacy;
-import '../../data/models/models.dart' show Camera;
+import '../../data/models/models.dart' show Camera, SpokenMessage;
+import '../../app/providers.dart' show hubClientProvider;
 import 'live_controller.dart';
 import 'live_sources.dart';
 
@@ -19,6 +20,7 @@ String liveErrorText(AppLocalizations l, Object? e) => switch (e) {
       ApiError(code: 'STREAM_BUSY') => l.liveBusy,
       ApiError(code: 'CAMERA_OFFLINE') => l.liveCameraOffline,
       ApiError(code: 'CAMERA_PRIVATE') => l.privacyLiveOff,
+      ApiError(code: 'TALK_BUSY') => l.soundTalkBusy,
       null => l.liveFailed,
       _ => errorMessage(l, e),
     };
@@ -231,6 +233,8 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
           const SizedBox(height: 8),
           if (s.path != null)
             Text(s.path == HubPath.local ? l.pathLocal : l.pathRemote, style: t.bodyMedium, textAlign: TextAlign.center),
+          const SizedBox(height: 16),
+          SoundCard(hubId: widget.hubId, cameraId: widget.cameraId, state: s, camera: cam),
         ]),
       ),
     );
@@ -371,6 +375,202 @@ class _PrivacyView extends StatelessWidget {
             FilledButton.icon(key: const Key('privacy-turn-on'), onPressed: onTurnOn, icon: const Icon(Icons.videocam_outlined), label: Text(l.privacyTurnOn))
           else
             Text(l.privacyAskAdmin, style: t.bodyMedium, textAlign: TextAlign.center),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Listen, hold to talk, siren and recorded messages (contract 7.6a).
+class SoundCard extends ConsumerStatefulWidget {
+  const SoundCard({super.key, required this.hubId, required this.cameraId, required this.state, required this.camera});
+  final String hubId, cameraId;
+  final LiveViewState state;
+  final Camera? camera;
+  @override
+  ConsumerState<SoundCard> createState() => _SoundCardState();
+}
+
+class _SoundCardState extends ConsumerState<SoundCard> {
+  bool _held = false;
+
+  LiveController get _c => ref.read(liveProvider((widget.hubId, widget.cameraId)).notifier);
+
+  void _say(String text) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(text)));
+
+  Future<void> _talkDown() async {
+    final l = AppLocalizations.of(context);
+    setState(() => _held = true);
+    try {
+      await _c.startTalking();
+      // Let go before the turn arrived: give it straight back.
+      if (!_held) await _c.stopTalking();
+    } on MicDenied {
+      _say(l.soundMicDenied);
+    } catch (e) {
+      _say(liveErrorText(l, e));
+    }
+  }
+
+  Future<void> _talkUp() async {
+    setState(() => _held = false);
+    await _c.stopTalking();
+  }
+
+  Future<void> _siren() async {
+    final l = AppLocalizations.of(context);
+    final cam = widget.camera;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (d) => AlertDialog(
+        title: Text(l.soundSirenTitle(cam?.name ?? '')),
+        content: Text(l.soundSirenBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(d, false), child: Text(l.commonCancel)),
+          TextButton(key: const Key('siren-confirm'), onPressed: () => Navigator.pop(d, true), child: Text(l.soundSirenPlay)),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      await (await ref.read(hubClientProvider(widget.hubId).future)).playSiren(widget.cameraId);
+      ref.invalidate(homeProvider(widget.hubId));
+    } catch (e) {
+      if (mounted) _say(liveErrorText(l, e));
+    }
+  }
+
+  Future<void> _stopSound() async {
+    try {
+      await (await ref.read(hubClientProvider(widget.hubId).future)).stopSound(widget.cameraId);
+      ref.invalidate(homeProvider(widget.hubId));
+    } catch (e) {
+      if (mounted) _say(errorMessage(AppLocalizations.of(context), e));
+    }
+  }
+
+  Future<void> _message() async {
+    final l = AppLocalizations.of(context);
+    final client = await ref.read(hubClientProvider(widget.hubId).future);
+    if (!mounted) return;
+    final picked = await showModalBottomSheet<SpokenMessage>(
+      context: context,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: FutureBuilder<List<SpokenMessage>>(
+          future: client.messages(),
+          builder: (c, snap) => switch (snap) {
+            AsyncSnapshot(hasError: true) => Padding(padding: const EdgeInsets.all(24), child: Text(errorMessage(l, snap.error!))),
+            AsyncSnapshot(:final data?) when data.isEmpty => Padding(padding: const EdgeInsets.all(24), child: Text(l.soundNoMessages)),
+            AsyncSnapshot(:final data?) => ListView(shrinkWrap: true, children: [
+                Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Text(l.soundPlayMessage, style: Theme.of(c).textTheme.titleLarge)),
+                for (final m in data)
+                  ListTile(
+                    key: Key('message-${m.id}'),
+                    leading: const Icon(Icons.record_voice_over_outlined),
+                    title: Text(m.name),
+                    subtitle: Text(l.soundSeconds(m.durationS.round())),
+                    onTap: () => Navigator.pop(c, m),
+                  ),
+              ]),
+            _ => const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator())),
+          },
+        ),
+      ),
+    );
+    if (picked == null) return;
+    try {
+      await client.playMessage(widget.cameraId, picked.id);
+      ref.invalidate(homeProvider(widget.hubId));
+    } catch (e) {
+      if (mounted) _say(liveErrorText(l, e));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final s = widget.state;
+    final cam = widget.camera;
+    final playing = cam?.sound;
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text(l.soundTitle, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          if (!s.sound)
+            OutlinedButton.icon(
+              key: const Key('sound-on'),
+              onPressed: s.status == LiveStatus.error ? null : _c.enableSound,
+              icon: const Icon(Icons.volume_up_outlined),
+              label: Text(l.soundTurnOn),
+            )
+          else ...[
+            Text(l.soundListening, style: Theme.of(context).textTheme.bodyMedium),
+            const SizedBox(height: 8),
+            // Hold to talk: pressing takes the turn, letting go gives it back.
+            Listener(
+              onPointerDown: (_) => _talkDown(),
+              onPointerUp: (_) => _talkUp(),
+              onPointerCancel: (_) => _talkUp(),
+              child: Semantics(
+                button: true,
+                label: l.soundHoldToTalk,
+                child: AnimatedContainer(
+                  key: const Key('talk'),
+                  duration: const Duration(milliseconds: 120),
+                  height: 72,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: s.talking ? scheme.primary : scheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(36),
+                  ),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(s.talking ? Icons.mic : Icons.mic_none, color: s.talking ? scheme.onPrimary : scheme.onPrimaryContainer),
+                    const SizedBox(width: 8),
+                    Text(s.talking ? l.soundTalking : l.soundHoldToTalk,
+                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: s.talking ? scheme.onPrimary : scheme.onPrimaryContainer)),
+                  ]),
+                ),
+              ),
+            ),
+          ],
+          if ((cam?.talking ?? false) && !s.talking) ...[
+            const SizedBox(height: 8),
+            Text(l.soundSomeoneTalking, style: Theme.of(context).textTheme.bodyMedium),
+          ],
+          const SizedBox(height: 8),
+          if (playing != null)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(playing.sound == 'siren' ? Icons.campaign : Icons.record_voice_over, color: scheme.error),
+              title: Text(playing.sound == 'siren' ? l.soundSirenPlaying : l.soundMessagePlaying),
+              trailing: FilledButton.tonal(key: const Key('sound-stop'), onPressed: _stopSound, child: Text(l.soundStop)),
+            )
+          else
+            Row(children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  key: const Key('siren'),
+                  onPressed: cam?.online == true ? _siren : null,
+                  icon: const Icon(Icons.campaign_outlined),
+                  label: Text(l.soundSiren),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton.icon(
+                  key: const Key('message'),
+                  onPressed: cam?.online == true ? _message : null,
+                  icon: const Icon(Icons.record_voice_over_outlined),
+                  label: Text(l.soundMessage),
+                ),
+              ),
+            ]),
         ]),
       ),
     );

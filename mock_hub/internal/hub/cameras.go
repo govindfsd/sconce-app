@@ -20,6 +20,7 @@ func signEd(k ed25519.PrivateKey, msg []byte) []byte { return ed25519.Sign(k, ms
 func (h *Hub) Handler() http.Handler {
 	m := http.NewServeMux()
 	h.setupRoutes(m)
+	h.audioRoutes(m)
 	viewer, admin := api.RoleViewer, api.RoleAdmin
 	m.HandleFunc("GET /api/v1/hub", h.auth(viewer, h.getHub))
 	m.HandleFunc("PATCH /api/v1/hub", h.auth(admin, h.patchHub))
@@ -105,6 +106,10 @@ func (h *Hub) cameraViewLocked(c *camRec) api.Camera {
 	now := time.Now()
 	v.Armed = c.SetupState == "online" && !c.Privacy && rules.Armed(c.ID, c.Alerts, h.st.Mode, h.st.Modes, now, h.loc)
 	v.NightVision = c.Online && h.isNight(c, now)
+	if v.Sound != nil && !v.Sound.Until.After(now) {
+		v.Sound = nil
+	}
+	v.Talking = h.talk[c.ID] != ""
 	if c.Online {
 		v.LastSeenAt = &now
 		snap := now.Truncate(10 * time.Second)

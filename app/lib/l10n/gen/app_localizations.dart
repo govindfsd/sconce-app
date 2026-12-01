@@ -3381,6 +3381,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leave'**
   String get zonesDiscard;
+
+  /// No description provided for @soundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get soundTitle;
+
+  /// No description provided for @soundTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen and talk'**
+  String get soundTurnOn;
+
+  /// No description provided for @soundListening.
+  ///
+  /// In en, this message translates to:
+  /// **'You can hear the camera. Hold the button to talk through it.'**
+  String get soundListening;
+
+  /// No description provided for @soundHoldToTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to talk'**
+  String get soundHoldToTalk;
+
+  /// No description provided for @soundTalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Talking…'**
+  String get soundTalking;
+
+  /// No description provided for @soundTalkBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else is talking through this camera. Try again when they stop.'**
+  String get soundTalkBusy;
+
+  /// No description provided for @soundSomeoneTalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone in your home is talking through this camera.'**
+  String get soundSomeoneTalking;
+
+  /// No description provided for @soundMicDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'To talk, allow the microphone for Sconce in your phone\'s settings.'**
+  String get soundMicDenied;
+
+  /// No description provided for @soundSiren.
+  ///
+  /// In en, this message translates to:
+  /// **'Siren'**
+  String get soundSiren;
+
+  /// No description provided for @soundSirenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound the siren on {camera}?'**
+  String soundSirenTitle(String camera);
+
+  /// No description provided for @soundSirenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It plays loudly for 30 seconds. You can stop it sooner.'**
+  String get soundSirenBody;
+
+  /// No description provided for @soundSirenPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound siren'**
+  String get soundSirenPlay;
+
+  /// No description provided for @soundSirenPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Siren playing'**
+  String get soundSirenPlaying;
+
+  /// No description provided for @soundMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get soundMessage;
+
+  /// No description provided for @soundMessagePlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Message playing'**
+  String get soundMessagePlaying;
+
+  /// No description provided for @soundStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get soundStop;
+
+  /// No description provided for @soundPlayMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a message'**
+  String get soundPlayMessage;
+
+  /// No description provided for @soundNoMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet. Record one in Settings › Hub › Spoken messages.'**
+  String get soundNoMessages;
+
+  /// No description provided for @soundSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} s'**
+  String soundSeconds(int n);
+
+  /// No description provided for @messagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoken messages'**
+  String get messagesTitle;
+
+  /// No description provided for @messagesTileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Short recordings a camera can play'**
+  String get messagesTileHint;
+
+  /// No description provided for @messagesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a short message, like \"Please leave the parcel at the gate\". Anyone in your home can play it through a camera from live view.'**
+  String get messagesIntro;
+
+  /// No description provided for @messagesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet.'**
+  String get messagesNone;
+
+  /// No description provided for @messagesListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get messagesListen;
+
+  /// No description provided for @messagesRecordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a message'**
+  String get messagesRecordTitle;
+
+  /// No description provided for @messagesRecordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the button and speak, up to {seconds} seconds. The microphone is on only while you hold it.'**
+  String messagesRecordHint(int seconds);
+
+  /// No description provided for @messagesHoldToRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to record'**
+  String get messagesHoldToRecord;
+
+  /// No description provided for @messagesRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording… let go to finish'**
+  String get messagesRecording;
+
+  /// No description provided for @messagesListenTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen ({seconds} s)'**
+  String messagesListenTake(int seconds);
+
+  /// No description provided for @messagesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get messagesName;
+
+  /// No description provided for @messagesNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Parcel at the gate'**
+  String get messagesNameHint;
+
+  /// No description provided for @messagesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved \"{name}\"'**
+  String messagesSaved(String name);
+
+  /// No description provided for @messagesFull.
+  ///
+  /// In en, this message translates to:
+  /// **'The hub keeps {count} messages. Delete one to record another.'**
+  String messagesFull(int count);
+
+  /// No description provided for @messagesDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String messagesDeleteTitle(String name);
+
+  /// No description provided for @messagesDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is removed from the hub for everyone.'**
+  String get messagesDeleteBody;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get commonDelete;
 }
 
 class _AppLocalizationsDelegate

@@ -113,12 +113,30 @@ abstract class Camera with _$Camera {
 
     /// Turned off from the app: no video, snapshots, recording or alerts (contract 7.2).
     @Default(false) bool privacy,
+
+    /// What the camera's speaker is playing (siren or message), and whether someone talks (7.6a).
+    CameraSound? sound,
+    @Default(false) bool talking,
     @Default(Battery()) Battery battery,
     @JsonKey(name: 'wifi') @Default(WifiLink()) WifiLink wifi,
     @Default('') String firmware,
     DateTime? lastSnapshotAt,
   }) = _Camera;
   factory Camera.fromJson(Map<String, dynamic> json) => _$CameraFromJson(json);
+}
+
+@freezed
+abstract class CameraSound with _$CameraSound {
+  const factory CameraSound({required String sound, String? messageId, required DateTime until, String? startedBy}) = _CameraSound;
+  factory CameraSound.fromJson(Map<String, dynamic> json) => _$CameraSoundFromJson(json);
+}
+
+/// A recorded message kept on the hub, played on a camera's speaker (7.6a).
+@freezed
+abstract class SpokenMessage with _$SpokenMessage {
+  const factory SpokenMessage({required String id, required String name, required double durationS, @Default(0) int sizeBytes, DateTime? createdAt}) =
+      _SpokenMessage;
+  factory SpokenMessage.fromJson(Map<String, dynamic> json) => _$SpokenMessageFromJson(json);
 }
 
 @freezed

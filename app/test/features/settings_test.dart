@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 // Widget tests for profile, security, camera and hub settings, hub status, privacy and
 // deleting the account.
 import 'dart:io';
@@ -13,6 +15,10 @@ import 'package:sconce/data/hub/realtime.dart';
 import 'package:sconce/data/models/models.dart';
 import 'package:sconce/data/relay/relay_api.dart';
 import 'package:sconce/features/settings/profile_screen.dart';
+
+import 'package:sconce/features/onboarding/onboarding_providers.dart';
+import 'package:sconce/features/onboarding/setup_platform.dart';
+import 'package:sconce/features/settings/messages_screen.dart';
 
 import 'app_test_helpers.dart';
 
@@ -109,6 +115,23 @@ class SettingsHubClient extends HubClient {
     return (await hub()).copyWith(name: name);
   }
 
+  final spoken = <SpokenMessage>[];
+  @override
+  Future<List<SpokenMessage>> messages() async => List.of(spoken);
+  @override
+  Future<SpokenMessage> addMessage({required String name, required double durationS, required List<int> audio}) async {
+    calls.add('message:$name:${durationS.round()}:${audio.length}');
+    final m = SpokenMessage(id: 'm${spoken.length + 1}', name: name, durationS: durationS);
+    spoken.add(m);
+    return m;
+  }
+
+  @override
+  Future<void> deleteMessage(String id) async {
+    calls.add('delete-message:$id');
+    spoken.removeWhere((m) => m.id == id);
+  }
+
   @override
   Future<Storage> storage() async => const Storage(totalBytes: 125000000000, usedBytes: 41000000000, retention: Retention(estimatedDays: 23));
 }
@@ -123,7 +146,33 @@ class QuietRealtime extends HubRealtime {
   Future<void> dispose() async {}
 }
 
-Future<(SettingsRelay, SettingsHubClient)> openSettings(WidgetTester tester, {String role = 'owner', List<int>? photo}) async {
+class FakeRecorder implements MessageRecorder {
+  bool started = false;
+  @override
+  Future<void> start() async => started = true;
+  @override
+  Future<({Uint8List audio, double seconds})?> stop() async => (audio: Uint8List.fromList([1, 2, 3]), seconds: 4.2);
+  @override
+  Future<void> dispose() async {}
+}
+
+class FakePreview implements AudioPreview {
+  @override
+  Future<void> play(Uint8List audio) async {}
+  @override
+  Future<void> stop() async {}
+}
+
+class AllowMic implements PermissionGate {
+  @override
+  Future<PermissionResult> status(AppPermission p) async => PermissionResult.granted;
+  @override
+  Future<PermissionResult> request(AppPermission p) async => PermissionResult.granted;
+  @override
+  Future<void> openSettings() async {}
+}
+
+Future<(SettingsRelay, SettingsHubClient)> openSettings(WidgetTester tester, {String role = 'owner', List<int>? photo, List<Override> extra = const []}) async {
   phoneSize(tester);
   late SettingsRelay relay;
   late SettingsHubClient hub;
@@ -132,6 +181,7 @@ Future<(SettingsRelay, SettingsHubClient)> openSettings(WidgetTester tester, {St
     hubClientProvider.overrideWith((ref, id) async => hub = SettingsHubClient(ref.watch(relayApiProvider))),
     hubRealtimeProvider.overrideWith((ref, id) async => QuietRealtime(await ref.watch(hubClientProvider(id).future))),
     photoPickerProvider.overrideWithValue(() async => photo),
+    ...extra,
   ];
   final auth = await pumpApp(tester, overrides: overrides, hubsFromRelay: true);
   await auth.signUp(email: 'priya@example.com', password: 'password1', displayName: 'Priya');
@@ -246,6 +296,37 @@ void main() {
     await settleUntil(tester, find.text('Front door is turned off'));
     await tapAndSettle(tester, find.byKey(const Key('privacy-turn-on')));
     expect(hub.calls, contains('privacy:false'));
+  });
+
+  testWidgets('spoken messages: hold to record, name, save; delete asks first', (tester) async {
+    final recorder = FakeRecorder();
+    final (_, hub) = await openSettings(tester, extra: [
+      messageRecorderProvider.overrideWithValue(() => recorder),
+      audioPreviewProvider.overrideWithValue(FakePreview()),
+      permissionGateProvider.overrideWithValue(AllowMic()),
+    ]);
+    await open(tester, 'settings-hub');
+    await settleUntil(tester, find.byKey(const Key('hub-messages')));
+    await tapAndSettle(tester, find.byKey(const Key('hub-messages')));
+    await settleUntil(tester, find.text('No messages yet.'));
+
+    final g = await tester.startGesture(tester.getCenter(find.byKey(const Key('record-message'))));
+    await settle(tester);
+    expect(recorder.started, isTrue);
+    expect(find.text('Recording… let go to finish'), findsOneWidget);
+    await g.up();
+    await settle(tester);
+    expect(find.text('Listen (4 s)'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('message-name')), 'Parcel at the gate');
+    await tester.pump();
+    await tapAndSettle(tester, find.byKey(const Key('save-message')));
+    await settleUntil(tester, find.byKey(const Key('saved-m1')));
+    expect(hub.calls, contains('message:Parcel at the gate:4:3'));
+
+    await tapAndSettle(tester, find.byKey(const Key('delete-m1')));
+    await tapAndSettle(tester, find.byKey(const Key('confirm')));
+    await settleUntil(tester, find.text('No messages yet.'));
+    expect(hub.calls, contains('delete-message:m1'));
   });
 
   testWidgets('hub settings and status: rename, offline alerts, status rows, release', (tester) async {

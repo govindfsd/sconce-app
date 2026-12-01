@@ -76,7 +76,7 @@ class HubClient {
 
   /// Low-level: returns the streamed response (for images, clips and MJPEG). Non-2xx
   /// auth failures are retried once with a new token.
-  Future<HttpClientResponse> send(String method, String path, {Object? body, Map<String, String>? headers, bool retried = false}) async {
+  Future<HttpClientResponse> send(String method, String path, {Object? body, List<int>? rawBody, Map<String, String>? headers, bool retried = false}) async {
     final ep = await endpoint();
     final token = await tokens.get(hubId, force: retried);
     HttpClientResponse res;
@@ -87,6 +87,9 @@ class HubClient {
       if (body != null) {
         req.headers.contentType = ContentType.json;
         req.add(utf8.encode(jsonEncode(body)));
+      } else if (rawBody != null) {
+        req.contentLength = rawBody.length;
+        req.add(rawBody);
       }
       res = await req.close().timeout(const Duration(seconds: 20));
     } on HandshakeException {
@@ -94,13 +97,13 @@ class HubClient {
       throw ApiError(ApiError.pinMismatch);
     } catch (e) {
       await reconnect();
-      if (!retried) return send(method, path, body: body, headers: headers, retried: true);
+      if (!retried) return send(method, path, body: body, rawBody: rawBody, headers: headers, retried: true);
       throw ApiError(e is TimeoutException ? ApiError.timeout : ApiError.network);
     }
     if (res.statusCode == 401 && !retried) {
       await res.drain<void>();
       tokens.forget(hubId);
-      return send(method, path, body: body, headers: headers, retried: true);
+      return send(method, path, body: body, rawBody: rawBody, headers: headers, retried: true);
     }
     return res;
   }
@@ -201,12 +204,34 @@ class HubClient {
   Future<Storage> storage() async => Storage.fromJson(_m(await call('GET', '/storage')));
 
   // ---- live view ----
-  Future<LiveSession> startLive(String cameraId, {required String transport, String quality = 'low', String? sdpOffer}) async =>
+  Future<LiveSession> startLive(String cameraId, {required String transport, String quality = 'low', String? sdpOffer, bool audio = false}) async =>
       LiveSession.fromJson(_m(await call('POST', '/cameras/$cameraId/live', body: {
         'transport': transport,
         'quality': quality,
         'sdpOffer': ?sdpOffer,
+        if (audio) 'audio': true,
       })));
+
+  // ---- sound (7.6a) ----
+
+  /// Takes (or gives back) the talk turn. Throws ApiError TALK_BUSY while someone else talks.
+  Future<void> talk(String sessionId, {required bool on}) => call('POST', '/live/$sessionId/talk', body: {'on': on});
+  Future<void> playSiren(String cameraId, {int seconds = 30}) => call('POST', '/cameras/$cameraId/sound', body: {'sound': 'siren', 'seconds': seconds});
+  Future<void> playMessage(String cameraId, String messageId) => call('POST', '/cameras/$cameraId/sound', body: {'sound': 'message', 'messageId': messageId});
+  Future<void> stopSound(String cameraId) => call('DELETE', '/cameras/$cameraId/sound');
+  Future<List<SpokenMessage>> messages() async =>
+      ((_m(await call('GET', '/messages'))['items'] as List?) ?? const []).map((j) => SpokenMessage.fromJson(j as Map<String, dynamic>)).toList();
+  Future<List<int>> messageAudio(String id) => bytes('/messages/$id/audio');
+  Future<void> deleteMessage(String id) => call('DELETE', '/messages/$id');
+
+  /// Uploads a recording (AAC in MP4, at most 15 s).
+  Future<SpokenMessage> addMessage({required String name, required double durationS, required List<int> audio}) async {
+    final res = await send('POST', '/messages?name=${Uri.encodeQueryComponent(name)}&durationS=${durationS.toStringAsFixed(1)}',
+        headers: {'Content-Type': 'audio/mp4'}, rawBody: audio);
+    final text = await utf8.decodeStream(res);
+    if (res.statusCode != 201) throw ApiError.fromResponse(res.statusCode, text);
+    return SpokenMessage.fromJson(_m(jsonDecode(text)));
+  }
   Future<void> heartbeat(String sessionId) => call('POST', '/live/$sessionId/heartbeat');
   Future<LiveSession> setLiveQuality(String sessionId, String quality) async =>
       LiveSession.fromJson(_m(await call('PATCH', '/live/$sessionId', body: {'quality': quality})));

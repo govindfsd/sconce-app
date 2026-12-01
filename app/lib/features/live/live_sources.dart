@@ -44,6 +44,9 @@ abstract class LiveSource {
 
   Future<void> setQuality(String quality);
   Future<void> stop();
+
+  /// Phone microphone to the camera speaker (WebRTC with audio only; others ignore it).
+  Future<void> setMic(bool on);
 }
 
 /// MJPEG from the hub on the home network.
@@ -89,6 +92,9 @@ class MjpegSource implements LiveSource {
     final s = _session;
     if (s != null) await client.setLiveQuality(s.sessionId, quality);
   }
+
+  @override
+  Future<void> setMic(bool on) async {}
 
   @override
   Future<void> stop() async {
@@ -143,6 +149,9 @@ class SnapshotSource implements LiveSource {
 
   @override
   Future<void> setQuality(String quality) async {}
+
+  @override
+  Future<void> setMic(bool on) async {}
 
   @override
   Future<void> stop() async {

@@ -13,10 +13,16 @@ import '../../data/relay/relay_api.dart';
 import 'live_sources.dart';
 
 class WebRtcSource implements LiveSource {
-  WebRtcSource(this.client, this.relay, this.cameraId);
+  WebRtcSource(this.client, this.relay, this.cameraId, {this.audio = false});
   final HubClient client;
   final RelayApi relay;
   final String cameraId;
+
+  /// Sound both ways (contract 7.6a). Listening needs no permission; the microphone is only
+  /// opened when the person first holds Talk.
+  final bool audio;
+  RTCRtpSender? _audioSender;
+  MediaStream? _micStream;
 
   final _pictures = StreamController<LivePicture>.broadcast();
   RTCPeerConnection? _pc;
@@ -47,8 +53,12 @@ class WebRtcSource implements LiveSource {
     await renderer.initialize();
     _renderer = renderer;
 
-    // Video only for now. Two-way talk (Phase 2) adds an audio transceiver here.
     await pc.addTransceiver(kind: RTCRtpMediaType.RTCRtpMediaTypeVideo, init: RTCRtpTransceiverInit(direction: TransceiverDirection.RecvOnly));
+    if (audio) {
+      // The camera's microphone plays as it arrives; our sending side stays empty until Talk.
+      final t = await pc.addTransceiver(kind: RTCRtpMediaType.RTCRtpMediaTypeAudio, init: RTCRtpTransceiverInit(direction: TransceiverDirection.SendRecv));
+      _audioSender = t.sender;
+    }
     pc.onTrack = (e) {
       if (e.track.kind == 'video' && e.streams.isNotEmpty) renderer.srcObject = e.streams.first;
     };
@@ -65,7 +75,7 @@ class WebRtcSource implements LiveSource {
     await gathered.future.timeout(const Duration(seconds: 3), onTimeout: () {});
     final offer = await pc.getLocalDescription();
 
-    final s = await client.startLive(cameraId, transport: 'webrtc', quality: quality, sdpOffer: offer!.sdp);
+    final s = await client.startLive(cameraId, transport: 'webrtc', quality: quality, sdpOffer: offer!.sdp, audio: audio);
     _session = s;
     await pc.setRemoteDescription(RTCSessionDescription(s.sdpAnswer, 'answer'));
 
@@ -97,8 +107,29 @@ class WebRtcSource implements LiveSource {
   }
 
   @override
+  Future<void> setMic(bool on) async {
+    final sender = _audioSender;
+    if (sender == null) return;
+    if (on && _micStream == null) {
+      final mic = await navigator.mediaDevices.getUserMedia({'audio': true, 'video': false});
+      _micStream = mic;
+      await sender.replaceTrack(mic.getAudioTracks().first);
+    }
+    for (final t in _micStream?.getAudioTracks() ?? const <MediaStreamTrack>[]) {
+      t.enabled = on;
+    }
+  }
+
+  @override
   Future<void> stop() async {
     _stats?.cancel();
+    final mic = _micStream;
+    _micStream = null;
+    _audioSender = null;
+    for (final t in mic?.getTracks() ?? const <MediaStreamTrack>[]) {
+      await t.stop();
+    }
+    await mic?.dispose();
     final s = _session;
     _session = null;
     if (s != null) {

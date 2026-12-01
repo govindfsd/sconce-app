@@ -12,6 +12,8 @@
 	<string>To save snapshots and clips from your cameras to your photos.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>To scan the code on your hub or camera.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>To talk through your camera and to record messages it can play.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>To give your hub your home Wi-Fi details during setup.</string>
 	<key>NSAppTransportSecurity</key>

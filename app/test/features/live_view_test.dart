@@ -14,6 +14,8 @@ import 'package:sconce/data/models/models.dart';
 import 'package:sconce/data/relay/relay_api.dart';
 import 'package:sconce/features/home/home_controller.dart';
 import 'package:sconce/features/live/live_controller.dart';
+import 'package:sconce/features/onboarding/onboarding_providers.dart';
+import 'package:sconce/features/onboarding/setup_platform.dart';
 import 'package:sconce/features/live/live_sources.dart';
 
 import 'app_test_helpers.dart';
@@ -22,11 +24,12 @@ const hubId = 'HUB-1', camId = 'CAM-1';
 final jpeg = File('../mock_hub/internal/assets/media/frames/001.jpg').readAsBytesSync();
 
 class FakeSource implements LiveSource {
-  FakeSource(this.script);
+  FakeSource(this.script, {this.audio = false});
   final SourceScript script;
+  final bool audio;
   final controller = StreamController<LivePicture>.broadcast();
   @override
-  String get transport => 'mjpeg';
+  String get transport => audio ? 'webrtc' : 'mjpeg';
   @override
   Stream<LivePicture> get pictures => controller.stream;
   @override
@@ -50,9 +53,12 @@ class FakeSource implements LiveSource {
   Future<void> setQuality(String quality) async => script.qualities.add(quality);
   @override
   Future<void> stop() async => script.stops++;
+  @override
+  Future<void> setMic(bool on) async => script.mics.add(on);
 }
 
 class SourceScript {
+  final mics = <bool>[];
   final errors = <Object>[];
   final qualities = <String>[];
   int starts = 0, stops = 0, bytes = 0;
@@ -75,6 +81,30 @@ class FakeClient extends HubClient {
   Future<void> reconnect() async {}
   @override
   Future<void> heartbeat(String sessionId) async {}
+
+  static final sound = <String>[];
+  @override
+  Future<void> talk(String sessionId, {required bool on}) async => sound.add('talk:$on');
+  @override
+  Future<void> playSiren(String cameraId, {int seconds = 30}) async => sound.add('siren:$seconds');
+  @override
+  Future<void> playMessage(String cameraId, String messageId) async => sound.add('message:$messageId');
+  @override
+  Future<List<SpokenMessage>> messages() async => const [SpokenMessage(id: 'm1', name: 'Parcel at the gate', durationS: 4)];
+}
+
+class AllowAll implements PermissionGate {
+  final asked = <AppPermission>[];
+  @override
+  Future<PermissionResult> status(AppPermission p) async => asked.contains(p) ? PermissionResult.granted : PermissionResult.denied;
+  @override
+  Future<PermissionResult> request(AppPermission p) async {
+    asked.add(p);
+    return PermissionResult.granted;
+  }
+
+  @override
+  Future<void> openSettings() async {}
 }
 
 class FakeHome extends HomeController {
@@ -129,8 +159,9 @@ Future<(SourceScript, FakeSaver)> openLive(WidgetTester tester, {NetworkKind net
     homeProvider(hubId).overrideWith(() => FakeHome(hubId)),
     networkKindProvider.overrideWith((ref) => Stream.value(net)),
     mediaSaverProvider.overrideWithValue(saver),
+    permissionGateProvider.overrideWithValue(AllowAll()),
     liveTimingsProvider.overrideWithValue(const LiveTimings(stallAfter: Duration(milliseconds: 600), restartAfter: Duration(seconds: 30))),
-    liveSourceFactoryProvider.overrideWithValue((client, cameraId, {required remote, required fallback}) => FakeSource(script)),
+    liveSourceFactoryProvider.overrideWithValue((client, cameraId, {required remote, required fallback, audio = false}) => FakeSource(script, audio: audio)),
   ];
   final auth = await pumpApp(tester, overrides: overrides);
   await auth.signUp(email: 'priya@example.com', password: 'password1', displayName: 'Priya');
@@ -141,6 +172,49 @@ Future<(SourceScript, FakeSaver)> openLive(WidgetTester tester, {NetworkKind net
 }
 
 void main() {
+  testWidgets('sound: listen switches to WebRTC with audio; hold to talk; siren asks first; messages', (tester) async {
+    FakeClient.sound.clear();
+    final (script, _) = await openLive(tester);
+    script.current!.frame();
+    await tester.pump();
+    final sound = find.byKey(const Key('sound-on'));
+    await tester.scrollUntilVisible(sound, 200, scrollable: find.byType(Scrollable).last);
+    await tester.tap(sound);
+    await advance(tester, const Duration(milliseconds: 300));
+    expect(script.current!.audio, isTrue, reason: 'restarted with audio');
+    script.current!.frame();
+    await tester.pump();
+
+    // Hold to talk: microphone on and the talk turn taken; letting go gives both back.
+    final talk = find.byKey(const Key('talk'));
+    await tester.ensureVisible(talk);
+    final g = await tester.startGesture(tester.getCenter(talk));
+    await advance(tester, const Duration(milliseconds: 200));
+    expect(find.text('Talking…'), findsOneWidget);
+    expect(script.mics, [true]);
+    await g.up();
+    await advance(tester, const Duration(milliseconds: 200));
+    expect(script.mics, [true, false]);
+    expect(FakeClient.sound, ['talk:true', 'talk:false']);
+
+    // Siren only after confirming.
+    await tester.ensureVisible(find.byKey(const Key('siren')));
+    await tester.tap(find.byKey(const Key('siren')));
+    await advance(tester);
+    expect(find.text('Sound the siren on Front door?'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('siren-confirm')));
+    await advance(tester);
+    expect(FakeClient.sound.last, 'siren:30');
+
+    // A recorded message.
+    await tester.ensureVisible(find.byKey(const Key('message')));
+    await tester.tap(find.byKey(const Key('message')));
+    await advance(tester, const Duration(milliseconds: 400));
+    await tester.tap(find.text('Parcel at the gate'));
+    await advance(tester);
+    expect(FakeClient.sound.last, 'message:m1');
+  });
+
   testWidgets('playing at home: picture, night vision, path, quality, snapshot', (tester) async {
     final (script, saver) = await openLive(tester);
     expect(find.text('Connecting to the camera…'), findsOneWidget);

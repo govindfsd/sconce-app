@@ -1,9 +1,13 @@
 package e2e
 
 import (
+	"encoding/json"
 	"net/http"
+	"strings"
 	"testing"
 	"time"
+
+	"github.com/pion/webrtc/v4"
 
 	"sconce.dev/mockhub/internal/api"
 )
@@ -75,5 +79,106 @@ func TestActivityZones(t *testing.T) {
 	must(t, do(t, local, "GET", e.localURL("/api/v1/cameras/"+camID+"/alerts"), tok, nil), 200).json(t, &back)
 	if len(back.Zones) != 2 || back.Zones[1].Kind != "ignore" {
 		t.Fatalf("zones not kept: %+v", back.Zones)
+	}
+}
+
+// audioOffer makes a WebRTC offer with video to receive and audio both ways.
+func audioOffer(t *testing.T) (*webrtc.PeerConnection, string) {
+	pc, err := webrtc.NewPeerConnection(webrtc.Configuration{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = pc.Close() })
+	if _, err := pc.AddTransceiverFromKind(webrtc.RTPCodecTypeVideo, webrtc.RTPTransceiverInit{Direction: webrtc.RTPTransceiverDirectionRecvonly}); err != nil {
+		t.Fatal(err)
+	}
+	mic, _ := webrtc.NewTrackLocalStaticSample(webrtc.RTPCodecCapability{MimeType: webrtc.MimeTypeOpus}, "audio", "phone")
+	if _, err := pc.AddTrack(mic); err != nil {
+		t.Fatal(err)
+	}
+	offer, _ := pc.CreateOffer(nil)
+	gathered := webrtc.GatheringCompletePromise(pc)
+	_ = pc.SetLocalDescription(offer)
+	<-gathered
+	return pc, pc.LocalDescription().SDP
+}
+
+// Two-way talk: audio in the answer, one person talks at a time, the turn ends with the session.
+func TestTalkSirenMessages(t *testing.T) {
+	e, tok, camID := setupClaimed(t)
+	local := e.localClient()
+
+	start := func() api.LiveSession {
+		pc, offer := audioOffer(t)
+		var ls api.LiveSession
+		must(t, do(t, local, "POST", e.localURL("/api/v1/cameras/"+camID+"/live"), tok,
+			api.LiveRequest{Transport: "webrtc", SDPOffer: offer, Audio: true}), 201).json(t, &ls)
+		if ls.SDPAnswer == nil || !strings.Contains(*ls.SDPAnswer, "m=audio") || !strings.Contains(*ls.SDPAnswer, "opus") {
+			t.Fatal("answer has no audio")
+		}
+		_ = pc.SetRemoteDescription(webrtc.SessionDescription{Type: webrtc.SDPTypeAnswer, SDP: *ls.SDPAnswer})
+		return ls
+	}
+	a, b := start(), start()
+	talk := func(s api.LiveSession, on bool) resp {
+		return do(t, local, "POST", e.localURL("/api/v1/live/"+s.SessionID+"/talk"), tok, map[string]bool{"on": on})
+	}
+	must(t, talk(a, true), 204)
+	if r := talk(b, true); r.status != 409 || r.code() != "TALK_BUSY" {
+		t.Fatalf("second talker: %d %s", r.status, r.code())
+	}
+	var c api.Camera
+	must(t, do(t, local, "GET", e.localURL("/api/v1/cameras/"+camID), tok, nil), 200).json(t, &c)
+	if !c.Talking {
+		t.Fatal("camera does not show someone talking")
+	}
+	// Ending a's session gives the turn back.
+	must(t, do(t, local, "DELETE", e.localURL("/api/v1/live/"+a.SessionID), tok, nil), 204)
+	must(t, talk(b, true), 204)
+	must(t, talk(b, false), 204)
+	must(t, do(t, local, "DELETE", e.localURL("/api/v1/live/"+b.SessionID), tok, nil), 204)
+
+	// Siren: plays, shows on the camera, stops.
+	var played struct{ Playing api.Sound }
+	must(t, do(t, local, "POST", e.localURL("/api/v1/cameras/"+camID+"/sound"), tok, map[string]any{"sound": "siren", "seconds": 10}), 202).json(t, &played)
+	if played.Playing.Sound != "siren" || time.Until(played.Playing.Until) < 8*time.Second {
+		t.Fatalf("siren: %+v", played.Playing)
+	}
+	must(t, do(t, local, "GET", e.localURL("/api/v1/cameras/"+camID), tok, nil), 200).json(t, &c)
+	if c.Sound == nil {
+		t.Fatal("camera does not show the siren")
+	}
+	must(t, do(t, local, "DELETE", e.localURL("/api/v1/cameras/"+camID+"/sound"), tok, nil), 204)
+	must(t, do(t, local, "GET", e.localURL("/api/v1/cameras/"+camID), tok, nil), 200).json(t, &c)
+	if c.Sound != nil {
+		t.Fatal("siren still playing after stop")
+	}
+
+	// A recorded message: upload, list, play on the camera, fetch, delete.
+	req, _ := http.NewRequest("POST", e.localURL("/api/v1/messages?name=Please+wait&durationS=4.5"), strings.NewReader("fake-aac-bytes"))
+	req.Header.Set("Authorization", "Bearer "+tok)
+	req.Header.Set("Content-Type", "audio/mp4")
+	res, err := local.Do(req)
+	if err != nil || res.StatusCode != 201 {
+		t.Fatalf("upload: %v %v", err, res)
+	}
+	var m api.SpokenMessage
+	_ = json.NewDecoder(res.Body).Decode(&m)
+	res.Body.Close()
+	var list struct{ Items []api.SpokenMessage }
+	must(t, do(t, local, "GET", e.localURL("/api/v1/messages"), tok, nil), 200).json(t, &list)
+	if len(list.Items) != 1 || list.Items[0].Name != "Please wait" {
+		t.Fatalf("messages: %+v", list.Items)
+	}
+	must(t, do(t, local, "POST", e.localURL("/api/v1/cameras/"+camID+"/sound"), tok, map[string]any{"sound": "message", "messageId": m.ID}), 202)
+	if r := must(t, do(t, local, "GET", e.localURL("/api/v1/messages/"+m.ID+"/audio"), tok, nil), 200); string(r.body) != "fake-aac-bytes" {
+		t.Fatal("audio not returned")
+	}
+	must(t, do(t, local, "DELETE", e.localURL("/api/v1/messages/"+m.ID), tok, nil), 204)
+
+	// Off for privacy: no sound either.
+	must(t, do(t, local, "PATCH", e.localURL("/api/v1/cameras/"+camID), tok, map[string]any{"privacy": true}), 200)
+	if r := do(t, local, "POST", e.localURL("/api/v1/cameras/"+camID+"/sound"), tok, map[string]any{"sound": "siren"}); r.code() != "CAMERA_PRIVATE" {
+		t.Fatalf("siren while private: %d %s", r.status, r.code())
 	}
 }

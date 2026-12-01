@@ -89,7 +89,10 @@ type Camera struct {
 	Armed       bool       `json:"armed"`
 	NightVision bool       `json:"nightVision"`
 	// Privacy: turned off from the app. No video, snapshots, recording or alerts.
-	Privacy        bool       `json:"privacy"`
+	Privacy bool `json:"privacy"`
+	// Sound is set while the speaker plays a siren or message; Talking while someone talks.
+	Sound          *Sound     `json:"sound"`
+	Talking        bool       `json:"talking"`
 	Battery        Battery    `json:"battery"`
 	WiFi           WiFiLink   `json:"wifi"`
 	Firmware       string     `json:"firmware"`
@@ -221,6 +224,26 @@ type LiveRequest struct {
 	Transport string `json:"transport"`
 	Quality   string `json:"quality"`
 	SDPOffer  string `json:"sdpOffer,omitempty"`
+	// Audio adds sound both ways (WebRTC only): the camera's microphone to the phone, and the
+	// phone's microphone to the camera's speaker while this session holds the talk turn.
+	Audio bool `json:"audio,omitempty"`
+}
+
+// Sound is what the camera's speaker is playing (section 7.2a).
+type Sound struct {
+	Sound     string    `json:"sound"` // siren | message
+	MessageID *string   `json:"messageId"`
+	Until     time.Time `json:"until"`
+	StartedBy string    `json:"startedBy"`
+}
+
+// SpokenMessage is a recorded message kept on the hub, played on a camera's speaker.
+type SpokenMessage struct {
+	ID        string    `json:"id"`
+	Name      string    `json:"name"`
+	DurationS float64   `json:"durationS"`
+	SizeBytes int       `json:"sizeBytes"`
+	CreatedAt time.Time `json:"createdAt"`
 }
 
 type LiveSession struct {
