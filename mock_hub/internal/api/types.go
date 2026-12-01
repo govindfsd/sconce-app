@@ -111,6 +111,16 @@ type Alerts struct {
 	Enabled     bool     `json:"enabled"`
 	Sensitivity string   `json:"sensitivity"`
 	Schedule    Schedule `json:"schedule"`
+	Zones       []Zone   `json:"zones"`
+}
+
+// Zone is an area drawn on the camera picture (section 7.2). Points are fractions of the
+// picture's width and height, clockwise or not.
+type Zone struct {
+	ID     string       `json:"id"`
+	Name   string       `json:"name"`
+	Kind   string       `json:"kind"` // alert | ignore
+	Points [][2]float64 `json:"points"`
 }
 
 type ModeList struct {

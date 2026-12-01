@@ -146,6 +146,43 @@ void main() {
     expect(find.text('That change was not saved. Check your connection and try again.'), findsWidgets);
   });
 
+  testWidgets('activity zones: add, drag a corner, ignore an area, save; leaving asks first', (tester) async {
+    final client = await openSettings(tester);
+    await tapAndSettle(tester, find.byKey(const Key('settings-camera-$camId')));
+    await settleUntil(tester, find.byKey(const Key('cam-alerts')));
+    await tapAndSettle(tester, find.byKey(const Key('cam-alerts')));
+    await settleUntil(tester, find.byKey(const Key('zones')));
+    expect(find.text('Whole picture'), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(const Key('zones')));
+    await settleUntil(tester, find.byKey(const Key('zone-add')));
+    expect(find.textContaining('No picture from the camera'), findsOneWidget); // camera offline in this fake
+    expect(find.textContaining('Movement anywhere in the picture'), findsOneWidget);
+
+    // A gate zone: drag its first corner to the top-left.
+    await tapAndSettle(tester, find.byKey(const Key('zone-add')));
+    expect(find.textContaining('Only movement inside the green areas'), findsOneWidget);
+    await tester.drag(find.byKey(const Key('corner-0')), const Offset(-60, -40));
+    await settle(tester);
+    await tapAndSettle(tester, find.byKey(const Key('zone-add-corner')));
+    expect(find.byKey(const Key('corner-4')), findsOneWidget);
+
+    // A second zone, set to ignore.
+    await tapAndSettle(tester, find.byKey(const Key('zone-add')));
+    await tapAndSettle(tester, find.descendant(of: find.byKey(const Key('zone-kind-z2')), matching: find.text('Ignore here')));
+
+    // Leaving asks first; keep editing, then save.
+    await tester.tap(find.byTooltip('Back').last);
+    await settle(tester);
+    expect(find.text('Leave without saving the zones?'), findsOneWidget);
+    await tapAndSettle(tester, find.text('Keep editing'));
+    await tapAndSettle(tester, find.byKey(const Key('zones-save')));
+    final zones = client.alertsValue.zones;
+    expect(zones.map((z) => z.kind), ['alert', 'ignore']);
+    expect(zones.first.points, hasLength(5));
+    expect(zones.first.points.first[0], lessThan(0.3), reason: 'the dragged corner moved left');
+    await settleUntil(tester, find.text('2 zones'));
+  });
+
   testWidgets('schedule: presets save; custom ranges are checked before saving', (tester) async {
     final client = await openSettings(tester);
     await tapAndSettle(tester, find.byKey(const Key('settings-camera-$camId')));

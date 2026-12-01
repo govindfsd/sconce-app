@@ -6,6 +6,7 @@ import '../features/account/auth_screens.dart';
 import '../features/alerts/camera_alerts_screen.dart';
 import '../features/alerts/modes_screen.dart';
 import '../features/alerts/notification_settings_screen.dart';
+import '../features/alerts/zones_screen.dart';
 import '../features/events/event_detail_screen.dart';
 import '../features/events/events_screen.dart';
 import '../features/events/storage_screen.dart';
@@ -91,6 +92,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/settings/camera/:hubId/:cameraId/schedule',
         builder: (_, st) => ScheduleScreen(hubId: st.pathParameters['hubId']!, cameraId: st.pathParameters['cameraId']!),
+      ),
+      GoRoute(
+        path: '/settings/camera/:hubId/:cameraId/zones',
+        builder: (_, st) => ZonesScreen(hubId: st.pathParameters['hubId']!, cameraId: st.pathParameters['cameraId']!),
       ),
       GoRoute(path: '/event/:hubId/:eventId', builder: (_, st) => EventDetailScreen(hubId: st.pathParameters['hubId']!, eventId: st.pathParameters['eventId']!)),
       GoRoute(path: '/storage/:hubId', builder: (_, st) => StorageScreen(hubId: st.pathParameters['hubId']!)),

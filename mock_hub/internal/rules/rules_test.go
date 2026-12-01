@@ -112,3 +112,29 @@ func TestParseClock(t *testing.T) {
 		}
 	}
 }
+
+func TestZoneFixtures(t *testing.T) {
+	raw, err := os.ReadFile("../../../contract/fixtures/zone_cases.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var f struct {
+		Cases []struct {
+			Name   string     `json:"name"`
+			Zones  []api.Zone `json:"zones"`
+			X, Y   float64
+			Expect bool `json:"expect"`
+		} `json:"cases"`
+	}
+	if err := json.Unmarshal(raw, &f); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range f.Cases {
+		if err := validateZones(c.Zones); err != nil {
+			t.Errorf("%s: fixture zones invalid: %v", c.Name, err)
+		}
+		if got := InActiveArea(c.Zones, c.X, c.Y); got != c.Expect {
+			t.Errorf("%s: got %v, want %v", c.Name, got, c.Expect)
+		}
+	}
+}

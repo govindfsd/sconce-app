@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"math/rand/v2"
 	"net/http"
@@ -66,7 +67,12 @@ func (h *Hub) getStorage(w http.ResponseWriter, r *http.Request) error {
 
 // RaiseEvent creates an event as the real hub would after detection, and sends alerts.
 // cameraID is empty for hub events.
-func (h *Hub) RaiseEvent(typ, cameraID string) (*api.Event, error) {
+// ErrOutsideZones: the movement was outside the camera's activity zones, so no event.
+var ErrOutsideZones = errors.New("movement outside the activity zones")
+
+// RaiseEvent makes an event as if the camera saw it. at, when set, is where the movement was
+// (fractions of the picture); movement outside the camera's activity zones makes no event.
+func (h *Hub) RaiseEvent(typ, cameraID string, at *[2]float64) (*api.Event, error) {
 	kind, ok := EventTypes[typ]
 	if !ok {
 		return nil, api.Validation("type", "Unknown event type "+typ+".")
@@ -97,6 +103,9 @@ func (h *Hub) RaiseEvent(typ, cameraID string) (*api.Event, error) {
 		}
 		if cam.Privacy && capturing(typ) {
 			return nil, errPrivate()
+		}
+		if at != nil && (typ == "motion" || typ == "person") && !rules.InActiveArea(cam.Alerts.Zones, at[0], at[1]) {
+			return nil, ErrOutsideZones
 		}
 	}
 	return h.createEventLocked(typ, cam, 0), nil
@@ -211,7 +220,7 @@ func (h *Hub) eventGenerator(ctx context.Context) {
 			h.mu.Lock()
 			var online []*camRec
 			for _, c := range h.st.Cameras {
-				if c.Online {
+				if c.Online && !c.Privacy {
 					online = append(online, c)
 				}
 			}
@@ -220,7 +229,11 @@ func (h *Hub) eventGenerator(ctx context.Context) {
 				if h.cfg.Person && rand.IntN(2) == 0 {
 					typ = "person"
 				}
-				h.createEventLocked(typ, online[rand.IntN(len(online))], 0)
+				// Movement somewhere in the picture: the camera's activity zones decide.
+				cam := online[rand.IntN(len(online))]
+				if rules.InActiveArea(cam.Alerts.Zones, rand.Float64(), rand.Float64()) {
+					h.createEventLocked(typ, cam, 0)
+				}
 			}
 			h.mu.Unlock()
 		}

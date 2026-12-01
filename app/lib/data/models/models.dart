@@ -139,8 +139,22 @@ abstract class Alerts with _$Alerts {
     @Default(true) bool enabled,
     @Default('medium') String sensitivity,
     @Default(Schedule()) Schedule schedule,
+    @Default(<Zone>[]) List<Zone> zones,
   }) = _Alerts;
   factory Alerts.fromJson(Map<String, dynamic> json) => _$AlertsFromJson(json);
+}
+
+/// An activity zone drawn on the camera picture (contract 7.2). Points are fractions of the
+/// picture's width and height.
+@freezed
+abstract class Zone with _$Zone {
+  const factory Zone({
+    required String id,
+    @Default('') String name,
+    @Default('alert') String kind, // alert | ignore
+    required List<List<double>> points,
+  }) = _Zone;
+  factory Zone.fromJson(Map<String, dynamic> json) => _$ZoneFromJson(json);
 }
 
 // ---- modes and notification settings (7.3) ----

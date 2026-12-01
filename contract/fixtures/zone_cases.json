@@ -1,0 +1,34 @@
+{
+  "about": "Activity zones (contract 7.2): may movement centred at (x, y) alert? Points are fractions of the picture.",
+  "cases": [
+    { "name": "no zones: everywhere counts", "zones": [], "x": 0.9, "y": 0.9, "expect": true },
+    { "name": "inside the only alert zone", "zones": [
+        { "id": "z1", "name": "Gate", "kind": "alert", "points": [[0.1,0.1],[0.5,0.1],[0.5,0.5],[0.1,0.5]] } ],
+      "x": 0.3, "y": 0.3, "expect": true },
+    { "name": "outside every alert zone", "zones": [
+        { "id": "z1", "name": "Gate", "kind": "alert", "points": [[0.1,0.1],[0.5,0.1],[0.5,0.5],[0.1,0.5]] } ],
+      "x": 0.8, "y": 0.3, "expect": false },
+    { "name": "ignore zone only: road is ignored", "zones": [
+        { "id": "z1", "name": "Road", "kind": "ignore", "points": [[0,0.8],[1,0.8],[1,1],[0,1]] } ],
+      "x": 0.5, "y": 0.9, "expect": false },
+    { "name": "ignore zone only: elsewhere counts", "zones": [
+        { "id": "z1", "name": "Road", "kind": "ignore", "points": [[0,0.8],[1,0.8],[1,1],[0,1]] } ],
+      "x": 0.5, "y": 0.4, "expect": true },
+    { "name": "ignore wins where it overlaps an alert zone", "zones": [
+        { "id": "z1", "name": "Drive", "kind": "alert", "points": [[0,0],[1,0],[1,1],[0,1]] },
+        { "id": "z2", "name": "Tree", "kind": "ignore", "points": [[0.6,0.1],[0.9,0.1],[0.9,0.4],[0.6,0.4]] } ],
+      "x": 0.7, "y": 0.2, "expect": false },
+    { "name": "triangle: inside", "zones": [
+        { "id": "z1", "name": "Steps", "kind": "alert", "points": [[0.2,0.9],[0.5,0.2],[0.8,0.9]] } ],
+      "x": 0.5, "y": 0.7, "expect": true },
+    { "name": "triangle: beside it", "zones": [
+        { "id": "z1", "name": "Steps", "kind": "alert", "points": [[0.2,0.9],[0.5,0.2],[0.8,0.9]] } ],
+      "x": 0.25, "y": 0.3, "expect": false },
+    { "name": "concave shape: in the notch is outside", "zones": [
+        { "id": "z1", "name": "L", "kind": "alert", "points": [[0.1,0.1],[0.4,0.1],[0.4,0.6],[0.9,0.6],[0.9,0.9],[0.1,0.9]] } ],
+      "x": 0.7, "y": 0.3, "expect": false },
+    { "name": "concave shape: in the foot is inside", "zones": [
+        { "id": "z1", "name": "L", "kind": "alert", "points": [[0.1,0.1],[0.4,0.1],[0.4,0.6],[0.9,0.6],[0.9,0.9],[0.1,0.9]] } ],
+      "x": 0.7, "y": 0.75, "expect": true }
+  ]
+}

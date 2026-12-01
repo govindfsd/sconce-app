@@ -111,6 +111,14 @@ class _Body extends StatelessWidget {
         enabled: a.enabled,
         onTap: edit ? () => context.push('/settings/camera/$hubId/${state.camera.id}/schedule') : null,
       ),
+      ListTile(
+        key: const Key('zones'),
+        title: Text(l.zonesTitle),
+        subtitle: Text(a.zones.isEmpty ? l.zonesTileNone : l.zonesTileCount(a.zones.length)),
+        trailing: edit ? const Icon(Icons.chevron_right) : null,
+        enabled: a.enabled,
+        onTap: edit ? () => context.push('/settings/camera/$hubId/${state.camera.id}/zones') : null,
+      ),
       const Divider(height: 24),
       ListTile(
         key: const Key('snooze'),

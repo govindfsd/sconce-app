@@ -3547,7 +3547,7 @@ as List<Window>,
 /// @nodoc
 mixin _$Alerts {
 
- bool get enabled; String get sensitivity; Schedule get schedule;
+ bool get enabled; String get sensitivity; Schedule get schedule; List<Zone> get zones;
 /// Create a copy of Alerts
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -3561,20 +3561,20 @@ $AlertsCopyWith<Alerts> get copyWith => _$AlertsCopyWithImpl<Alerts>(this as Ale
 @override
 bool operator ==(Object other) {
   final _this = this as Alerts;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Alerts&&(identical(other.enabled, _this.enabled) || other.enabled == _this.enabled)&&(identical(other.sensitivity, _this.sensitivity) || other.sensitivity == _this.sensitivity)&&(identical(other.schedule, _this.schedule) || other.schedule == _this.schedule));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Alerts&&(identical(other.enabled, _this.enabled) || other.enabled == _this.enabled)&&(identical(other.sensitivity, _this.sensitivity) || other.sensitivity == _this.sensitivity)&&(identical(other.schedule, _this.schedule) || other.schedule == _this.schedule)&&const DeepCollectionEquality().equals(other.zones, _this.zones));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Alerts;
-  return Object.hash(runtimeType,_this.enabled,_this.sensitivity,_this.schedule);
+  return Object.hash(runtimeType,_this.enabled,_this.sensitivity,_this.schedule,const DeepCollectionEquality().hash(_this.zones));
 }
 
 @override
 String toString() {
   final _this = this as Alerts;
-  return 'Alerts(enabled: ${_this.enabled}, sensitivity: ${_this.sensitivity}, schedule: ${_this.schedule})';
+  return 'Alerts(enabled: ${_this.enabled}, sensitivity: ${_this.sensitivity}, schedule: ${_this.schedule}, zones: ${_this.zones})';
 }
 
 
@@ -3585,7 +3585,7 @@ abstract mixin class $AlertsCopyWith<$Res>  {
   factory $AlertsCopyWith(Alerts value, $Res Function(Alerts) _then) = _$AlertsCopyWithImpl;
 @useResult
 $Res call({
- bool enabled, String sensitivity, Schedule schedule
+ bool enabled, String sensitivity, Schedule schedule, List<Zone> zones
 });
 
 
@@ -3602,12 +3602,13 @@ class _$AlertsCopyWithImpl<$Res>
 
 /// Create a copy of Alerts
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? enabled = null,Object? sensitivity = null,Object? schedule = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? enabled = null,Object? sensitivity = null,Object? schedule = null,Object? zones = null,}) {
   return _then(Alerts(
 enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
 as bool,sensitivity: null == sensitivity ? _self.sensitivity : sensitivity // ignore: cast_nullable_to_non_nullable
 as String,schedule: null == schedule ? _self.schedule : schedule // ignore: cast_nullable_to_non_nullable
-as Schedule,
+as Schedule,zones: null == zones ? _self.zones : zones // ignore: cast_nullable_to_non_nullable
+as List<Zone>,
   ));
 }
 /// Create a copy of Alerts
@@ -3701,10 +3702,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool enabled,  String sensitivity,  Schedule schedule)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool enabled,  String sensitivity,  Schedule schedule,  List<Zone> zones)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Alerts() when $default != null:
-return $default(_that.enabled,_that.sensitivity,_that.schedule);case _:
+return $default(_that.enabled,_that.sensitivity,_that.schedule,_that.zones);case _:
   return orElse();
 
 }
@@ -3722,10 +3723,10 @@ return $default(_that.enabled,_that.sensitivity,_that.schedule);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool enabled,  String sensitivity,  Schedule schedule)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool enabled,  String sensitivity,  Schedule schedule,  List<Zone> zones)  $default,) {final _that = this;
 switch (_that) {
 case _Alerts():
-return $default(_that.enabled,_that.sensitivity,_that.schedule);case _:
+return $default(_that.enabled,_that.sensitivity,_that.schedule,_that.zones);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -3742,10 +3743,10 @@ return $default(_that.enabled,_that.sensitivity,_that.schedule);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool enabled,  String sensitivity,  Schedule schedule)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool enabled,  String sensitivity,  Schedule schedule,  List<Zone> zones)?  $default,) {final _that = this;
 switch (_that) {
 case _Alerts() when $default != null:
-return $default(_that.enabled,_that.sensitivity,_that.schedule);case _:
+return $default(_that.enabled,_that.sensitivity,_that.schedule,_that.zones);case _:
   return null;
 
 }
@@ -3757,12 +3758,19 @@ return $default(_that.enabled,_that.sensitivity,_that.schedule);case _:
 @JsonSerializable()
 
 class _Alerts implements Alerts {
-  const _Alerts({this.enabled = true, this.sensitivity = 'medium', this.schedule = const Schedule()});
+  const _Alerts({this.enabled = true, this.sensitivity = 'medium', this.schedule = const Schedule(),  List<Zone> zones = const <Zone>[]}): _zones = zones;
   factory _Alerts.fromJson(Map<String, dynamic> json) => _$AlertsFromJson(json);
 
 @override@JsonKey() final  bool enabled;
 @override@JsonKey() final  String sensitivity;
 @override@JsonKey() final  Schedule schedule;
+ final  List<Zone> _zones;
+@override@JsonKey() List<Zone> get zones {
+  if (_zones is EqualUnmodifiableListView) return _zones;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_zones);
+}
+
 
 /// Create a copy of Alerts
 /// with the given fields replaced by the non-null parameter values.
@@ -3777,18 +3785,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Alerts&&(identical(other.enabled, enabled) || other.enabled == enabled)&&(identical(other.sensitivity, sensitivity) || other.sensitivity == sensitivity)&&(identical(other.schedule, schedule) || other.schedule == schedule));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Alerts&&(identical(other.enabled, enabled) || other.enabled == enabled)&&(identical(other.sensitivity, sensitivity) || other.sensitivity == sensitivity)&&(identical(other.schedule, schedule) || other.schedule == schedule)&&const DeepCollectionEquality().equals(other.zones, _zones));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,enabled,sensitivity,schedule);
+    return Object.hash(runtimeType,enabled,sensitivity,schedule,const DeepCollectionEquality().hash(_zones));
 }
 
 @override
 String toString() {
-    return 'Alerts(enabled: $enabled, sensitivity: $sensitivity, schedule: $schedule)';
+    return 'Alerts(enabled: $enabled, sensitivity: $sensitivity, schedule: $schedule, zones: $zones)';
 }
 
 
@@ -3799,7 +3807,7 @@ abstract mixin class _$AlertsCopyWith<$Res> implements $AlertsCopyWith<$Res> {
   factory _$AlertsCopyWith(_Alerts value, $Res Function(_Alerts) _then) = __$AlertsCopyWithImpl;
 @override @useResult
 $Res call({
- bool enabled, String sensitivity, Schedule schedule
+ bool enabled, String sensitivity, Schedule schedule, List<Zone> zones
 });
 
 
@@ -3816,12 +3824,13 @@ class __$AlertsCopyWithImpl<$Res>
 
 /// Create a copy of Alerts
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? enabled = null,Object? sensitivity = null,Object? schedule = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? enabled = null,Object? sensitivity = null,Object? schedule = null,Object? zones = null,}) {
   return _then(_Alerts(
 enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
 as bool,sensitivity: null == sensitivity ? _self.sensitivity : sensitivity // ignore: cast_nullable_to_non_nullable
 as String,schedule: null == schedule ? _self.schedule : schedule // ignore: cast_nullable_to_non_nullable
-as Schedule,
+as Schedule,zones: null == zones ? _self._zones : zones // ignore: cast_nullable_to_non_nullable
+as List<Zone>,
   ));
 }
 
@@ -3835,6 +3844,291 @@ $ScheduleCopyWith<$Res> get schedule {
     return _then(_self.copyWith(schedule: value));
   });
 }
+}
+
+
+/// @nodoc
+mixin _$Zone {
+
+ String get id; String get name; String get kind; List<List<double>> get points;
+/// Create a copy of Zone
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ZoneCopyWith<Zone> get copyWith => _$ZoneCopyWithImpl<Zone>(this as Zone, _$identity);
+
+  /// Serializes this Zone to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Zone;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Zone&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&const DeepCollectionEquality().equals(other.points, _this.points));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Zone;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.kind,const DeepCollectionEquality().hash(_this.points));
+}
+
+@override
+String toString() {
+  final _this = this as Zone;
+  return 'Zone(id: ${_this.id}, name: ${_this.name}, kind: ${_this.kind}, points: ${_this.points})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ZoneCopyWith<$Res>  {
+  factory $ZoneCopyWith(Zone value, $Res Function(Zone) _then) = _$ZoneCopyWithImpl;
+@useResult
+$Res call({
+ String id, String name, String kind, List<List<double>> points
+});
+
+
+
+
+}
+/// @nodoc
+class _$ZoneCopyWithImpl<$Res>
+    implements $ZoneCopyWith<$Res> {
+  _$ZoneCopyWithImpl(this._self, this._then);
+
+  final Zone _self;
+  final $Res Function(Zone) _then;
+
+/// Create a copy of Zone
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? kind = null,Object? points = null,}) {
+  return _then(Zone(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as String,points: null == points ? _self.points : points // ignore: cast_nullable_to_non_nullable
+as List<List<double>>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [Zone].
+extension ZonePatterns on Zone {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Zone value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Zone() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Zone value)  $default,){
+final _that = this;
+switch (_that) {
+case _Zone():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Zone value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Zone() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String kind,  List<List<double>> points)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Zone() when $default != null:
+return $default(_that.id,_that.name,_that.kind,_that.points);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String kind,  List<List<double>> points)  $default,) {final _that = this;
+switch (_that) {
+case _Zone():
+return $default(_that.id,_that.name,_that.kind,_that.points);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String kind,  List<List<double>> points)?  $default,) {final _that = this;
+switch (_that) {
+case _Zone() when $default != null:
+return $default(_that.id,_that.name,_that.kind,_that.points);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _Zone implements Zone {
+  const _Zone({required this.id, this.name = '', this.kind = 'alert', required  List<List<double>> points}): _points = points;
+  factory _Zone.fromJson(Map<String, dynamic> json) => _$ZoneFromJson(json);
+
+@override final  String id;
+@override@JsonKey() final  String name;
+@override@JsonKey() final  String kind;
+ final  List<List<double>> _points;
+@override List<List<double>> get points {
+  if (_points is EqualUnmodifiableListView) return _points;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_points);
+}
+
+
+/// Create a copy of Zone
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ZoneCopyWith<_Zone> get copyWith => __$ZoneCopyWithImpl<_Zone>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ZoneToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Zone&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.kind, kind) || other.kind == kind)&&const DeepCollectionEquality().equals(other.points, _points));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,name,kind,const DeepCollectionEquality().hash(_points));
+}
+
+@override
+String toString() {
+    return 'Zone(id: $id, name: $name, kind: $kind, points: $points)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ZoneCopyWith<$Res> implements $ZoneCopyWith<$Res> {
+  factory _$ZoneCopyWith(_Zone value, $Res Function(_Zone) _then) = __$ZoneCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String name, String kind, List<List<double>> points
+});
+
+
+
+
+}
+/// @nodoc
+class __$ZoneCopyWithImpl<$Res>
+    implements _$ZoneCopyWith<$Res> {
+  __$ZoneCopyWithImpl(this._self, this._then);
+
+  final _Zone _self;
+  final $Res Function(_Zone) _then;
+
+/// Create a copy of Zone
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? kind = null,Object? points = null,}) {
+  return _then(_Zone(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as String,points: null == points ? _self._points : points // ignore: cast_nullable_to_non_nullable
+as List<List<double>>,
+  ));
+}
+
+
 }
 
 

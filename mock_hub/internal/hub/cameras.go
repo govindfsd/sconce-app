@@ -460,6 +460,9 @@ func (h *Hub) putAlerts(w http.ResponseWriter, r *http.Request) error {
 	if a.Schedule.Windows == nil {
 		a.Schedule.Windows = []api.Window{}
 	}
+	if a.Zones == nil {
+		a.Zones = []api.Zone{}
+	}
 	if err := rules.ValidateAlerts(a); err != nil {
 		return err
 	}

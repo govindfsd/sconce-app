@@ -1773,4 +1773,83 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statusPrivate => 'No alerts: the camera is turned off';
+
+  @override
+  String get zonesTitle => 'Activity zones';
+
+  @override
+  String get zonesTileNone => 'Whole picture';
+
+  @override
+  String zonesTileCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zones',
+      one: '1 zone',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zonesNone =>
+      'Movement anywhere in the picture can alert. Add a zone to choose where.';
+
+  @override
+  String get zonesExplainAlert =>
+      'Only movement inside the green areas alerts. Grey areas are always ignored.';
+
+  @override
+  String get zonesExplainIgnore =>
+      'Movement in the grey areas is ignored. Everywhere else can alert.';
+
+  @override
+  String get zonesDragHint =>
+      'Drag the white dots to change the shape. Press and hold a dot to remove it.';
+
+  @override
+  String get zonesNoPicture =>
+      'No picture from the camera right now. You can still draw the zones.';
+
+  @override
+  String get zoneAdd => 'Add zone';
+
+  @override
+  String zonesMax(int count) {
+    return 'At most $count zones';
+  }
+
+  @override
+  String zoneDefaultName(int n) {
+    return 'Zone $n';
+  }
+
+  @override
+  String get zoneKindAlert => 'Alert here';
+
+  @override
+  String get zoneKindIgnore => 'Ignore here';
+
+  @override
+  String get zoneAddCorner => 'Add a corner';
+
+  @override
+  String get zoneRename => 'Rename zone';
+
+  @override
+  String get zoneDelete => 'Delete zone';
+
+  @override
+  String zoneCorner(int n) {
+    return 'Corner $n';
+  }
+
+  @override
+  String get zonesDiscardTitle => 'Leave without saving the zones?';
+
+  @override
+  String get zonesKeepEditing => 'Keep editing';
+
+  @override
+  String get zonesDiscard => 'Leave';
 }

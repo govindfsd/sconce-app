@@ -221,12 +221,36 @@ _Alerts _$AlertsFromJson(Map<String, dynamic> json) => _Alerts(
   schedule: json['schedule'] == null
       ? const Schedule()
       : Schedule.fromJson(json['schedule'] as Map<String, dynamic>),
+  zones:
+      (json['zones'] as List<dynamic>?)
+          ?.map((e) => Zone.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <Zone>[],
 );
 
 Map<String, dynamic> _$AlertsToJson(_Alerts instance) => <String, dynamic>{
   'enabled': instance.enabled,
   'sensitivity': instance.sensitivity,
   'schedule': instance.schedule.toJson(),
+  'zones': instance.zones.map((e) => e.toJson()).toList(),
+};
+
+_Zone _$ZoneFromJson(Map<String, dynamic> json) => _Zone(
+  id: json['id'] as String,
+  name: json['name'] as String? ?? '',
+  kind: json['kind'] as String? ?? 'alert',
+  points: (json['points'] as List<dynamic>)
+      .map(
+        (e) => (e as List<dynamic>).map((e) => (e as num).toDouble()).toList(),
+      )
+      .toList(),
+);
+
+Map<String, dynamic> _$ZoneToJson(_Zone instance) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'kind': instance.kind,
+  'points': instance.points,
 };
 
 _ModeList _$ModeListFromJson(Map<String, dynamic> json) => _ModeList(

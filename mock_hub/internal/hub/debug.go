@@ -1,6 +1,7 @@
 package hub
 
 import (
+	"errors"
 	"fmt"
 	"html/template"
 	"net/http"
@@ -87,8 +88,9 @@ func (h *Hub) debugState(w http.ResponseWriter, r *http.Request) error {
 
 func (h *Hub) debugEvent(w http.ResponseWriter, r *http.Request) error {
 	var body struct {
-		Type     string `json:"type"`
-		CameraID string `json:"cameraId"`
+		Type     string      `json:"type"`
+		CameraID string      `json:"cameraId"`
+		At       *[2]float64 `json:"at"` // where the movement was, fractions of the picture
 	}
 	if err := api.ReadJSON(r, &body); err != nil {
 		return err
@@ -96,7 +98,11 @@ func (h *Hub) debugEvent(w http.ResponseWriter, r *http.Request) error {
 	if body.Type == "" {
 		body.Type = "motion"
 	}
-	e, err := h.RaiseEvent(body.Type, body.CameraID)
+	e, err := h.RaiseEvent(body.Type, body.CameraID, body.At)
+	if errors.Is(err, ErrOutsideZones) {
+		api.WriteJSON(w, 200, map[string]string{"ignored": err.Error()})
+		return nil
+	}
 	if err != nil {
 		return err
 	}

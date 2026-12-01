@@ -482,11 +482,27 @@ Alert settings:
 { "enabled": true, "sensitivity": "medium",
   "schedule": { "enabled": true,
                 "windows": [ { "days": ["mon","tue","wed","thu","fri"], "start": "09:00", "end": "18:00" },
-                             { "days": ["sat","sun"], "start": "22:00", "end": "06:00" } ] } }
+                             { "days": ["sat","sun"], "start": "22:00", "end": "06:00" } ] },
+  "zones": [ { "id": "z1", "name": "Gate", "kind": "alert",
+               "points": [[0.10,0.20],[0.55,0.20],[0.55,0.95],[0.10,0.95]] },
+             { "id": "z2", "name": "Road", "kind": "ignore",
+               "points": [[0.0,0.85],[1.0,0.85],[1.0,1.0],[0.0,1.0]] } ] }
 ```
 `sensitivity`: `low` | `medium` | `high` (passed to the camera's motion detector).
 A window whose `end` ≤ `start` runs past midnight and belongs to the day it starts.
 `schedule.enabled: false` means always on. Max 14 windows.
+
+**Activity zones** (`zones`, may be empty): areas drawn on the camera picture. `points` are
+fractions of the picture's width and height (0–1, top-left is 0,0), 3 to 12 per zone, at most 4
+zones, `name` at most 30 characters, `id` unique per camera (the app makes it). The hub takes the
+centre of the moving area and:
+* ignores it inside any `ignore` zone (a road, a tree that moves in the wind);
+* when the camera has `alert` zones, counts it only inside one of them;
+* otherwise counts it.
+
+Movement that does not count makes **no event** (no clip either): zones are about what the
+camera notices, not about who is told. Health events are not affected. Test vectors:
+`contract/fixtures/zone_cases.json` (even-odd point-in-polygon).
 
 ### 7.3 Modes, notifications, snoozes
 
@@ -755,7 +771,7 @@ otherwise                                             → yes
 
 * v1 draft 1 – first proposal.
 * v1 draft 5 (Phase 2) – privacy mode: camera `privacy`, `CAMERA_PRIVATE`, `live.ended`
-  reason `privacy`.
+  reason `privacy`. Activity zones in the alert settings (`zones`).
 * v1 draft 4 – `notifyHubOffline` in `/me/hubs`, so each member sees their own choice.
 * v1 draft 3 – Bluetooth frame format after `auth` and its key test vector.
 * v1 draft 2 – `subscribed` message and `since: 0` meaning; default mode after claim; tunnel

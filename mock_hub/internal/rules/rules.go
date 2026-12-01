@@ -101,7 +101,70 @@ func ShouldNotify(evType, cameraID string, armed bool, prefs api.NotificationPre
 }
 
 // ValidateAlerts checks alert settings from the app.
+// MaxZones and the point limits keep zones cheap for the hub to test every frame.
+const MaxZones = 4
+
+// InActiveArea reports whether movement centred at (x, y) (fractions of the picture) may alert:
+// never inside an "ignore" zone; and when the camera has "alert" zones, only inside one.
+func InActiveArea(zones []api.Zone, x, y float64) bool {
+	hasAlert, inAlert := false, false
+	for _, z := range zones {
+		in := inPolygon(z.Points, x, y)
+		if z.Kind == "ignore" && in {
+			return false
+		}
+		if z.Kind == "alert" {
+			hasAlert = true
+			inAlert = inAlert || in
+		}
+	}
+	return !hasAlert || inAlert
+}
+
+// inPolygon is the even-odd ray test.
+func inPolygon(p [][2]float64, x, y float64) bool {
+	in := false
+	for i, j := 0, len(p)-1; i < len(p); j, i = i, i+1 {
+		xi, yi, xj, yj := p[i][0], p[i][1], p[j][0], p[j][1]
+		if (yi > y) != (yj > y) && x < (xj-xi)*(y-yi)/(yj-yi)+xi {
+			in = !in
+		}
+	}
+	return in
+}
+
+func validateZones(zones []api.Zone) error {
+	if len(zones) > MaxZones {
+		return api.Validation("zones", fmt.Sprintf("At most %d zones.", MaxZones))
+	}
+	ids := map[string]bool{}
+	for _, z := range zones {
+		if z.ID == "" || ids[z.ID] {
+			return api.Validation("zones.id", "Each zone needs its own id.")
+		}
+		ids[z.ID] = true
+		if z.Kind != "alert" && z.Kind != "ignore" {
+			return api.Validation("zones.kind", "Kind must be alert or ignore.")
+		}
+		if len([]rune(z.Name)) > 30 {
+			return api.Validation("zones.name", "Name at most 30 characters.")
+		}
+		if len(z.Points) < 3 || len(z.Points) > 12 {
+			return api.Validation("zones.points", "A zone has 3 to 12 points.")
+		}
+		for _, pt := range z.Points {
+			if pt[0] < 0 || pt[0] > 1 || pt[1] < 0 || pt[1] > 1 {
+				return api.Validation("zones.points", "Points are fractions of the picture, 0 to 1.")
+			}
+		}
+	}
+	return nil
+}
+
 func ValidateAlerts(a api.Alerts) error {
+	if err := validateZones(a.Zones); err != nil {
+		return err
+	}
 	if !slices.Contains([]string{"low", "medium", "high"}, a.Sensitivity) {
 		return api.Validation("sensitivity", "Sensitivity must be low, medium or high.")
 	}

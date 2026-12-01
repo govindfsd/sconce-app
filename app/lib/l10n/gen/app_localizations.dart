@@ -3261,6 +3261,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No alerts: the camera is turned off'**
   String get statusPrivate;
+
+  /// No description provided for @zonesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity zones'**
+  String get zonesTitle;
+
+  /// No description provided for @zonesTileNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole picture'**
+  String get zonesTileNone;
+
+  /// No description provided for @zonesTileCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 zone} other{{count} zones}}'**
+  String zonesTileCount(int count);
+
+  /// No description provided for @zonesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement anywhere in the picture can alert. Add a zone to choose where.'**
+  String get zonesNone;
+
+  /// No description provided for @zonesExplainAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Only movement inside the green areas alerts. Grey areas are always ignored.'**
+  String get zonesExplainAlert;
+
+  /// No description provided for @zonesExplainIgnore.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement in the grey areas is ignored. Everywhere else can alert.'**
+  String get zonesExplainIgnore;
+
+  /// No description provided for @zonesDragHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the white dots to change the shape. Press and hold a dot to remove it.'**
+  String get zonesDragHint;
+
+  /// No description provided for @zonesNoPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'No picture from the camera right now. You can still draw the zones.'**
+  String get zonesNoPicture;
+
+  /// No description provided for @zoneAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add zone'**
+  String get zoneAdd;
+
+  /// No description provided for @zonesMax.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {count} zones'**
+  String zonesMax(int count);
+
+  /// No description provided for @zoneDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone {n}'**
+  String zoneDefaultName(int n);
+
+  /// No description provided for @zoneKindAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert here'**
+  String get zoneKindAlert;
+
+  /// No description provided for @zoneKindIgnore.
+  ///
+  /// In en, this message translates to:
+  /// **'Ignore here'**
+  String get zoneKindIgnore;
+
+  /// No description provided for @zoneAddCorner.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a corner'**
+  String get zoneAddCorner;
+
+  /// No description provided for @zoneRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename zone'**
+  String get zoneRename;
+
+  /// No description provided for @zoneDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete zone'**
+  String get zoneDelete;
+
+  /// No description provided for @zoneCorner.
+  ///
+  /// In en, this message translates to:
+  /// **'Corner {n}'**
+  String zoneCorner(int n);
+
+  /// No description provided for @zonesDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving the zones?'**
+  String get zonesDiscardTitle;
+
+  /// No description provided for @zonesKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get zonesKeepEditing;
+
+  /// No description provided for @zonesDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get zonesDiscard;
 }
 
 class _AppLocalizationsDelegate
