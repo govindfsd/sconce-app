@@ -29,10 +29,11 @@ class SimUsageScreen extends ConsumerWidget {
 
   Future<void> _save(BuildContext context, WidgetRef ref, SimUsage u, {int? limit, bool clearLimit = false, int? warn, int? day}) async {
     final l = AppLocalizations.of(context);
+    final app = ref.app; // refresh even if this screen closes meanwhile
     try {
       final c = await ref.read(hubClientProvider(hubId).future);
       await c.setSimSettings(limitBytes: clearLimit ? null : (limit ?? u.limitBytes), warnPercent: warn ?? u.warnPercent, resetDay: day ?? u.resetDay);
-      ref.invalidate(simUsageProvider(hubId));
+      app.invalidate(simUsageProvider(hubId));
       if (context.mounted) say(context, l.simSaved);
     } catch (e) {
       if (context.mounted) say(context, errorMessage(l, e));

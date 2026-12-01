@@ -109,9 +109,9 @@ class _HubHome extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     try {
       await ref.read(homeProvider(hubId).notifier).setMode(mode);
-      messenger.showSnackBar(SnackBar(content: Text(l.modeChanged(modeName(l, mode)))));
+      if (messenger.mounted) messenger.showSnackBar(SnackBar(content: Text(l.modeChanged(modeName(l, mode)))));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(errorMessage(l, e))));
+      if (messenger.mounted) messenger.showSnackBar(SnackBar(content: Text(errorMessage(l, e))));
     }
   }
 }

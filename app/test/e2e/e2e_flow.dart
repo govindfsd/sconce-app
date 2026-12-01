@@ -43,7 +43,11 @@ class MockControl {
   }
 
   Future<Map<String, dynamic>> state() => _call('GET', '/debug/state');
-  Future<void> raiseEvent(String type) => _call('POST', '/debug/events', {'type': type});
+  Future<void> raiseEvent(String type, {List<String>? labels}) => _call('POST', '/debug/events', {'type': type, 'labels': ?labels});
+  Future<void> hub(Map<String, Object?> body) => _call('POST', '/debug/hub', body);
+
+  /// Everything the hub keeps (for checking what the app changed).
+  Future<Map<String, dynamic>> hubState() => _call('GET', '/debug/hub-state');
 }
 
 /// Grants every permission: the run checks the app, not the phone's permission dialogs.

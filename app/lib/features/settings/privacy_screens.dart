@@ -72,6 +72,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
   Future<void> _delete() async {
     final l = AppLocalizations.of(context);
     final auth = ref.read(authServiceProvider);
+    final app = ref.app; // the clean-up carries on after the account is gone and this screen closes
     setState(() {
       _busy = true;
       _error = null;
@@ -79,13 +80,13 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
     try {
       // Password accounts type it; Google accounts confirm with Google. The relay needs a recent sign-in.
       await auth.reauthenticate(_password.text);
-      await ref.read(relayApiProvider).deleteAccount();
-      await stopPresence(ref.read(presenceWatcherProvider), ref.read(myHubsProvider).value ?? const []);
-      ref.read(hubTokensProvider).clear();
-      await ref.read(appLockStoreProvider).clear();
-      await ref.read(secureStoreProvider).deleteAll();
+      await app.read(relayApiProvider).deleteAccount();
+      await stopPresence(app.read(presenceWatcherProvider), app.read(myHubsProvider).value ?? const []);
+      app.read(hubTokensProvider).clear();
+      await app.read(appLockStoreProvider).clear();
+      await app.read(secureStoreProvider).deleteAll();
       await auth.deleteUser();
-      ref.invalidate(appLockProvider);
+      app.invalidate(appLockProvider);
     } on AuthError catch (e) {
       if (mounted) setState(() => _error = errorMessage(l, e));
     } catch (e) {

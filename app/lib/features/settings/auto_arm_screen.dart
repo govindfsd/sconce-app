@@ -26,10 +26,11 @@ class AutoArmScreen extends ConsumerWidget {
   final String hubId;
 
   Future<void> _set(BuildContext context, WidgetRef ref, AutoArm a, {bool? enabled, bool? disarm}) async {
+    final app = ref.app; // refresh even if this screen closes meanwhile
     try {
       final c = await ref.read(hubClientProvider(hubId).future);
       await c.setAutoArm(enabled: enabled ?? a.enabled, disarmOnArrival: disarm ?? a.disarmOnArrival);
-      ref.invalidate(autoArmProvider(hubId));
+      app.invalidate(autoArmProvider(hubId));
     } catch (e) {
       if (context.mounted) say(context, errorMessage(AppLocalizations.of(context), e));
     }

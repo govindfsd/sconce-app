@@ -12,7 +12,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../home/home_controller.dart';
 import '../settings/device_settings_screens.dart' show setCameraPrivacy;
 import '../../data/models/models.dart' show Camera, SpokenMessage;
-import '../../app/providers.dart' show hubClientProvider;
+import '../../app/providers.dart' show AppContainer, hubClientProvider;
 import 'live_controller.dart';
 import 'live_sources.dart';
 
@@ -434,18 +434,20 @@ class _SoundCardState extends ConsumerState<SoundCard> {
       ),
     );
     if (ok != true) return;
+    final app = ref.app; // refresh even if this screen closes meanwhile
     try {
       await (await ref.read(hubClientProvider(widget.hubId).future)).playSiren(widget.cameraId);
-      ref.invalidate(homeProvider(widget.hubId));
+      app.invalidate(homeProvider(widget.hubId));
     } catch (e) {
       if (mounted) _say(liveErrorText(l, e));
     }
   }
 
   Future<void> _stopSound() async {
+    final app = ref.app; // refresh even if this screen closes meanwhile
     try {
       await (await ref.read(hubClientProvider(widget.hubId).future)).stopSound(widget.cameraId);
-      ref.invalidate(homeProvider(widget.hubId));
+      app.invalidate(homeProvider(widget.hubId));
     } catch (e) {
       if (mounted) _say(errorMessage(AppLocalizations.of(context), e));
     }
@@ -481,9 +483,10 @@ class _SoundCardState extends ConsumerState<SoundCard> {
       ),
     );
     if (picked == null) return;
+    final app = ref.app; // refresh even if this screen closes meanwhile
     try {
       await client.playMessage(widget.cameraId, picked.id);
-      ref.invalidate(homeProvider(widget.hubId));
+      app.invalidate(homeProvider(widget.hubId));
     } catch (e) {
       if (mounted) _say(liveErrorText(l, e));
     }
@@ -549,7 +552,13 @@ class _SoundCardState extends ConsumerState<SoundCard> {
               contentPadding: EdgeInsets.zero,
               leading: Icon(playing.sound == 'siren' ? Icons.campaign : Icons.record_voice_over, color: scheme.error),
               title: Text(playing.sound == 'siren' ? l.soundSirenPlaying : l.soundMessagePlaying),
-              trailing: FilledButton.tonal(key: const Key('sound-stop'), onPressed: _stopSound, child: Text(l.soundStop)),
+              // A fixed size: the app's buttons are full width by default, which a tile cannot hold.
+              trailing: FilledButton.tonal(
+                key: const Key('sound-stop'),
+                style: FilledButton.styleFrom(minimumSize: const Size(96, 48)),
+                onPressed: _stopSound,
+                child: Text(l.soundStop),
+              ),
             )
           else
             Row(children: [

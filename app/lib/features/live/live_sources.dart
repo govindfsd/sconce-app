@@ -98,15 +98,18 @@ class MjpegSource implements LiveSource {
 
   @override
   Future<void> stop() async {
-    await cancelQuietly(_sub);
+    final sub = _sub, s = _session;
     _sub = null;
-    final s = _session;
     _session = null;
+    // Tell the hub first: it ends the stream at once. Closing our side of a stream that is still
+    // sending can take a while, and until the hub hears, the session counts against its two live
+    // views: a new start (restart, quality change, another phone) would get STREAM_BUSY.
     if (s != null) {
       try {
         await client.stopLive(s.sessionId);
       } catch (_) {}
     }
+    await cancelQuietly(sub).timeout(const Duration(seconds: 2), onTimeout: () {});
   }
 }
 

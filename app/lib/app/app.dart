@@ -70,14 +70,14 @@ class _SconceAppState extends ConsumerState<SconceApp> {
       final client = await ref.read(hubClientProvider(hub.hubId).future);
       if (r.action == 'mode' && r.mode != null) {
         if (hub.role == 'viewer') {
-          unawaited(router.push('/home'));
+          openFromOutside(router, '/home');
           return;
         }
         await client.setMode(r.mode!);
-        unawaited(router.push('/home'));
+        openFromOutside(router, '/home');
       } else if (r.action == 'last-event') {
         final last = (await client.events(limit: 1)).items.firstOrNull;
-        unawaited(router.push(last == null ? '/events' : '/event/${hub.hubId}/${last.id}'));
+        openFromOutside(router, last == null ? '/events' : '/event/${hub.hubId}/${last.id}');
       }
     } catch (_) {
       // The home screen shows the hub's state; nothing else to do.
@@ -100,7 +100,7 @@ class _SconceAppState extends ConsumerState<SconceApp> {
       await _runPendingAction();
       return;
     }
-    unawaited(ref.read(routerProvider).push(t.destination));
+    openFromOutside(ref.read(routerProvider), t.destination);
   }
 
   Future<void> _runPendingAction() async {
@@ -120,7 +120,7 @@ class _SconceAppState extends ConsumerState<SconceApp> {
     } catch (_) {
       // The screens show the hub's real state; the person can do it there.
     }
-    unawaited(ref.read(routerProvider).push('/home'));
+    openFromOutside(ref.read(routerProvider), '/home');
   }
 
   @override

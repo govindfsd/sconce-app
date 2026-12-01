@@ -43,10 +43,11 @@ void say(BuildContext context, String t) => ScaffoldMessenger.of(context)
 /// Privacy mode on or off (owner and admins). The hub ends live views at once when it goes off.
 Future<bool> setCameraPrivacy(BuildContext context, WidgetRef ref, String hubId, Camera cam, {required bool privacy}) async {
   final l = AppLocalizations.of(context);
+  final app = ref.app; // refresh even if this screen closes meanwhile
   try {
     final client = await ref.read(hubClientProvider(hubId).future);
     await client.updateCamera(cam.id, privacy: privacy);
-    ref.invalidate(homeProvider(hubId));
+    app.invalidate(homeProvider(hubId));
     if (context.mounted) say(context, privacy ? l.privacyTurnedOffSaid(cam.name) : l.privacyTurnedOnSaid(cam.name));
     return true;
   } catch (e) {
@@ -114,10 +115,11 @@ class CameraSettingsScreen extends ConsumerWidget {
             title: Text(l.camSettingsRemove, style: TextStyle(color: Theme.of(context).colorScheme.error)),
             onTap: () async {
               if (!await confirmDialog(context, l.camRemoveTitle(cam.name), l.camRemoveBody, l.camSettingsRemove)) return;
+              final app = ref.app; // refresh even if this screen closes meanwhile
               try {
                 final client = await ref.read(hubClientProvider(hubId).future);
                 await client.removeCamera(cameraId);
-                ref.invalidate(homeProvider(hubId));
+                app.invalidate(homeProvider(hubId));
                 if (!context.mounted) return;
                 say(context, l.camRemoved(cam.name));
                 context.pop();
@@ -156,10 +158,11 @@ class CameraSettingsScreen extends ConsumerWidget {
       ),
     );
     if (saved != true || name.text.trim().isEmpty) return;
+    final app = ref.app; // refresh even if this screen closes meanwhile
     try {
       final client = await ref.read(hubClientProvider(hubId).future);
       await client.updateCamera(cam.id, name: name.text.trim(), place: place, placeLabel: place == 'custom' ? name.text.trim() : null);
-      ref.invalidate(homeProvider(hubId));
+      app.invalidate(homeProvider(hubId));
     } catch (e) {
       if (context.mounted) say(context, errorMessage(l, e));
     }
@@ -266,9 +269,10 @@ class _HubSettingsScreenState extends ConsumerState<HubSettingsScreen> {
           value: offline,
           onChanged: (v) async {
             setState(() => _offline = v);
+            final app = ref.app; // refresh even if this screen closes meanwhile
             try {
               await ref.read(relayApiProvider).setNotifyHubOffline(widget.hubId, v);
-              ref.invalidate(myHubsProvider);
+              app.invalidate(myHubsProvider);
             } catch (e) {
               setState(() => _offline = !v);
               if (context.mounted) say(context, l.settingsSaveFailed);
@@ -284,10 +288,11 @@ class _HubSettingsScreenState extends ConsumerState<HubSettingsScreen> {
             title: Text(l.hubSettingsRelease, style: TextStyle(color: Theme.of(context).colorScheme.error)),
             onTap: () async {
               if (!await confirmDialog(context, l.hubReleaseTitle(me.name), l.hubReleaseBody, l.hubReleaseConfirm)) return;
+              final app = ref.app; // refresh even if this screen closes meanwhile
               try {
                 await ref.read(relayApiProvider).releaseHub(widget.hubId);
                 await ref.read(pinStoreProvider).clear(widget.hubId);
-                ref.invalidate(myHubsProvider);
+                app.invalidate(myHubsProvider);
                 if (!context.mounted) return;
                 say(context, l.hubReleased);
                 context.go('/home');
@@ -317,11 +322,12 @@ class _HubSettingsScreenState extends ConsumerState<HubSettingsScreen> {
     );
     final name = c.text.trim();
     if (ok != true || name.isEmpty || name == current) return;
+    final app = ref.app; // refresh even if this screen closes meanwhile
     try {
       await ref.read(relayApiProvider).renameHub(widget.hubId, name);
       final client = await ref.read(hubClientProvider(widget.hubId).future);
       await client.rename(name);
-      ref.invalidate(myHubsProvider);
+      app.invalidate(myHubsProvider);
       if (context.mounted) say(context, l.hubSettingsNameSaved);
     } catch (e) {
       if (context.mounted) say(context, errorMessage(l, e));

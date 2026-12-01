@@ -22,10 +22,11 @@ class SmsScreen extends ConsumerWidget {
   final String hubId;
 
   Future<void> _save(BuildContext context, WidgetRef ref, SmsSettings s, {bool? enabled, List<SmsNumber>? numbers}) async {
+    final app = ref.app; // refresh even if this screen closes meanwhile
     try {
       final c = await ref.read(hubClientProvider(hubId).future);
       await c.setSms(enabled: enabled ?? s.enabled, numbers: numbers ?? s.numbers);
-      ref.invalidate(smsProvider(hubId));
+      app.invalidate(smsProvider(hubId));
     } catch (e) {
       if (context.mounted) say(context, errorMessage(AppLocalizations.of(context), e));
     }

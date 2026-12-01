@@ -48,9 +48,12 @@ class _Detail extends ConsumerStatefulWidget {
 class _DetailState extends ConsumerState<_Detail> {
   bool _busy = false;
 
-  void _say(String t) => ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(t)));
+  void _say(String t) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(t)));
+  }
 
   Future<void> _withClip(Future<void> Function(File f) use) async {
     setState(() => _busy = true);
@@ -96,6 +99,7 @@ class _DetailState extends ConsumerState<_Detail> {
     try {
       final client = await ref.read(hubClientProvider(widget.hubId).future);
       await client.markImportant(widget.event.id, v);
+      if (!mounted) return; // left the screen while the hub answered
       ref.invalidate(eventProvider((widget.hubId, widget.event.id)));
     } on ApiError catch (e) {
       _say(e.code == 'IMPORTANT_LIMIT' ? l.evImportantLimit : errorMessage(l, e));

@@ -155,10 +155,11 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
     final take = _take;
     if (take == null || _name.text.trim().isEmpty) return;
     setState(() => _saving = true);
+    final app = ref.app; // refresh even if this screen closes meanwhile
     try {
       final c = await ref.read(hubClientProvider(widget.hubId).future);
       await c.addMessage(name: _name.text.trim(), durationS: take.seconds, audio: take.audio);
-      ref.invalidate(spokenMessagesProvider(widget.hubId));
+      app.invalidate(spokenMessagesProvider(widget.hubId));
       if (!mounted) return;
       say(context, l.messagesSaved(_name.text.trim()));
       setState(() {
@@ -184,9 +185,10 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
   Future<void> _delete(SpokenMessage m) async {
     final l = AppLocalizations.of(context);
     if (!await confirmDialog(context, l.messagesDeleteTitle(m.name), l.messagesDeleteBody, l.commonDelete)) return;
+    final app = ref.app; // refresh even if this screen closes meanwhile
     try {
       await (await ref.read(hubClientProvider(widget.hubId).future)).deleteMessage(m.id);
-      ref.invalidate(spokenMessagesProvider(widget.hubId));
+      app.invalidate(spokenMessagesProvider(widget.hubId));
     } catch (e) {
       if (mounted) say(context, errorMessage(l, e));
     }

@@ -34,6 +34,7 @@ class BackupScreen extends ConsumerWidget {
     if (!on && !await confirmDialog(context, l.backupOffTitle, l.backupOffNote, l.backupOffAction)) return;
     try {
       await (await ref.read(hubClientProvider(hubId).future)).setBackup(enabled: on);
+      if (!context.mounted) return; // left the screen; it reloads when opened again
       ref.invalidate(backupSettingsProvider(hubId));
       ref.invalidate(cloudClipsProvider(hubId));
     } catch (e) {
@@ -44,10 +45,13 @@ class BackupScreen extends ConsumerWidget {
   /// Downloads, opens with the home key on this phone, and saves to the photo library.
   Future<void> _save(BuildContext context, WidgetRef ref, CloudClip c) async {
     final l = AppLocalizations.of(context);
+    // Read everything now: the save carries on if the person leaves the screen meanwhile.
+    final keys = ref.read(homeKeysProvider), relay = ref.read(relayApiProvider);
+    final tempDir = ref.read(tempDirProvider), saver = ref.read(mediaSaverProvider);
     try {
       final List<int>? key;
       try {
-        key = await ref.read(homeKeysProvider).key(hubId, c.keyId);
+        key = await keys.key(hubId, c.keyId);
       } catch (_) {
         if (context.mounted) say(context, l.backupNoKey);
         return;
@@ -56,13 +60,13 @@ class BackupScreen extends ConsumerWidget {
         if (context.mounted) say(context, l.backupNoKey);
         return;
       }
-      final sealed = await ref.read(relayApiProvider).downloadBackup(hubId, c.id);
+      final sealed = await relay.downloadBackup(hubId, c.id);
       final clip = await openSealed(key, sealed, '$hubId|${c.eventId}|clip');
-      final dir = await ref.read(tempDirProvider)();
+      final dir = await tempDir();
       final f = File('${dir.path}/sconce-${c.eventId}.mp4');
       try {
         await f.writeAsBytes(clip);
-        await ref.read(mediaSaverProvider).saveVideo(f.path);
+        await saver.saveVideo(f.path);
       } finally {
         // The opened clip must not stay on the phone outside the photo library.
         if (await f.exists()) await f.delete();

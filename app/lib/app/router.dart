@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,6 +40,20 @@ class _AuthListenable extends ChangeNotifier {
   _AuthListenable(Ref ref) {
     ref.listen(authUserProvider, (_, _) => notifyListeners());
     ref.listen(appLockProvider, (_, _) => notifyListeners());
+  }
+}
+
+/// The bottom-bar tabs. They live inside the shell, so they are switched to (go), never pushed:
+/// pushing one would stack a second shell with the same page key.
+const tabPaths = {'/home', '/events', '/settings'};
+
+/// Opens [path] from outside the screens (a notification, quick action or widget): tabs are
+/// switched to, anything else is opened on top of the current screen.
+void openFromOutside(GoRouter router, String path) {
+  if (tabPaths.contains(Uri.parse(path).path)) {
+    router.go(path);
+  } else {
+    unawaited(router.push(path));
   }
 }
 

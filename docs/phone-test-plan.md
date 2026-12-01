@@ -11,6 +11,12 @@ screenshot: the screen, what you did, what you expected.
 
 Legend: **[E]** works on the emulator, **[P]** needs a real phone.
 
+**Already checked automatically:** `app/test/e2e/plan_mock_test.dart` walks sections 1–8 through
+the real screens against the real mock (with the phone-only plugins replaced): labels, privacy,
+siren, spoken messages, zones, activity, SIM data, updates, cloud backup, arming by location,
+quick actions and text messages. It runs with `flutter test`. What it cannot check is listed
+with **[P]**: the camera, microphone, speaker, real location, notifications and the widget.
+
 ## 1. Account and app lock
 - [ ] [E] Create an account; the app offers app lock; set a PIN.
 - [ ] [E] Close and reopen the app: it asks for the PIN. Wrong PIN 5 times: wait 30 s.

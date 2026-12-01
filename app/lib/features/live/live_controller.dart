@@ -225,8 +225,20 @@ class LiveController extends Notifier<LiveViewState> {
   }
 
   /// Starts (or restarts) the stream.
-  Future<void> start() async {
+  Future<void> _starts = Future.value();
+
+  /// Starts (or restarts) the stream. Starts run one after another: each first closes the
+  /// previous session on the hub, so this phone never holds more than one of its two live views.
+  /// A start that a newer one replaced before its turn does nothing.
+  Future<void> start() {
     final gen = ++_generation;
+    final run = _starts.then((_) => _start(gen));
+    _starts = run.catchError((Object _) {});
+    return run;
+  }
+
+  Future<void> _start(int gen) async {
+    if (!ref.mounted || gen != _generation) return;
     await _stopSource();
     if (!ref.mounted || gen != _generation) return;
     _active = true;
@@ -358,15 +370,25 @@ class LiveController extends Notifier<LiveViewState> {
     }
   }
 
+  bool _restarting = false;
+
+  /// One restart at a time: the watchdog ticks on while we reconnect, and every extra restart
+  /// would open another session on the hub (it allows only two live views in total).
   Future<void> _restart(int gen) async {
-    if (gen != _generation) return;
-    if (++_restarts > 3) {
-      await _stopSource();
-      _s = state.copy(status: LiveStatus.error, error: ApiError(ApiError.network));
-      return;
+    if (gen != _generation || _restarting) return;
+    _restarting = true;
+    _watchdog?.cancel();
+    try {
+      if (++_restarts > 3) {
+        await _stopSource();
+        _s = state.copy(status: LiveStatus.error, error: ApiError(ApiError.network));
+        return;
+      }
+      await _client?.reconnect();
+      await start();
+    } finally {
+      _restarting = false;
     }
-    await _client?.reconnect();
-    await start();
   }
 
   void _measure() {

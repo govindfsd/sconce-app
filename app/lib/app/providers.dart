@@ -1,4 +1,5 @@
 // Shared providers: configuration, sign-in, relay, hub clients.
+import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/auth/auth_service.dart';
@@ -152,3 +153,10 @@ final hubRealtimeProvider = FutureProvider.autoDispose.family<HubRealtime, Strin
   ref.onDispose(rt.dispose);
   return rt;
 });
+
+/// The app-wide provider container, for work that must finish even if the screen that started
+/// it closes meanwhile (a widget's own `ref` stops working once the widget is gone). Take it
+/// before the first `await`.
+extension AppContainer on WidgetRef {
+  ProviderContainer get app => ProviderScope.containerOf(this as BuildContext, listen: false);
+}

@@ -7,7 +7,9 @@ import '../notifications/push.dart';
 import '../settings/presence.dart';
 
 /// Signs out on this phone: stops pushes to it, forgets hub tokens and the app lock.
-Future<void> signOutHere(WidgetRef ref) async {
+Future<void> signOutHere(WidgetRef widgetRef) async {
+  // Signing out closes the screen that asked; the clean-up must still run to the end.
+  final ref = widgetRef.app;
   try {
     await ref.read(relayApiProvider).removeDevice(ref.read(installIdProvider));
   } catch (_) {

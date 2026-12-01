@@ -60,7 +60,7 @@ class _NoticeCardState extends ConsumerState<_NoticeCard> {
 
   void _go(String location) {
     _dismiss();
-    unawaited(ref.read(routerProvider).push(location));
+    openFromOutside(ref.read(routerProvider), location);
   }
 
   Future<void> _away(EventNotice n) async {

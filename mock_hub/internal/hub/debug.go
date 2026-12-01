@@ -1,6 +1,7 @@
 package hub
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"html/template"
@@ -28,6 +29,20 @@ func (h *Hub) DebugHandler() http.Handler {
 	})
 	m.HandleFunc("GET /debug/state", api.Handler(h.debugState))
 	m.HandleFunc("POST /debug/events", api.Handler(h.debugEvent))
+	// Everything the hub keeps, for tests that check what the app did (recordings left out).
+	m.HandleFunc("GET /debug/hub-state", api.Handler(func(w http.ResponseWriter, r *http.Request) error {
+		h.mu.Lock()
+		raw, err := json.Marshal(h.st)
+		h.mu.Unlock()
+		if err != nil {
+			return err
+		}
+		var out map[string]any
+		_ = json.Unmarshal(raw, &out)
+		delete(out, "messageAudio")
+		api.WriteJSON(w, 200, out)
+		return nil
+	}))
 	m.HandleFunc("POST /debug/hub", api.Handler(h.debugHub))
 	m.HandleFunc("POST /debug/cameras/{id}", api.Handler(h.debugCamera))
 	m.HandleFunc("POST /debug/factory-reset", api.Handler(func(w http.ResponseWriter, r *http.Request) error {
