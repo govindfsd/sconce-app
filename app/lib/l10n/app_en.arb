@@ -1062,5 +1062,14 @@
   "evAutoMode": "Mode changed by location",
   "notifEveryoneLeft": "Everyone has left home",
   "notifAutoMode": "Mode changed by location",
-  "noticeSwitchAway": "Switch to Away"
+  "noticeSwitchAway": "Switch to Away",
+  "shortcutAway": "Switch to Away",
+  "shortcutHome": "Switch to Home",
+  "shortcutLastEvent": "Last alert",
+  "shortcutModeDone": "Switched to {mode}",
+  "@shortcutModeDone": {"placeholders": {"mode": {"type": "String"}}},
+  "shortcutViewer": "Only the owner or an admin can change the mode.",
+  "widgetNoAlerts": "No alerts yet",
+  "widgetLast": "Last: {what} at {time}",
+  "@widgetLast": {"placeholders": {"what": {"type": "String"}, "time": {"type": "String"}}}
 }

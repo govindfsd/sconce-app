@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,6 +15,8 @@ import '../../l10n/gen/app_localizations.dart';
 import '../sharing/people_screen.dart' show InviteCard;
 import '../sharing/sharing_controller.dart';
 import 'home_controller.dart';
+import 'shortcuts.dart';
+import '../events/event_text.dart' show eventTypeText;
 
 /// Picks the hub and shows its home. With no hub yet, offers to add one.
 class HomeScreen extends ConsumerWidget {
@@ -60,6 +63,25 @@ class _HubHome extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final home = ref.watch(homeProvider(hubId));
+    final l = AppLocalizations.of(context);
+    // Keep the Android home-screen widget in step with the home's mode.
+    ref.listen(homeProvider(hubId), (prev, next) {
+      final v = next.value;
+      if (v == null || prev?.value?.hub.mode == v.hub.mode && prev?.value?.hub.name == v.hub.name) return;
+      unawaited(() async {
+        DateTime? at;
+        String? what;
+        try {
+          final c = await ref.read(hubClientProvider(hubId).future);
+          final e = (await c.events(limit: 1)).items.firstOrNull;
+          if (e != null) {
+            at = e.startedAt;
+            what = eventTypeText(l, e.type);
+          }
+        } catch (_) {}
+        await syncHomeWidget(home: v.hub.name, mode: v.hub.mode, modeLabel: modeName(l, v.hub.mode), lastAt: at, lastText: what, l: l);
+      }());
+    });
     return Scaffold(
       appBar: AppBar(title: Text(title.isEmpty ? AppLocalizations.of(context).homeTitle : title)),
       body: switch (home) {

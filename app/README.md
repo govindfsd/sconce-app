@@ -254,9 +254,38 @@ New accounts get a verification email; the app waits for it before adding a hub.
   phone stays signed in to Firebase until its token expires (at most an hour). Deleting the
   account deletes the Firebase user from the phone itself.
 
+## Phase 2
+
+All built against the mock hub (contract v1 draft 5, sections 7.6a to 7.12) and tested here:
+
+| feature | where in the app | contract |
+|---|---|---|
+| Privacy mode | Camera settings › Camera on; dark tile on Home | 7.2 |
+| Activity zones | Camera alerts › Activity zones (draw on the snapshot) | 7.2 |
+| Two-way talk, siren, messages | Live view › Sound; Hub settings › Spoken messages | 7.6a |
+| Activity log | Hub settings › Activity (owner and admins) | 7.8 |
+| SIM data meter | Hub status › Mobile data | 7.9 |
+| Firmware updates | Hub settings › Software updates | 7.10 |
+| SMS fallback (capped at 10 a day) | Hub settings › Text messages (owner) | 7.11 |
+| Arm by location | Hub settings › Arm when everyone leaves | 7.12 |
+| Quick actions, Android widget | Long-press the app icon; Android home screen | – |
+
+Tamil and Hindi are not included (English only, by decision).
+
+**Needs a phone to try** (the plugins are native; tests here use stand-ins):
+
+* Talk and listen (`flutter_webrtc` audio; on Wi-Fi the app switches from MJPEG to WebRTC for sound).
+* Recording and playing spoken messages (`record`, `audioplayers`).
+* Arm by location (`native_geofence`, `geolocator`): background location, and the geofence
+  callback that runs with the app closed. Google Play needs a background-location declaration
+  and a short video at submission; iOS asks for "Always".
+* The Android widget (`SconceWidgetProvider.kt`, `home_widget`) and quick actions. The iOS widget
+  needs WidgetKit in Xcode on a Mac.
+
 ## Not done yet
 
 * Trying Firebase sign-in and system notifications on a phone (the code is in; it needs your
   Firebase project, see above).
-* iPhone: decrypting alerts in a notification service extension (needs Xcode on a Mac).
-* Then Phase 2.
+* iPhone: decrypting alerts in a notification service extension, and the home-screen widget
+  (both need Xcode on a Mac).
+* Phase 3, after Phase 2 is tried on phones.

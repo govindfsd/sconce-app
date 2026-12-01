@@ -20,6 +20,8 @@ import 'package:sconce/features/onboarding/onboarding_providers.dart';
 import 'package:sconce/features/onboarding/setup_platform.dart';
 import 'package:sconce/features/settings/messages_screen.dart';
 import 'package:sconce/features/settings/presence.dart';
+import 'package:sconce/features/home/shortcuts.dart';
+import 'package:sconce/features/events/event_detail_screen.dart';
 
 import 'app_test_helpers.dart';
 
@@ -136,6 +138,24 @@ class SettingsHubClient extends HubClient {
     }
     return (items: [ActivityEntry(id: 'a4', at: now.subtract(const Duration(days: 3)), kind: 'new_phone', uid: 'u-amma')], nextBefore: null);
   }
+
+  @override
+  Future<String> setMode(String mode) async {
+    calls.add('mode:$mode');
+    return mode;
+  }
+
+  @override
+  Future<({List<HubEvent> items, String? next})> events({
+    List<String>? cameraIds,
+    List<String>? types,
+    DateTime? from,
+    DateTime? to,
+    bool importantOnly = false,
+    String? cursor,
+    int limit = 50,
+  }) async =>
+      (items: [HubEvent(id: 'evt_last', cameraId: camId, type: 'motion', startedAt: DateTime(2026, 12, 1, 21, 4))], next: null);
 
   AutoArm auto = const AutoArm();
   @override
@@ -389,6 +409,25 @@ void main() {
     await settleUntil(tester, find.text('Front door is turned off'));
     await tapAndSettle(tester, find.byKey(const Key('privacy-turn-on')));
     expect(hub.calls, contains('privacy:false'));
+  });
+
+  test('shortcut links', () {
+    expect(parseShortcut(Uri.parse('sconce://mode/away')), const ShortcutRequest('mode', mode: 'away'));
+    expect(parseShortcut(Uri.parse('sconce://last-event')), const ShortcutRequest('last-event'));
+    expect(parseShortcut(Uri.parse('sconce://mode/disarmed')), isNull);
+    expect(parseShortcut(Uri.parse('https://evil.example/mode/away')), isNull);
+  });
+
+  testWidgets('quick actions and widget taps: switch mode, open the last alert', (tester) async {
+    final shortcuts = AppShortcuts();
+    final (_, hub) = await openSettings(tester, extra: [appShortcutsProvider.overrideWithValue(shortcuts)]);
+    shortcuts.add(const ShortcutRequest('mode', mode: 'away'));
+    await settle(tester, const Duration(milliseconds: 500));
+    await settleUntil(tester, find.byKey(const Key('mode-selector')));
+    expect(hub.calls, contains('mode:away'));
+    shortcuts.add(const ShortcutRequest('last-event'));
+    await settle(tester, const Duration(milliseconds: 500));
+    await settleUntil(tester, find.byWidgetPredicate((w) => w is EventDetailScreen && w.eventId == 'evt_last'));
   });
 
   testWidgets('arming by location: home-wide switch, this phone takes part after saying why', (tester) async {

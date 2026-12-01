@@ -2410,4 +2410,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noticeSwitchAway => 'Switch to Away';
+
+  @override
+  String get shortcutAway => 'Switch to Away';
+
+  @override
+  String get shortcutHome => 'Switch to Home';
+
+  @override
+  String get shortcutLastEvent => 'Last alert';
+
+  @override
+  String shortcutModeDone(String mode) {
+    return 'Switched to $mode';
+  }
+
+  @override
+  String get shortcutViewer =>
+      'Only the owner or an admin can change the mode.';
+
+  @override
+  String get widgetNoAlerts => 'No alerts yet';
+
+  @override
+  String widgetLast(String what, String time) {
+    return 'Last: $what at $time';
+  }
 }

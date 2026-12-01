@@ -4239,6 +4239,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Switch to Away'**
   String get noticeSwitchAway;
+
+  /// No description provided for @shortcutAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Away'**
+  String get shortcutAway;
+
+  /// No description provided for @shortcutHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Home'**
+  String get shortcutHome;
+
+  /// No description provided for @shortcutLastEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Last alert'**
+  String get shortcutLastEvent;
+
+  /// No description provided for @shortcutModeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched to {mode}'**
+  String shortcutModeDone(String mode);
+
+  /// No description provided for @shortcutViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner or an admin can change the mode.'**
+  String get shortcutViewer;
+
+  /// No description provided for @widgetNoAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'No alerts yet'**
+  String get widgetNoAlerts;
+
+  /// No description provided for @widgetLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last: {what} at {time}'**
+  String widgetLast(String what, String time);
 }
 
 class _AppLocalizationsDelegate

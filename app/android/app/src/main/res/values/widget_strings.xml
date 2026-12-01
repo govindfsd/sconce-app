@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Sconce</string>
+    <string name="widget_description">Your home\'s mode, and the last alert</string>
+    <string name="widget_home">Home</string>
+    <string name="widget_away">Away</string>
+    <string name="widget_night">Night</string>
+</resources>

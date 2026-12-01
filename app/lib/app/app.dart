@@ -9,6 +9,7 @@ import '../core/theme/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../features/lock/app_lock.dart';
 import '../features/lock/lock_screens.dart';
+import '../features/home/shortcuts.dart';
 import '../features/notifications/fcm_push.dart';
 import '../features/notifications/notice_banner.dart';
 import '../features/notifications/system_notice.dart';
@@ -28,6 +29,10 @@ class _SconceAppState extends ConsumerState<SconceApp> {
   );
 
   StreamSubscription<NotificationTarget>? _taps;
+  StreamSubscription<ShortcutRequest>? _shortcuts;
+
+  /// A quick action or widget tap waiting for the app lock to be passed.
+  ShortcutRequest? _pending;
 
   @override
   void initState() {
@@ -38,6 +43,44 @@ class _SconceAppState extends ConsumerState<SconceApp> {
       _taps = notifications.taps.listen(_openNotification);
       final first = notifications.launchedFrom;
       if (first != null) WidgetsBinding.instance.addPostFrameCallback((_) => _openNotification(first));
+    }
+    final shortcuts = ref.read(appShortcutsProvider);
+    if (shortcuts != null) {
+      _pending = shortcuts.launchedWith;
+      _shortcuts = shortcuts.requests.listen((r) {
+        _pending = r;
+        _runPending();
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) => _runPending());
+    }
+  }
+
+  /// Runs a quick action or widget request, but only when signed in and unlocked.
+  Future<void> _runPending() async {
+    final r = _pending;
+    if (r == null || !mounted) return;
+    final lock = ref.read(appLockProvider);
+    if (!lock.hasValue || (lock.value?.locked ?? true) || ref.read(authUserProvider).value == null) return;
+    _pending = null;
+    final router = ref.read(routerProvider);
+    try {
+      final hubs = await ref.read(myHubsProvider.future);
+      if (hubs.isEmpty || r.action == 'open') return;
+      final hub = hubs.first;
+      final client = await ref.read(hubClientProvider(hub.hubId).future);
+      if (r.action == 'mode' && r.mode != null) {
+        if (hub.role == 'viewer') {
+          unawaited(router.push('/home'));
+          return;
+        }
+        await client.setMode(r.mode!);
+        unawaited(router.push('/home'));
+      } else if (r.action == 'last-event') {
+        final last = (await client.events(limit: 1)).items.firstOrNull;
+        unawaited(router.push(last == null ? '/events' : '/event/${hub.hubId}/${last.id}'));
+      }
+    } catch (_) {
+      // The home screen shows the hub's state; nothing else to do.
     }
   }
 
@@ -65,6 +108,7 @@ class _SconceAppState extends ConsumerState<SconceApp> {
   @override
   void dispose() {
     _taps?.cancel();
+    _shortcuts?.cancel();
     _lifecycle.dispose();
     super.dispose();
   }
@@ -72,6 +116,10 @@ class _SconceAppState extends ConsumerState<SconceApp> {
   @override
   Widget build(BuildContext context) {
     final locked = ref.watch(appLockProvider).value?.locked ?? false;
+    // A shortcut that arrived while locked runs as soon as the lock is passed.
+    ref.listen(appLockProvider, (_, next) {
+      if (next.value?.locked == false) _runPending();
+    });
     return MaterialApp.router(
       // The lock covers whatever screen is underneath, so the person lands where they were going.
       builder: (context, child) => Stack(children: [

@@ -9,6 +9,7 @@ import 'data/auth/firebase_auth_service.dart';
 import 'data/auth/firebase_config.dart';
 import 'data/crypto/crypto.dart';
 import 'data/storage/secure_store.dart';
+import 'features/home/shortcuts.dart';
 import 'features/notifications/fcm_push.dart';
 import 'features/notifications/push.dart';
 import 'features/onboarding/onboarding_providers.dart';
@@ -45,6 +46,9 @@ Future<void> main() async {
     push = FcmPushReceiver();
   }
 
+  final shortcuts = AppShortcuts();
+  await shortcuts.init();
+
   runApp(ProviderScope(
     overrides: [
       appConfigProvider.overrideWithValue(config),
@@ -54,6 +58,7 @@ Future<void> main() async {
       qrScannerBuilderProvider.overrideWithValue(mobileQrScanner),
       if (push != null) pushReceiverProvider.overrideWithValue(push),
       systemNotificationsProvider.overrideWithValue(notifications),
+      appShortcutsProvider.overrideWithValue(shortcuts),
     ],
     child: const SconceApp(),
   ));

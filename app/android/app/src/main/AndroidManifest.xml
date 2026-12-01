@@ -80,6 +80,13 @@
         <service android:name="com.chunkytofustudios.native_geofence.NativeGeofenceForegroundService"
                  android:foregroundServiceType="location"
                  android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+        <!-- Home-screen widget: mode buttons and the last alert. Buttons open the app. -->
+        <receiver android:name=".SconceWidgetProvider" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/sconce_widget_info"/>
+        </receiver>
         <!-- The View live and Snooze buttons on alerts. -->
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver" />
         <!-- Don't delete the meta-data below.
