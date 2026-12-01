@@ -13,6 +13,7 @@ import (
 
 	"sconce.dev/mockhub/internal/api"
 	"sconce.dev/mockhub/internal/hub"
+	"sconce.dev/mockhub/internal/relay"
 )
 
 // Privacy mode: off means no video, snapshots, recording or alerts, and anyone watching is cut off.
@@ -510,5 +511,44 @@ func TestCloudBackup(t *testing.T) {
 	})
 	if r, _ := http.Get(dl.URL); r.StatusCode != 404 {
 		t.Fatalf("object still there: %d", r.StatusCode)
+	}
+}
+
+// Critical alerts (Phase 3): only for members who chose them, only security alerts while Away or Night.
+func TestCriticalAlerts(t *testing.T) {
+	e, tok, camID := setupClaimed(t)
+	local := e.localClient()
+	pushes := e.pushStream(t, owner)
+	next := func() relay.PushRecord {
+		select {
+		case p := <-pushes:
+			return p
+		case <-time.After(5 * time.Second):
+			t.Fatal("no push")
+		}
+		return relay.PushRecord{}
+	}
+	raise := func(typ string) {
+		body := map[string]string{"type": typ}
+		if typ != "hub_on_battery" {
+			body["cameraId"] = camID
+		}
+		must(t, do(t, http.DefaultClient, "POST", e.debug.URL+"/debug/events", "", body), 201)
+	}
+	raise("motion")
+	if next().Data["critical"] != "" {
+		t.Fatal("critical without being chosen")
+	}
+	var p api.NotificationPrefs
+	must(t, do(t, local, "GET", e.localURL("/api/v1/me/notifications"), tok, nil), 200).json(t, &p)
+	p.Critical = true
+	must(t, do(t, local, "PUT", e.localURL("/api/v1/me/notifications"), tok, p), 200)
+	raise("motion") // Away (the default after claim)
+	if next().Data["critical"] != "1" {
+		t.Fatal("not critical in Away")
+	}
+	raise("hub_on_battery")
+	if next().Data["critical"] != "" {
+		t.Fatal("a hub alert was marked critical")
 	}
 }

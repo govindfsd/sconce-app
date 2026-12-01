@@ -335,6 +335,9 @@ abstract class NotificationPrefs with _$NotificationPrefs {
 
     /// Which recognised things alert (person, vehicle, animal); missing means yes.
     @Default(<String, bool>{}) Map<String, bool> labels,
+
+    /// Security alerts while Away or Night break through silent mode (iPhone, Phase 3).
+    @Default(false) bool critical,
   }) = _NotificationPrefs;
   factory NotificationPrefs.fromJson(Map<String, dynamic> json) => _$NotificationPrefsFromJson(json);
 }

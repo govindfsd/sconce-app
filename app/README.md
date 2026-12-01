@@ -282,10 +282,29 @@ Tamil and Hindi are not included (English only, by decision).
 * The Android widget (`SconceWidgetProvider.kt`, `home_widget`) and quick actions. The iOS widget
   needs WidgetKit in Xcode on a Mac.
 
+## Phase 3
+
+| feature | where | contract |
+|---|---|---|
+| Multi-camera grid (pictures every 2 s at home, 10 s away) | Home › See all cameras | – |
+| Person, vehicle, animal labels (if the hub can tell) | alert titles, Events filter, Notifications › What movement alerts you | 7.4, 9 |
+| Encrypted cloud backup of important clips (Cloudflare R2, opt-in, 1 GB a home) | Hub settings › Cloud backup | 5.6, 7.13 |
+| iOS critical alerts (prepared; off until Apple approves) | Notifications › Break through silent mode | 9 |
+
+**Cloud backup on R2:** create a bucket and an R2 API token (Object Read & Write, that bucket
+only), then start the relay with `-r2-account <account ID> -r2-key-id <key ID>` and the secret in
+the `R2_SECRET_ACCESS_KEY` environment variable (never on the command line). Without these the
+mock keeps backups in its data folder. Clips are sealed with the home key on the hub, so R2 only
+holds ciphertext. Deleting is real: un-marking, deleting, turning backup off or releasing the hub
+removes the copies.
+
+**Critical alerts:** apply to Apple first (`../docs/apple-critical-alerts.md` has the text), then
+add the entitlement in Xcode and build with `--dart-define=CRITICAL_ALERTS=true`.
+
 ## Not done yet
 
 * Trying Firebase sign-in and system notifications on a phone (the code is in; it needs your
   Firebase project, see above).
 * iPhone: decrypting alerts in a notification service extension, and the home-screen widget
   (both need Xcode on a Mac).
-* Phase 3, after Phase 2 is tried on phones.
+* Trying Phase 2 and 3 on phones; the real R2 bucket; Apple's critical-alerts approval.

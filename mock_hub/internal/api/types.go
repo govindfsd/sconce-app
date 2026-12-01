@@ -161,6 +161,8 @@ type NotificationPrefs struct {
 	QuietHours QuietHours      `json:"quietHours"`
 	// Labels: which recognised things alert (person, vehicle, animal). Missing means yes.
 	Labels map[string]bool `json:"labels"`
+	// Critical: security alerts while Away or Night sound through silent mode (iPhone, Phase 3).
+	Critical bool `json:"critical"`
 }
 
 // Labels the hub may recognise (Phase 3); features.labels says which this hub can.

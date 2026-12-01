@@ -157,5 +157,15 @@ Future<void> fcmBackgroundMessage(RemoteMessage message) async {
   await notifications.show(systemNoticeContent(notice, l, data: data), l);
 }
 
+/// iPhone critical alerts (Phase 3): asks iOS for permission and says whether it was given.
+/// Null (no switch shown) unless the app was built with CRITICAL_ALERTS=true after Apple granted
+/// the entitlement (docs/apple-critical-alerts.md).
+final criticalAlertsProvider = Provider<Future<bool> Function()?>((ref) => null);
+
+Future<bool> requestCriticalPermission() async {
+  final ios = FlutterLocalNotificationsPlugin().resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
+  return await ios?.requestPermissions(alert: true, badge: true, sound: true, critical: true) ?? false;
+}
+
 /// Set in main.dart when Firebase is on; null in development and tests.
 final systemNotificationsProvider = Provider<SystemNotifications?>((ref) => null);

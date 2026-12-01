@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/widgets/state_views.dart';
 import '../../data/models/models.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../notifications/fcm_push.dart' show criticalAlertsProvider;
 import '../events/event_text.dart' show labelText;
 import 'alert_widgets.dart';
 import 'alerts_controller.dart';
@@ -43,13 +44,13 @@ class NotificationSettingsScreen extends ConsumerWidget {
   }
 }
 
-class _Body extends StatelessWidget {
+class _Body extends ConsumerWidget {
   const _Body({required this.state, required this.controller});
   final NotificationsState state;
   final NotificationsController controller;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final prefs = state.prefs;
     final q = prefs.quietHours;
@@ -75,6 +76,21 @@ class _Body extends StatelessWidget {
             value: prefs.labels[lab] ?? true,
             onChanged: prefs.types['motion'] == false ? null : (v) => saveOrSay(context, () => controller.setLabel(lab, v)),
           ),
+      ],
+      if (ref.watch(criticalAlertsProvider) != null) ...[
+        const Divider(height: 32),
+        SwitchListTile(
+          key: const Key('critical'),
+          secondary: const Icon(Icons.notification_important_outlined),
+          title: Text(l.criticalTitle),
+          subtitle: Text(l.criticalHint),
+          value: prefs.critical,
+          onChanged: (v) => saveOrSay(context, () async {
+            // iOS asks the person for critical-alert permission the first time.
+            if (v && !await ref.read(criticalAlertsProvider)!()) return;
+            await controller.setCritical(v);
+          }),
+        ),
       ],
       const Divider(height: 32),
       SwitchListTile(

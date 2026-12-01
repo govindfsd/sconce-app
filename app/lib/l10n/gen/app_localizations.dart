@@ -4431,6 +4431,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cloud copy'**
   String get evDetailBackup;
+
+  /// No description provided for @criticalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Break through silent mode'**
+  String get criticalTitle;
+
+  /// No description provided for @criticalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Security alerts while your home is in Away or Night sound even when your phone is on silent or Do Not Disturb.'**
+  String get criticalHint;
 }
 
 class _AppLocalizationsDelegate

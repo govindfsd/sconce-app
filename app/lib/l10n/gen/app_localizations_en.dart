@@ -2528,4 +2528,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get evDetailBackup => 'Cloud copy';
+
+  @override
+  String get criticalTitle => 'Break through silent mode';
+
+  @override
+  String get criticalHint =>
+      'Security alerts while your home is in Away or Night sound even when your phone is on silent or Do Not Disturb.';
 }

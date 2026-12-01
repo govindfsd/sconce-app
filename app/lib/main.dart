@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -59,6 +61,7 @@ Future<void> main() async {
       if (push != null) pushReceiverProvider.overrideWithValue(push),
       systemNotificationsProvider.overrideWithValue(notifications),
       appShortcutsProvider.overrideWithValue(shortcuts),
+      if (const bool.fromEnvironment('CRITICAL_ALERTS') && Platform.isIOS) criticalAlertsProvider.overrideWithValue(requestCriticalPermission),
     ],
     child: const SconceApp(),
   ));

@@ -1097,5 +1097,7 @@
   "backupSave": "Save to phone",
   "backupSaved": "Saved to your photos",
   "backupNoKey": "This phone does not have the key for that clip yet. Open the app at home once, then try again.",
-  "evDetailBackup": "Cloud copy"
+  "evDetailBackup": "Cloud copy",
+  "criticalTitle": "Break through silent mode",
+  "criticalHint": "Security alerts while your home is in Away or Night sound even when your phone is on silent or Do Not Disturb."
 }

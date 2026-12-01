@@ -11,6 +11,8 @@ import 'package:sconce/data/hub/realtime.dart';
 import 'package:sconce/data/models/models.dart';
 import 'package:sconce/data/relay/relay_api.dart';
 
+import 'package:sconce/features/notifications/fcm_push.dart' show criticalAlertsProvider;
+
 import 'app_test_helpers.dart';
 
 const hubId = 'HUB-1', camId = 'CAM-1';
@@ -77,12 +79,13 @@ class QuietRealtime extends HubRealtime {
   Future<void> dispose() async {}
 }
 
-Future<SettingsHub> openSettings(WidgetTester tester, {String role = 'owner', bool person = false}) async {
+Future<SettingsHub> openSettings(WidgetTester tester, {String role = 'owner', bool person = false, List<Override> extra = const []}) async {
   phoneSize(tester);
   late SettingsHub client;
   final overrides = <Override>[
     hubClientProvider.overrideWith((ref, id) async => client = SettingsHub(ref.watch(relayApiProvider), person: person)),
     hubRealtimeProvider.overrideWith((ref, id) async => QuietRealtime(await ref.watch(hubClientProvider(id).future))),
+    ...extra,
   ];
   final auth = await pumpApp(tester, hubs: [MyHub(hubId: hubId, name: 'Home', role: role)], overrides: overrides);
   await auth.signUp(email: 'priya@example.com', password: 'password1', displayName: 'Priya');
@@ -118,6 +121,34 @@ void main() {
     expect(find.byKey(const Key('quiet-from')), findsOneWidget);
     await tester.scrollUntilVisible(find.textContaining('Even during quiet hours you are still told'), 200, scrollable: find.byType(Scrollable).last);
     expect(find.textContaining('Even during quiet hours you are still told'), findsOneWidget);
+  });
+
+  testWidgets('critical alerts: hidden until built for them; asks iOS first; saved only if allowed', (tester) async {
+    var allow = false, asked = 0;
+    final client = await openSettings(tester, extra: [
+      criticalAlertsProvider.overrideWithValue(() async {
+        asked++;
+        return allow;
+      }),
+    ]);
+    await tapAndSettle(tester, find.byKey(const Key('settings-notifications')));
+    await settleUntil(tester, find.byKey(const Key('type-motion')));
+    await tester.scrollUntilVisible(find.byKey(const Key('critical')), 200, scrollable: find.byType(Scrollable).last);
+    await settle(tester);
+    await tapAndSettle(tester, find.byKey(const Key('critical')));
+    expect(asked, 1);
+    expect(client.prefs.critical, isFalse, reason: 'iOS said no');
+    allow = true;
+    await tapAndSettle(tester, find.byKey(const Key('critical')));
+    expect(client.prefs.critical, isTrue);
+  });
+
+  testWidgets('critical alerts: no switch in a normal build', (tester) async {
+    await openSettings(tester);
+    await tapAndSettle(tester, find.byKey(const Key('settings-notifications')));
+    await settleUntil(tester, find.byKey(const Key('type-motion')));
+    await tester.scrollUntilVisible(find.byKey(const Key('quiet-hours')), 200, scrollable: find.byType(Scrollable).last);
+    expect(find.byKey(const Key('critical')), findsNothing);
   });
 
   testWidgets('labels: the hub recognises things; animals start off; choices save', (tester) async {

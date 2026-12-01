@@ -80,6 +80,12 @@ func LabelsWanted(labels []string, want map[string]bool) bool {
 	return false
 }
 
+// Critical reports whether an alert may break through silent mode for members who chose that:
+// security events while the home is in Away or Night.
+func Critical(evType, mode string) bool {
+	return slices.Contains(SecurityTypes, evType) && (mode == "away" || mode == "night")
+}
+
 // SecurityTypes need the camera to be armed.
 var SecurityTypes = []string{"motion", "person", "tamper"}
 

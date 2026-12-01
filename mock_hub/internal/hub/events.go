@@ -190,7 +190,25 @@ func (h *Hub) createLabelledEventLocked(typ string, labels []string, cam *camRec
 		thumbs[e.ID] = thumb
 	}
 	if len(recipients) > 0 && h.link != nil && len(h.st.HomeKeys) > 0 {
-		e.Alerted = h.link.send(h.notifyMessageLocked(e, cam, thumb, recipients))
+		// Members who chose critical alerts get theirs marked critical (section 7.3).
+		var normal, critical []string
+		for _, uid := range recipients {
+			if h.prefsLocked(uid).Critical && rules.Critical(typ, h.st.Mode) {
+				critical = append(critical, uid)
+			} else {
+				normal = append(normal, uid)
+			}
+		}
+		for i, group := range [][]string{normal, critical} {
+			if len(group) == 0 {
+				continue
+			}
+			m := h.notifyMessageLocked(e, cam, thumb, group)
+			if i == 1 {
+				m.Data["critical"] = "1"
+			}
+			e.Alerted = h.link.send(m) || e.Alerted
+		}
 	}
 	// No way to push (no internet): text instead, if the owner set that up (section 7.11).
 	if len(recipients) > 0 && !e.Alerted && (h.sim.internetPath == "none" || !h.sim.relayConnected) {

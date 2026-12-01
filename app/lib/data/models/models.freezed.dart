@@ -8770,7 +8770,8 @@ as String,
 mixin _$NotificationPrefs {
 
  Map<String, bool> get types; QuietHours get quietHours;/// Which recognised things alert (person, vehicle, animal); missing means yes.
- Map<String, bool> get labels;
+ Map<String, bool> get labels;/// Security alerts while Away or Night break through silent mode (iPhone, Phase 3).
+ bool get critical;
 /// Create a copy of NotificationPrefs
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -8784,20 +8785,20 @@ $NotificationPrefsCopyWith<NotificationPrefs> get copyWith => _$NotificationPref
 @override
 bool operator ==(Object other) {
   final _this = this as NotificationPrefs;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationPrefs&&const DeepCollectionEquality().equals(other.types, _this.types)&&(identical(other.quietHours, _this.quietHours) || other.quietHours == _this.quietHours)&&const DeepCollectionEquality().equals(other.labels, _this.labels));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationPrefs&&const DeepCollectionEquality().equals(other.types, _this.types)&&(identical(other.quietHours, _this.quietHours) || other.quietHours == _this.quietHours)&&const DeepCollectionEquality().equals(other.labels, _this.labels)&&(identical(other.critical, _this.critical) || other.critical == _this.critical));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as NotificationPrefs;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.types),_this.quietHours,const DeepCollectionEquality().hash(_this.labels));
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.types),_this.quietHours,const DeepCollectionEquality().hash(_this.labels),_this.critical);
 }
 
 @override
 String toString() {
   final _this = this as NotificationPrefs;
-  return 'NotificationPrefs(types: ${_this.types}, quietHours: ${_this.quietHours}, labels: ${_this.labels})';
+  return 'NotificationPrefs(types: ${_this.types}, quietHours: ${_this.quietHours}, labels: ${_this.labels}, critical: ${_this.critical})';
 }
 
 
@@ -8808,7 +8809,7 @@ abstract mixin class $NotificationPrefsCopyWith<$Res>  {
   factory $NotificationPrefsCopyWith(NotificationPrefs value, $Res Function(NotificationPrefs) _then) = _$NotificationPrefsCopyWithImpl;
 @useResult
 $Res call({
- Map<String, bool> types, QuietHours quietHours, Map<String, bool> labels
+ Map<String, bool> types, QuietHours quietHours, Map<String, bool> labels, bool critical
 });
 
 
@@ -8825,12 +8826,13 @@ class _$NotificationPrefsCopyWithImpl<$Res>
 
 /// Create a copy of NotificationPrefs
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? types = null,Object? quietHours = null,Object? labels = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? types = null,Object? quietHours = null,Object? labels = null,Object? critical = null,}) {
   return _then(NotificationPrefs(
 types: null == types ? _self.types : types // ignore: cast_nullable_to_non_nullable
 as Map<String, bool>,quietHours: null == quietHours ? _self.quietHours : quietHours // ignore: cast_nullable_to_non_nullable
 as QuietHours,labels: null == labels ? _self.labels : labels // ignore: cast_nullable_to_non_nullable
-as Map<String, bool>,
+as Map<String, bool>,critical: null == critical ? _self.critical : critical // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of NotificationPrefs
@@ -8924,10 +8926,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Map<String, bool> types,  QuietHours quietHours,  Map<String, bool> labels)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Map<String, bool> types,  QuietHours quietHours,  Map<String, bool> labels,  bool critical)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NotificationPrefs() when $default != null:
-return $default(_that.types,_that.quietHours,_that.labels);case _:
+return $default(_that.types,_that.quietHours,_that.labels,_that.critical);case _:
   return orElse();
 
 }
@@ -8945,10 +8947,10 @@ return $default(_that.types,_that.quietHours,_that.labels);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Map<String, bool> types,  QuietHours quietHours,  Map<String, bool> labels)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Map<String, bool> types,  QuietHours quietHours,  Map<String, bool> labels,  bool critical)  $default,) {final _that = this;
 switch (_that) {
 case _NotificationPrefs():
-return $default(_that.types,_that.quietHours,_that.labels);case _:
+return $default(_that.types,_that.quietHours,_that.labels,_that.critical);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -8965,10 +8967,10 @@ return $default(_that.types,_that.quietHours,_that.labels);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Map<String, bool> types,  QuietHours quietHours,  Map<String, bool> labels)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Map<String, bool> types,  QuietHours quietHours,  Map<String, bool> labels,  bool critical)?  $default,) {final _that = this;
 switch (_that) {
 case _NotificationPrefs() when $default != null:
-return $default(_that.types,_that.quietHours,_that.labels);case _:
+return $default(_that.types,_that.quietHours,_that.labels,_that.critical);case _:
   return null;
 
 }
@@ -8980,7 +8982,7 @@ return $default(_that.types,_that.quietHours,_that.labels);case _:
 @JsonSerializable()
 
 class _NotificationPrefs implements NotificationPrefs {
-  const _NotificationPrefs({ Map<String, bool> types = const <String, bool>{}, this.quietHours = const QuietHours(),  Map<String, bool> labels = const <String, bool>{}}): _types = types,_labels = labels;
+  const _NotificationPrefs({ Map<String, bool> types = const <String, bool>{}, this.quietHours = const QuietHours(),  Map<String, bool> labels = const <String, bool>{}, this.critical = false}): _types = types,_labels = labels;
   factory _NotificationPrefs.fromJson(Map<String, dynamic> json) => _$NotificationPrefsFromJson(json);
 
  final  Map<String, bool> _types;
@@ -9000,6 +9002,8 @@ class _NotificationPrefs implements NotificationPrefs {
   return EqualUnmodifiableMapView(_labels);
 }
 
+/// Security alerts while Away or Night break through silent mode (iPhone, Phase 3).
+@override@JsonKey() final  bool critical;
 
 /// Create a copy of NotificationPrefs
 /// with the given fields replaced by the non-null parameter values.
@@ -9014,18 +9018,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationPrefs&&const DeepCollectionEquality().equals(other.types, _types)&&(identical(other.quietHours, quietHours) || other.quietHours == quietHours)&&const DeepCollectionEquality().equals(other.labels, _labels));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationPrefs&&const DeepCollectionEquality().equals(other.types, _types)&&(identical(other.quietHours, quietHours) || other.quietHours == quietHours)&&const DeepCollectionEquality().equals(other.labels, _labels)&&(identical(other.critical, critical) || other.critical == critical));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_types),quietHours,const DeepCollectionEquality().hash(_labels));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_types),quietHours,const DeepCollectionEquality().hash(_labels),critical);
 }
 
 @override
 String toString() {
-    return 'NotificationPrefs(types: $types, quietHours: $quietHours, labels: $labels)';
+    return 'NotificationPrefs(types: $types, quietHours: $quietHours, labels: $labels, critical: $critical)';
 }
 
 
@@ -9036,7 +9040,7 @@ abstract mixin class _$NotificationPrefsCopyWith<$Res> implements $NotificationP
   factory _$NotificationPrefsCopyWith(_NotificationPrefs value, $Res Function(_NotificationPrefs) _then) = __$NotificationPrefsCopyWithImpl;
 @override @useResult
 $Res call({
- Map<String, bool> types, QuietHours quietHours, Map<String, bool> labels
+ Map<String, bool> types, QuietHours quietHours, Map<String, bool> labels, bool critical
 });
 
 
@@ -9053,12 +9057,13 @@ class __$NotificationPrefsCopyWithImpl<$Res>
 
 /// Create a copy of NotificationPrefs
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? types = null,Object? quietHours = null,Object? labels = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? types = null,Object? quietHours = null,Object? labels = null,Object? critical = null,}) {
   return _then(_NotificationPrefs(
 types: null == types ? _self._types : types // ignore: cast_nullable_to_non_nullable
 as Map<String, bool>,quietHours: null == quietHours ? _self.quietHours : quietHours // ignore: cast_nullable_to_non_nullable
 as QuietHours,labels: null == labels ? _self._labels : labels // ignore: cast_nullable_to_non_nullable
-as Map<String, bool>,
+as Map<String, bool>,critical: null == critical ? _self.critical : critical // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

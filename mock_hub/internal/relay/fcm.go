@@ -41,16 +41,22 @@ func newFCMSender(credFile string) (*fcmSender, error) {
 
 func (f *fcmSender) send(ctx context.Context, token string, data map[string]string) error {
 	// Visible fallback text reveals nothing; the app replaces it after decrypting (section 7.3).
+	aps := map[string]any{
+		"mutable-content": 1, "sound": "default",
+		"alert": map[string]string{"title": "Sconce", "body": "New activity at home"},
+	}
+	if data["critical"] == "1" {
+		// Needs Apple's critical-alerts entitlement in the app; ignored by phones without it.
+		aps["interruption-level"] = "critical"
+		aps["sound"] = map[string]any{"critical": 1, "name": "default", "volume": 1.0}
+	}
 	msg := map[string]any{"message": map[string]any{
 		"token":   token,
 		"data":    data,
 		"android": map[string]any{"priority": "high"},
 		"apns": map[string]any{
 			"headers": map[string]string{"apns-priority": "10", "apns-push-type": "alert"},
-			"payload": map[string]any{"aps": map[string]any{
-				"mutable-content": 1, "sound": "default",
-				"alert": map[string]string{"title": "Sconce", "body": "New activity at home"},
-			}},
+			"payload": map[string]any{"aps": aps},
 		},
 	}}
 	body, _ := json.Marshal(msg)

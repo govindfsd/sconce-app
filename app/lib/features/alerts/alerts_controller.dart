@@ -121,6 +121,8 @@ class NotificationsController extends AsyncNotifier<NotificationsState> {
     return _save(p.copyWith(types: {...p.types, type: on}));
   }
 
+  Future<void> setCritical(bool on) => _save(state.requireValue.prefs.copyWith(critical: on));
+
   Future<void> setLabel(String label, bool on) {
     final p = state.requireValue.prefs;
     return _save(p.copyWith(labels: {...p.labels, label: on}));

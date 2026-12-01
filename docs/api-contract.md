@@ -554,7 +554,8 @@ Per-user notification settings:
              "camera_battery_low": true, "hub_on_battery": true, "hub_internet_lost": true,
              "storage_low": true, "sim_data_high": true, "everyone_left": true, "auto_mode": true },
   "quietHours": { "enabled": false, "start": "23:00", "end": "06:00" },
-  "labels": { "person": true, "vehicle": true, "animal": false } }
+  "labels": { "person": true, "vehicle": true, "animal": false },
+  "critical": false }
 ```
 
 **Push payload.** For each alert the hub sends `notify` to the relay. `data` is the FCM data
@@ -925,6 +926,11 @@ U quiet hours contain t AND E.type ∈ {motion, person, storage_low, camera_batt
                                                       → no
 otherwise                                             → yes
 ```
+* `critical` (Phase 3, iPhone): this member's security alerts (motion, person, tamper) while the
+  home is in Away or Night are sent marked critical: the hub sends them as a separate `notify`
+  with `data.critical = "1"`, and the relay adds `interruption-level: critical` and a critical
+  sound to the APNs payload. Needs Apple's critical-alerts entitlement in the app; phones without
+  it treat them as normal alerts. Quiet hours still apply.
 * Quiet hours mute routine alerts but never tamper, camera offline, hub on battery or hub
   lost internet, because those may mean a break-in.
 * Snooze silences every alert type for that camera for that member, not hub alerts.
@@ -967,7 +973,7 @@ otherwise                                             → yes
 
 * v1 draft 1 – first proposal.
 * v1 draft 6 (Phase 3) – labels: `features.labels`, event `labels`, `label` filter, member
-  `labels` choices and the rule in §9. Cloud backup of important clips (§5.6, §7.13), event
+  `labels` choices and the rule in §9. Member `critical` (§9). Cloud backup of important clips (§5.6, §7.13), event
   `backedUp`.
 * v1 draft 5 (Phase 2) – privacy mode: camera `privacy`, `CAMERA_PRIVATE`, `live.ended`
   reason `privacy`. Activity zones in the alert settings (`zones`). Sound (§7.6a): live

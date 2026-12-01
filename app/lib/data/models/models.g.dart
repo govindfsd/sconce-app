@@ -552,6 +552,7 @@ _NotificationPrefs _$NotificationPrefsFromJson(Map<String, dynamic> json) =>
             (k, e) => MapEntry(k, e as bool),
           ) ??
           const <String, bool>{},
+      critical: json['critical'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$NotificationPrefsToJson(_NotificationPrefs instance) =>
@@ -559,6 +560,7 @@ Map<String, dynamic> _$NotificationPrefsToJson(_NotificationPrefs instance) =>
       'types': instance.types,
       'quietHours': instance.quietHours.toJson(),
       'labels': instance.labels,
+      'critical': instance.critical,
     };
 
 _Snooze _$SnoozeFromJson(Map<String, dynamic> json) => _Snooze(
