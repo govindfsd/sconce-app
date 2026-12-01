@@ -1726,4 +1726,51 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get channelHubDescription =>
       'When your hub goes offline or comes back';
+
+  @override
+  String get privacyCameraOn => 'Camera on';
+
+  @override
+  String get privacyCameraOnBody => 'Recording, live view and alerts';
+
+  @override
+  String get privacyCameraOffBody =>
+      'Off: not recording, streaming or alerting';
+
+  @override
+  String get privacyTurnedOff => 'Turned off';
+
+  @override
+  String get privacyOffChip => 'Off for privacy';
+
+  @override
+  String get privacyLiveOff => 'This camera is turned off for privacy.';
+
+  @override
+  String privacyLiveTitle(String camera) {
+    return '$camera is turned off';
+  }
+
+  @override
+  String get privacyLiveBody =>
+      'It is not recording, streaming or sending alerts.';
+
+  @override
+  String get privacyTurnOn => 'Turn camera on';
+
+  @override
+  String get privacyAskAdmin => 'The owner or an admin can turn it back on.';
+
+  @override
+  String privacyTurnedOffSaid(String camera) {
+    return '$camera is off';
+  }
+
+  @override
+  String privacyTurnedOnSaid(String camera) {
+    return '$camera is on';
+  }
+
+  @override
+  String get statusPrivate => 'No alerts: the camera is turned off';
 }

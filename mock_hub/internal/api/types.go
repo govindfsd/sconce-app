@@ -78,16 +78,18 @@ type WiFiLink struct {
 }
 
 type Camera struct {
-	ID             string     `json:"id"`
-	Name           string     `json:"name"`
-	Place          string     `json:"place"`
-	PlaceLabel     *string    `json:"placeLabel"`
-	SetupState     string     `json:"setupState"`
-	SetupError     *string    `json:"setupError"`
-	Online         bool       `json:"online"`
-	LastSeenAt     *time.Time `json:"lastSeenAt"`
-	Armed          bool       `json:"armed"`
-	NightVision    bool       `json:"nightVision"`
+	ID          string     `json:"id"`
+	Name        string     `json:"name"`
+	Place       string     `json:"place"`
+	PlaceLabel  *string    `json:"placeLabel"`
+	SetupState  string     `json:"setupState"`
+	SetupError  *string    `json:"setupError"`
+	Online      bool       `json:"online"`
+	LastSeenAt  *time.Time `json:"lastSeenAt"`
+	Armed       bool       `json:"armed"`
+	NightVision bool       `json:"nightVision"`
+	// Privacy: turned off from the app. No video, snapshots, recording or alerts.
+	Privacy        bool       `json:"privacy"`
 	Battery        Battery    `json:"battery"`
 	WiFi           WiFiLink   `json:"wifi"`
 	Firmware       string     `json:"firmware"`

@@ -1,6 +1,6 @@
 # Sconce hub and relay API contract
 
-Version: **v1 draft 4** (2026-11-29). Status: proposal for the hub team.
+Version: **v1 draft 5** (2026-12-01). Status: proposal for the hub team.
 
 This document covers the app↔hub API, the app↔relay API, the hub↔relay control link
 and the pairing sequences. Camera↔hub traffic (firmware protocol) is out of scope.
@@ -77,6 +77,7 @@ Every non-2xx response:
 | 409 | `HUB_ALREADY_OWNED` | hub has an owner; it must be released or reset first |
 | 409 | `CAMERA_LIMIT` | hub has `limits.maxCameras` cameras |
 | 409 | `IMPORTANT_LIMIT` | important clips would exceed their share of the card |
+| 409 | `CAMERA_PRIVATE` | the camera is turned off for privacy (live, snapshot, record) |
 | 429 | `RATE_LIMITED` | wait `retryAfterS` |
 | 501 | `UNSUPPORTED` | hub lacks this feature |
 | 503 | `HUB_OFFLINE` | relay cannot reach the hub |
@@ -449,7 +450,7 @@ Camera object:
 { "id": "CAM-4F2A1C", "name": "Front door", "place": "front_door", "placeLabel": null,
   "setupState": "online", "setupError": null,
   "online": true, "lastSeenAt": "2026-11-29T21:04:11+05:30",
-  "armed": true, "nightVision": false,
+  "armed": true, "nightVision": false, "privacy": false,
   "battery": { "onBattery": false, "percent": 96 },
   "wifi": { "rssi": -61, "quality": "good" },
   "firmware": "0.1.0", "lastSnapshotAt": "2026-11-29T21:04:00+05:30" }
@@ -457,13 +458,17 @@ Camera object:
 `place`: `front_door` | `gate` | `garden` | `custom` (then `placeLabel` is the user's text).
 `setupState`: `waiting_for_camera` | `connecting` | `online` | `failed`. `setupError` when
 failed: `wrong_wifi_password`, `hub_not_found`, `adoption_key_mismatch`, `timeout`.
-`armed`: computed by the hub for now (§9). `wifi.quality`: `good` (≥ −65), `fair` (≥ −75), `poor`.
+`armed`: computed by the hub for now (§9). `privacy: true` means the camera is turned off
+from the app: the hub takes no video from it, so no live view, snapshots, recording, motion,
+person or tamper events, and `armed` is false. Switching privacy on ends every live view of it at once
+(`live.ended` reason `privacy`). Health events (`camera_offline`, `camera_battery_low`) still
+come. The camera's status light should go dark too, so nobody in the house wonders. `wifi.quality`: `good` (≥ −65), `fair` (≥ −75), `poor`.
 
 | method | path | role | notes |
 |---|---|---|---|
 | GET | `/cameras` | any | `{items: [camera]}` |
 | GET | `/cameras/{id}` | any | |
-| PATCH | `/cameras/{id}` | admin | `name`, `place`, `placeLabel` |
+| PATCH | `/cameras/{id}` | admin | `name`, `place`, `placeLabel`, `privacy` |
 | DELETE | `/cameras/{id}` | admin | camera is told to forget the hub. Its events stay, marked `cameraRemoved` |
 | POST | `/cameras/adopt` | admin | `{cameraId, adoptionKey, name, place, placeLabel?}` → `202 camera` (`setupState: waiting_for_camera`). `CAMERA_LIMIT`, `ADOPTION_KEY_INVALID`, `CONFLICT` if already adopted |
 | GET | `/cameras/{id}/snapshot` | any | `image/jpeg`, `?maxWidth=` (default 640). Header `X-Captured-At`. `Cache-Control: no-store` |
@@ -657,7 +662,7 @@ app refetches everything.
 | `modes.updated` | `{modes}` |
 | `alerts.updated` | `{cameraId, alerts}` |
 | `storage.updated` | `{storage}` |
-| `live.ended` | `{sessionId, reason: "idle"\|"camera_offline"\|"revoked"\|"failed"\|"busy"}` |
+| `live.ended` | `{sessionId, reason: "idle"\|"camera_offline"\|"revoked"\|"failed"\|"busy"\|"privacy"}` |
 
 Close codes: `4001` unauthenticated or revoked (do not reconnect until a new token is
 obtained), `4008` token expired (get a token, reconnect).
@@ -694,7 +699,8 @@ schedule editor). Test vectors: `contract/fixtures/rules_cases.json`.
 
 **Armed** (security alerts can fire for camera *C* at time *t*):
 ```
-armed(C, t) = C.alerts.enabled
+armed(C, t) = NOT C.privacy
+              AND C.alerts.enabled
               AND C.id ∈ modes[currentMode].cameraIds
               AND (NOT C.alerts.schedule.enabled OR some window contains t)
 ```
@@ -748,6 +754,8 @@ otherwise                                             → yes
 ## Changelog
 
 * v1 draft 1 – first proposal.
+* v1 draft 5 (Phase 2) – privacy mode: camera `privacy`, `CAMERA_PRIVATE`, `live.ended`
+  reason `privacy`.
 * v1 draft 4 – `notifyHubOffline` in `/me/hubs`, so each member sees their own choice.
 * v1 draft 3 – Bluetooth frame format after `auth` and its key test vector.
 * v1 draft 2 – `subscribed` message and `since: 0` meaning; default mode after claim; tunnel

@@ -91,9 +91,9 @@ class SettingsHubClient extends HubClient {
   @override
   Future<List<int>> snapshot(String id, {int maxWidth = 640}) async => throw UnimplementedError();
   @override
-  Future<Camera> updateCamera(String id, {String? name, String? place, String? placeLabel}) async {
-    calls.add('update:$name:$place');
-    cams = [cams.first.copyWith(name: name ?? cams.first.name, place: place ?? cams.first.place)];
+  Future<Camera> updateCamera(String id, {String? name, String? place, String? placeLabel, bool? privacy}) async {
+    calls.add(privacy == null ? 'update:$name:$place' : 'privacy:$privacy');
+    cams = [cams.first.copyWith(name: name ?? cams.first.name, place: place ?? cams.first.place, privacy: privacy ?? cams.first.privacy)];
     return cams.first;
   }
 
@@ -222,6 +222,30 @@ void main() {
     expect(find.textContaining('Its past events stay'), findsOneWidget);
     await tapAndSettle(tester, find.byKey(const Key('confirm')));
     expect(hub.calls, contains('remove:$camId'));
+  });
+
+  testWidgets('privacy mode: turning a camera off and on again', (tester) async {
+    final (_, hub) = await openSettings(tester);
+    await open(tester, 'settings-camera-$camId');
+    await settleUntil(tester, find.byKey(const Key('cam-privacy')));
+    expect(find.text('Recording, live view and alerts'), findsOneWidget);
+    await tapAndSettle(tester, find.byKey(const Key('cam-privacy')));
+    expect(hub.calls, contains('privacy:true'));
+    await settleUntil(tester, find.text('Off: not recording, streaming or alerting'));
+    expect(find.text('Front door is off'), findsOneWidget);
+
+    // Home shows it plainly.
+    await tester.tap(find.byTooltip('Back').last);
+    await settle(tester, const Duration(milliseconds: 800));
+    await tester.tap(find.text('Home'));
+    await settleUntil(tester, find.text('Off for privacy'));
+    expect(find.text('Turned off'), findsOneWidget);
+
+    // Its live screen offers to turn it back on instead of trying to stream.
+    await tapAndSettle(tester, find.text('Off for privacy'));
+    await settleUntil(tester, find.text('Front door is turned off'));
+    await tapAndSettle(tester, find.byKey(const Key('privacy-turn-on')));
+    expect(hub.calls, contains('privacy:false'));
   });
 
   testWidgets('hub settings and status: rename, offline alerts, status rows, release', (tester) async {

@@ -103,7 +103,7 @@ func (h *Hub) isNight(c *camRec, t time.Time) bool {
 func (h *Hub) cameraViewLocked(c *camRec) api.Camera {
 	v := c.Camera
 	now := time.Now()
-	v.Armed = c.SetupState == "online" && rules.Armed(c.ID, c.Alerts, h.st.Mode, h.st.Modes, now, h.loc)
+	v.Armed = c.SetupState == "online" && !c.Privacy && rules.Armed(c.ID, c.Alerts, h.st.Mode, h.st.Modes, now, h.loc)
 	v.NightVision = c.Online && h.isNight(c, now)
 	if c.Online {
 		v.LastSeenAt = &now
@@ -242,6 +242,12 @@ type cameraPatch struct {
 	Name       *string `json:"name"`
 	Place      *string `json:"place"`
 	PlaceLabel *string `json:"placeLabel"`
+	Privacy    *bool   `json:"privacy"`
+}
+
+// errPrivate answers anything that needs the camera's eye while it is off.
+func errPrivate() error {
+	return api.Err(409, "CAMERA_PRIVATE", "The camera is turned off for privacy.")
 }
 
 func validateNamePlace(name, place string, label *string) error {
@@ -361,6 +367,17 @@ func (h *Hub) patchCamera(w http.ResponseWriter, r *http.Request) error {
 		label = nil
 	}
 	c.Name, c.Place, c.PlaceLabel = name, place, label
+	if p.Privacy != nil && *p.Privacy != c.Privacy {
+		c.Privacy = *p.Privacy
+		if c.Privacy {
+			// Off means off: anyone watching is cut off at once.
+			for id, s := range h.live {
+				if s.cameraID == c.ID {
+					go h.endLive(id, "privacy") // after this handler lets go of the lock
+				}
+			}
+		}
+	}
 	h.saveLocked()
 	h.cameraChangedLocked(c)
 	api.WriteJSON(w, 200, h.cameraViewLocked(c))
@@ -406,9 +423,13 @@ func (h *Hub) snapshot(w http.ResponseWriter, r *http.Request) error {
 	h.mu.Lock()
 	c, err := h.camLocked(r.PathValue("id"))
 	online := err == nil && c.Online
+	private := err == nil && c.Privacy
 	h.mu.Unlock()
 	if err != nil {
 		return err
+	}
+	if private {
+		return errPrivate()
 	}
 	if !online {
 		return api.Err(503, "CAMERA_OFFLINE", "The camera is not connected.")

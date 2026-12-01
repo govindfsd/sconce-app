@@ -2636,7 +2636,8 @@ as String,
 /// @nodoc
 mixin _$Camera {
 
- String get id; String get name; String get place; String? get placeLabel; String get setupState; String? get setupError; bool get online; DateTime? get lastSeenAt; bool get armed; bool get nightVision; Battery get battery;@JsonKey(name: 'wifi') WifiLink get wifi; String get firmware; DateTime? get lastSnapshotAt;
+ String get id; String get name; String get place; String? get placeLabel; String get setupState; String? get setupError; bool get online; DateTime? get lastSeenAt; bool get armed; bool get nightVision;/// Turned off from the app: no video, snapshots, recording or alerts (contract 7.2).
+ bool get privacy; Battery get battery;@JsonKey(name: 'wifi') WifiLink get wifi; String get firmware; DateTime? get lastSnapshotAt;
 /// Create a copy of Camera
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2650,20 +2651,20 @@ $CameraCopyWith<Camera> get copyWith => _$CameraCopyWithImpl<Camera>(this as Cam
 @override
 bool operator ==(Object other) {
   final _this = this as Camera;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Camera&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.placeLabel, _this.placeLabel) || other.placeLabel == _this.placeLabel)&&(identical(other.setupState, _this.setupState) || other.setupState == _this.setupState)&&(identical(other.setupError, _this.setupError) || other.setupError == _this.setupError)&&(identical(other.online, _this.online) || other.online == _this.online)&&(identical(other.lastSeenAt, _this.lastSeenAt) || other.lastSeenAt == _this.lastSeenAt)&&(identical(other.armed, _this.armed) || other.armed == _this.armed)&&(identical(other.nightVision, _this.nightVision) || other.nightVision == _this.nightVision)&&(identical(other.battery, _this.battery) || other.battery == _this.battery)&&(identical(other.wifi, _this.wifi) || other.wifi == _this.wifi)&&(identical(other.firmware, _this.firmware) || other.firmware == _this.firmware)&&(identical(other.lastSnapshotAt, _this.lastSnapshotAt) || other.lastSnapshotAt == _this.lastSnapshotAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Camera&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.placeLabel, _this.placeLabel) || other.placeLabel == _this.placeLabel)&&(identical(other.setupState, _this.setupState) || other.setupState == _this.setupState)&&(identical(other.setupError, _this.setupError) || other.setupError == _this.setupError)&&(identical(other.online, _this.online) || other.online == _this.online)&&(identical(other.lastSeenAt, _this.lastSeenAt) || other.lastSeenAt == _this.lastSeenAt)&&(identical(other.armed, _this.armed) || other.armed == _this.armed)&&(identical(other.nightVision, _this.nightVision) || other.nightVision == _this.nightVision)&&(identical(other.privacy, _this.privacy) || other.privacy == _this.privacy)&&(identical(other.battery, _this.battery) || other.battery == _this.battery)&&(identical(other.wifi, _this.wifi) || other.wifi == _this.wifi)&&(identical(other.firmware, _this.firmware) || other.firmware == _this.firmware)&&(identical(other.lastSnapshotAt, _this.lastSnapshotAt) || other.lastSnapshotAt == _this.lastSnapshotAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Camera;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.place,_this.placeLabel,_this.setupState,_this.setupError,_this.online,_this.lastSeenAt,_this.armed,_this.nightVision,_this.battery,_this.wifi,_this.firmware,_this.lastSnapshotAt);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.place,_this.placeLabel,_this.setupState,_this.setupError,_this.online,_this.lastSeenAt,_this.armed,_this.nightVision,_this.privacy,_this.battery,_this.wifi,_this.firmware,_this.lastSnapshotAt);
 }
 
 @override
 String toString() {
   final _this = this as Camera;
-  return 'Camera(id: ${_this.id}, name: ${_this.name}, place: ${_this.place}, placeLabel: ${_this.placeLabel}, setupState: ${_this.setupState}, setupError: ${_this.setupError}, online: ${_this.online}, lastSeenAt: ${_this.lastSeenAt}, armed: ${_this.armed}, nightVision: ${_this.nightVision}, battery: ${_this.battery}, wifi: ${_this.wifi}, firmware: ${_this.firmware}, lastSnapshotAt: ${_this.lastSnapshotAt})';
+  return 'Camera(id: ${_this.id}, name: ${_this.name}, place: ${_this.place}, placeLabel: ${_this.placeLabel}, setupState: ${_this.setupState}, setupError: ${_this.setupError}, online: ${_this.online}, lastSeenAt: ${_this.lastSeenAt}, armed: ${_this.armed}, nightVision: ${_this.nightVision}, privacy: ${_this.privacy}, battery: ${_this.battery}, wifi: ${_this.wifi}, firmware: ${_this.firmware}, lastSnapshotAt: ${_this.lastSnapshotAt})';
 }
 
 
@@ -2674,7 +2675,7 @@ abstract mixin class $CameraCopyWith<$Res>  {
   factory $CameraCopyWith(Camera value, $Res Function(Camera) _then) = _$CameraCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String place, String? placeLabel, String setupState, String? setupError, bool online, DateTime? lastSeenAt, bool armed, bool nightVision, Battery battery,@JsonKey(name: 'wifi') WifiLink wifi, String firmware, DateTime? lastSnapshotAt
+ String id, String name, String place, String? placeLabel, String setupState, String? setupError, bool online, DateTime? lastSeenAt, bool armed, bool nightVision, bool privacy, Battery battery,@JsonKey(name: 'wifi') WifiLink wifi, String firmware, DateTime? lastSnapshotAt
 });
 
 
@@ -2691,7 +2692,7 @@ class _$CameraCopyWithImpl<$Res>
 
 /// Create a copy of Camera
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? place = null,Object? placeLabel = freezed,Object? setupState = null,Object? setupError = freezed,Object? online = null,Object? lastSeenAt = freezed,Object? armed = null,Object? nightVision = null,Object? battery = null,Object? wifi = null,Object? firmware = null,Object? lastSnapshotAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? place = null,Object? placeLabel = freezed,Object? setupState = null,Object? setupError = freezed,Object? online = null,Object? lastSeenAt = freezed,Object? armed = null,Object? nightVision = null,Object? privacy = null,Object? battery = null,Object? wifi = null,Object? firmware = null,Object? lastSnapshotAt = freezed,}) {
   return _then(Camera(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -2703,6 +2704,7 @@ as String?,online: null == online ? _self.online : online // ignore: cast_nullab
 as bool,lastSeenAt: freezed == lastSeenAt ? _self.lastSeenAt : lastSeenAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,armed: null == armed ? _self.armed : armed // ignore: cast_nullable_to_non_nullable
 as bool,nightVision: null == nightVision ? _self.nightVision : nightVision // ignore: cast_nullable_to_non_nullable
+as bool,privacy: null == privacy ? _self.privacy : privacy // ignore: cast_nullable_to_non_nullable
 as bool,battery: null == battery ? _self.battery : battery // ignore: cast_nullable_to_non_nullable
 as Battery,wifi: null == wifi ? _self.wifi : wifi // ignore: cast_nullable_to_non_nullable
 as WifiLink,firmware: null == firmware ? _self.firmware : firmware // ignore: cast_nullable_to_non_nullable
@@ -2810,10 +2812,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String place,  String? placeLabel,  String setupState,  String? setupError,  bool online,  DateTime? lastSeenAt,  bool armed,  bool nightVision,  Battery battery, @JsonKey(name: 'wifi')  WifiLink wifi,  String firmware,  DateTime? lastSnapshotAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String place,  String? placeLabel,  String setupState,  String? setupError,  bool online,  DateTime? lastSeenAt,  bool armed,  bool nightVision,  bool privacy,  Battery battery, @JsonKey(name: 'wifi')  WifiLink wifi,  String firmware,  DateTime? lastSnapshotAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Camera() when $default != null:
-return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupState,_that.setupError,_that.online,_that.lastSeenAt,_that.armed,_that.nightVision,_that.battery,_that.wifi,_that.firmware,_that.lastSnapshotAt);case _:
+return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupState,_that.setupError,_that.online,_that.lastSeenAt,_that.armed,_that.nightVision,_that.privacy,_that.battery,_that.wifi,_that.firmware,_that.lastSnapshotAt);case _:
   return orElse();
 
 }
@@ -2831,10 +2833,10 @@ return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupStat
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String place,  String? placeLabel,  String setupState,  String? setupError,  bool online,  DateTime? lastSeenAt,  bool armed,  bool nightVision,  Battery battery, @JsonKey(name: 'wifi')  WifiLink wifi,  String firmware,  DateTime? lastSnapshotAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String place,  String? placeLabel,  String setupState,  String? setupError,  bool online,  DateTime? lastSeenAt,  bool armed,  bool nightVision,  bool privacy,  Battery battery, @JsonKey(name: 'wifi')  WifiLink wifi,  String firmware,  DateTime? lastSnapshotAt)  $default,) {final _that = this;
 switch (_that) {
 case _Camera():
-return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupState,_that.setupError,_that.online,_that.lastSeenAt,_that.armed,_that.nightVision,_that.battery,_that.wifi,_that.firmware,_that.lastSnapshotAt);case _:
+return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupState,_that.setupError,_that.online,_that.lastSeenAt,_that.armed,_that.nightVision,_that.privacy,_that.battery,_that.wifi,_that.firmware,_that.lastSnapshotAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2851,10 +2853,10 @@ return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupStat
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String place,  String? placeLabel,  String setupState,  String? setupError,  bool online,  DateTime? lastSeenAt,  bool armed,  bool nightVision,  Battery battery, @JsonKey(name: 'wifi')  WifiLink wifi,  String firmware,  DateTime? lastSnapshotAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String place,  String? placeLabel,  String setupState,  String? setupError,  bool online,  DateTime? lastSeenAt,  bool armed,  bool nightVision,  bool privacy,  Battery battery, @JsonKey(name: 'wifi')  WifiLink wifi,  String firmware,  DateTime? lastSnapshotAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Camera() when $default != null:
-return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupState,_that.setupError,_that.online,_that.lastSeenAt,_that.armed,_that.nightVision,_that.battery,_that.wifi,_that.firmware,_that.lastSnapshotAt);case _:
+return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupState,_that.setupError,_that.online,_that.lastSeenAt,_that.armed,_that.nightVision,_that.privacy,_that.battery,_that.wifi,_that.firmware,_that.lastSnapshotAt);case _:
   return null;
 
 }
@@ -2866,7 +2868,7 @@ return $default(_that.id,_that.name,_that.place,_that.placeLabel,_that.setupStat
 @JsonSerializable()
 
 class _Camera implements Camera {
-  const _Camera({required this.id, required this.name, this.place = 'custom', this.placeLabel, this.setupState = 'online', this.setupError, this.online = false, this.lastSeenAt, this.armed = false, this.nightVision = false, this.battery = const Battery(), @JsonKey(name: 'wifi') this.wifi = const WifiLink(), this.firmware = '', this.lastSnapshotAt});
+  const _Camera({required this.id, required this.name, this.place = 'custom', this.placeLabel, this.setupState = 'online', this.setupError, this.online = false, this.lastSeenAt, this.armed = false, this.nightVision = false, this.privacy = false, this.battery = const Battery(), @JsonKey(name: 'wifi') this.wifi = const WifiLink(), this.firmware = '', this.lastSnapshotAt});
   factory _Camera.fromJson(Map<String, dynamic> json) => _$CameraFromJson(json);
 
 @override final  String id;
@@ -2879,6 +2881,8 @@ class _Camera implements Camera {
 @override final  DateTime? lastSeenAt;
 @override@JsonKey() final  bool armed;
 @override@JsonKey() final  bool nightVision;
+/// Turned off from the app: no video, snapshots, recording or alerts (contract 7.2).
+@override@JsonKey() final  bool privacy;
 @override@JsonKey() final  Battery battery;
 @override@JsonKey(name: 'wifi') final  WifiLink wifi;
 @override@JsonKey() final  String firmware;
@@ -2897,18 +2901,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Camera&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.place, place) || other.place == place)&&(identical(other.placeLabel, placeLabel) || other.placeLabel == placeLabel)&&(identical(other.setupState, setupState) || other.setupState == setupState)&&(identical(other.setupError, setupError) || other.setupError == setupError)&&(identical(other.online, online) || other.online == online)&&(identical(other.lastSeenAt, lastSeenAt) || other.lastSeenAt == lastSeenAt)&&(identical(other.armed, armed) || other.armed == armed)&&(identical(other.nightVision, nightVision) || other.nightVision == nightVision)&&(identical(other.battery, battery) || other.battery == battery)&&(identical(other.wifi, wifi) || other.wifi == wifi)&&(identical(other.firmware, firmware) || other.firmware == firmware)&&(identical(other.lastSnapshotAt, lastSnapshotAt) || other.lastSnapshotAt == lastSnapshotAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Camera&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.place, place) || other.place == place)&&(identical(other.placeLabel, placeLabel) || other.placeLabel == placeLabel)&&(identical(other.setupState, setupState) || other.setupState == setupState)&&(identical(other.setupError, setupError) || other.setupError == setupError)&&(identical(other.online, online) || other.online == online)&&(identical(other.lastSeenAt, lastSeenAt) || other.lastSeenAt == lastSeenAt)&&(identical(other.armed, armed) || other.armed == armed)&&(identical(other.nightVision, nightVision) || other.nightVision == nightVision)&&(identical(other.privacy, privacy) || other.privacy == privacy)&&(identical(other.battery, battery) || other.battery == battery)&&(identical(other.wifi, wifi) || other.wifi == wifi)&&(identical(other.firmware, firmware) || other.firmware == firmware)&&(identical(other.lastSnapshotAt, lastSnapshotAt) || other.lastSnapshotAt == lastSnapshotAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,place,placeLabel,setupState,setupError,online,lastSeenAt,armed,nightVision,battery,wifi,firmware,lastSnapshotAt);
+    return Object.hash(runtimeType,id,name,place,placeLabel,setupState,setupError,online,lastSeenAt,armed,nightVision,privacy,battery,wifi,firmware,lastSnapshotAt);
 }
 
 @override
 String toString() {
-    return 'Camera(id: $id, name: $name, place: $place, placeLabel: $placeLabel, setupState: $setupState, setupError: $setupError, online: $online, lastSeenAt: $lastSeenAt, armed: $armed, nightVision: $nightVision, battery: $battery, wifi: $wifi, firmware: $firmware, lastSnapshotAt: $lastSnapshotAt)';
+    return 'Camera(id: $id, name: $name, place: $place, placeLabel: $placeLabel, setupState: $setupState, setupError: $setupError, online: $online, lastSeenAt: $lastSeenAt, armed: $armed, nightVision: $nightVision, privacy: $privacy, battery: $battery, wifi: $wifi, firmware: $firmware, lastSnapshotAt: $lastSnapshotAt)';
 }
 
 
@@ -2919,7 +2923,7 @@ abstract mixin class _$CameraCopyWith<$Res> implements $CameraCopyWith<$Res> {
   factory _$CameraCopyWith(_Camera value, $Res Function(_Camera) _then) = __$CameraCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String place, String? placeLabel, String setupState, String? setupError, bool online, DateTime? lastSeenAt, bool armed, bool nightVision, Battery battery,@JsonKey(name: 'wifi') WifiLink wifi, String firmware, DateTime? lastSnapshotAt
+ String id, String name, String place, String? placeLabel, String setupState, String? setupError, bool online, DateTime? lastSeenAt, bool armed, bool nightVision, bool privacy, Battery battery,@JsonKey(name: 'wifi') WifiLink wifi, String firmware, DateTime? lastSnapshotAt
 });
 
 
@@ -2936,7 +2940,7 @@ class __$CameraCopyWithImpl<$Res>
 
 /// Create a copy of Camera
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? place = null,Object? placeLabel = freezed,Object? setupState = null,Object? setupError = freezed,Object? online = null,Object? lastSeenAt = freezed,Object? armed = null,Object? nightVision = null,Object? battery = null,Object? wifi = null,Object? firmware = null,Object? lastSnapshotAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? place = null,Object? placeLabel = freezed,Object? setupState = null,Object? setupError = freezed,Object? online = null,Object? lastSeenAt = freezed,Object? armed = null,Object? nightVision = null,Object? privacy = null,Object? battery = null,Object? wifi = null,Object? firmware = null,Object? lastSnapshotAt = freezed,}) {
   return _then(_Camera(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -2948,6 +2952,7 @@ as String?,online: null == online ? _self.online : online // ignore: cast_nullab
 as bool,lastSeenAt: freezed == lastSeenAt ? _self.lastSeenAt : lastSeenAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,armed: null == armed ? _self.armed : armed // ignore: cast_nullable_to_non_nullable
 as bool,nightVision: null == nightVision ? _self.nightVision : nightVision // ignore: cast_nullable_to_non_nullable
+as bool,privacy: null == privacy ? _self.privacy : privacy // ignore: cast_nullable_to_non_nullable
 as bool,battery: null == battery ? _self.battery : battery // ignore: cast_nullable_to_non_nullable
 as Battery,wifi: null == wifi ? _self.wifi : wifi // ignore: cast_nullable_to_non_nullable
 as WifiLink,firmware: null == firmware ? _self.firmware : firmware // ignore: cast_nullable_to_non_nullable

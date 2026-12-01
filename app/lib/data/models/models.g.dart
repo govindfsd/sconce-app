@@ -158,6 +158,7 @@ _Camera _$CameraFromJson(Map<String, dynamic> json) => _Camera(
       : DateTime.parse(json['lastSeenAt'] as String),
   armed: json['armed'] as bool? ?? false,
   nightVision: json['nightVision'] as bool? ?? false,
+  privacy: json['privacy'] as bool? ?? false,
   battery: json['battery'] == null
       ? const Battery()
       : Battery.fromJson(json['battery'] as Map<String, dynamic>),
@@ -181,6 +182,7 @@ Map<String, dynamic> _$CameraToJson(_Camera instance) => <String, dynamic>{
   'lastSeenAt': instance.lastSeenAt?.toIso8601String(),
   'armed': instance.armed,
   'nightVision': instance.nightVision,
+  'privacy': instance.privacy,
   'battery': instance.battery.toJson(),
   'wifi': instance.wifi.toJson(),
   'firmware': instance.firmware,

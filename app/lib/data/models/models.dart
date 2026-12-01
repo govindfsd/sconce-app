@@ -110,6 +110,9 @@ abstract class Camera with _$Camera {
     DateTime? lastSeenAt,
     @Default(false) bool armed,
     @Default(false) bool nightVision,
+
+    /// Turned off from the app: no video, snapshots, recording or alerts (contract 7.2).
+    @Default(false) bool privacy,
     @Default(Battery()) Battery battery,
     @JsonKey(name: 'wifi') @Default(WifiLink()) WifiLink wifi,
     @Default('') String firmware,

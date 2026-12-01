@@ -80,7 +80,7 @@ func (h *Hub) RaiseEvent(typ, cameraID string) (*api.Event, error) {
 	if kind.camera {
 		if cameraID == "" {
 			for _, c := range h.st.Cameras {
-				if c.Online {
+				if c.Online && (!c.Privacy || !capturing(typ)) {
 					cam = c
 					break
 				}
@@ -95,8 +95,17 @@ func (h *Hub) RaiseEvent(typ, cameraID string) (*api.Event, error) {
 			}
 			cam = c
 		}
+		if cam.Privacy && capturing(typ) {
+			return nil, errPrivate()
+		}
 	}
 	return h.createEventLocked(typ, cam, 0), nil
+}
+
+// capturing types need the camera's picture, so a camera in privacy mode never makes them.
+// Health events (offline, battery) still come: the person should know the camera is unwell.
+func capturing(typ string) bool {
+	return typ == "motion" || typ == "person" || typ == "tamper" || typ == "manual"
 }
 
 // createEventLocked stores an event, broadcasts it and sends pushes. Caller holds h.mu.
@@ -405,6 +414,9 @@ func (h *Hub) record(w http.ResponseWriter, r *http.Request) error {
 	c, err := h.camLocked(r.PathValue("id"))
 	if err != nil {
 		return err
+	}
+	if c.Privacy {
+		return errPrivate()
 	}
 	if !c.Online {
 		return api.Err(503, "CAMERA_OFFLINE", "The camera is not connected.")

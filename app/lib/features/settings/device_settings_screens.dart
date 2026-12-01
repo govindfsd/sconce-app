@@ -38,6 +38,21 @@ void say(BuildContext context, String t) => ScaffoldMessenger.of(context)
 // ---------------------------------------------------------------------------
 // Camera
 
+/// Privacy mode on or off (owner and admins). The hub ends live views at once when it goes off.
+Future<bool> setCameraPrivacy(BuildContext context, WidgetRef ref, String hubId, Camera cam, {required bool privacy}) async {
+  final l = AppLocalizations.of(context);
+  try {
+    final client = await ref.read(hubClientProvider(hubId).future);
+    await client.updateCamera(cam.id, privacy: privacy);
+    ref.invalidate(homeProvider(hubId));
+    if (context.mounted) say(context, privacy ? l.privacyTurnedOffSaid(cam.name) : l.privacyTurnedOnSaid(cam.name));
+    return true;
+  } catch (e) {
+    if (context.mounted) say(context, errorMessage(l, e));
+    return false;
+  }
+}
+
 class CameraSettingsScreen extends ConsumerWidget {
   const CameraSettingsScreen({super.key, required this.hubId, required this.cameraId});
   final String hubId, cameraId;
@@ -54,6 +69,17 @@ class CameraSettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.camSettingsTitle(cam.name))),
       body: ListView(children: [
+        if (canEdit)
+          SwitchListTile(
+            key: const Key('cam-privacy'),
+            secondary: Icon(cam.privacy ? Icons.videocam_off_outlined : Icons.videocam_outlined),
+            title: Text(l.privacyCameraOn),
+            subtitle: Text(cam.privacy ? l.privacyCameraOffBody : l.privacyCameraOnBody),
+            value: !cam.privacy,
+            onChanged: (on) => setCameraPrivacy(context, ref, hubId, cam, privacy: !on),
+          )
+        else if (cam.privacy)
+          ListTile(leading: const Icon(Icons.videocam_off_outlined), title: Text(l.privacyTurnedOff), subtitle: Text(l.privacyAskAdmin)),
         if (canEdit)
           ListTile(
             key: const Key('cam-rename'),

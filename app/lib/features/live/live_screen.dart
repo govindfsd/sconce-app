@@ -10,12 +10,15 @@ import '../../data/errors.dart';
 import '../../data/hub/hub_connection.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../home/home_controller.dart';
+import '../settings/device_settings_screens.dart' show setCameraPrivacy;
+import '../../data/models/models.dart' show Camera;
 import 'live_controller.dart';
 import 'live_sources.dart';
 
 String liveErrorText(AppLocalizations l, Object? e) => switch (e) {
       ApiError(code: 'STREAM_BUSY') => l.liveBusy,
       ApiError(code: 'CAMERA_OFFLINE') => l.liveCameraOffline,
+      ApiError(code: 'CAMERA_PRIVATE') => l.privacyLiveOff,
       null => l.liveFailed,
       _ => errorMessage(l, e),
     };
@@ -136,6 +139,13 @@ class _LiveScreenState extends ConsumerState<LiveScreen> {
     final cam = ref.watch(homeProvider(widget.hubId)).value?.cameras.where((x) => x.id == widget.cameraId).firstOrNull;
     final night = cam?.nightVision ?? s.nightVision;
     final landscape = MediaQuery.orientationOf(context) == Orientation.landscape;
+
+    if (cam != null && cam.privacy) {
+      final canEdit = ref.watch(homeProvider(widget.hubId)).value?.canChangeMode ?? false;
+      return Scaffold(appBar: AppBar(title: Text(cam.name)), body: _PrivacyView(camera: cam, canTurnOn: canEdit, onTurnOn: () async {
+        if (await setCameraPrivacy(context, ref, widget.hubId, cam, privacy: false)) await c.retry();
+      }));
+    }
 
     final video = LiveVideo(state: s, nightVision: night, onRetry: c.retry);
 
@@ -334,4 +344,35 @@ class _Chip extends StatelessWidget {
           Text(text, style: const TextStyle(color: Colors.white, fontSize: 13)),
         ]),
       );
+}
+
+/// The camera is off for privacy: say so plainly, and let an admin turn it back on.
+class _PrivacyView extends StatelessWidget {
+  const _PrivacyView({required this.camera, required this.canTurnOn, required this.onTurnOn});
+  final Camera camera;
+  final bool canTurnOn;
+  final Future<void> Function() onTurnOn;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final t = Theme.of(context).textTheme;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Icon(Icons.videocam_off_outlined, size: 64, color: Theme.of(context).colorScheme.onSurfaceVariant),
+          const SizedBox(height: 16),
+          Text(l.privacyLiveTitle(camera.name), style: t.headlineSmall, textAlign: TextAlign.center),
+          const SizedBox(height: 8),
+          Text(l.privacyLiveBody, style: t.bodyLarge, textAlign: TextAlign.center),
+          const SizedBox(height: 24),
+          if (canTurnOn)
+            FilledButton.icon(key: const Key('privacy-turn-on'), onPressed: onTurnOn, icon: const Icon(Icons.videocam_outlined), label: Text(l.privacyTurnOn))
+          else
+            Text(l.privacyAskAdmin, style: t.bodyMedium, textAlign: TextAlign.center),
+        ]),
+      ),
+    );
+  }
 }

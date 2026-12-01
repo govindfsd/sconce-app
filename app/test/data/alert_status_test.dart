@@ -14,6 +14,7 @@ void main() {
 
   test('reasons, in the order the hub applies them', () {
     expect(status(), isA<AlertsOn>());
+    expect(status(camera: cam.copyWith(privacy: true, online: false)), isA<CameraPrivate>());
     expect(status(camera: cam.copyWith(online: false), alerts: const Alerts(enabled: false)), isA<CameraOffline>());
     expect(status(alerts: const Alerts(enabled: false), mode: 'home'), isA<AlertsSwitchedOff>());
     expect(status(mode: 'home'), isA<NotInMode>().having((s) => s.mode, 'mode', 'home'));

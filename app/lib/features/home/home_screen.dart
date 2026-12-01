@@ -206,16 +206,28 @@ class CameraTile extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final s = context.status;
     final setupDone = camera.setupState == 'online' || camera.online;
-    final status = !setupDone ? l.cameraConnecting : (camera.online ? l.cameraOnline : l.cameraOffline);
+    final status = camera.privacy ? l.privacyTurnedOff : (!setupDone ? l.cameraConnecting : (camera.online ? l.cameraOnline : l.cameraOffline));
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: camera.online ? onTap : null,
+        // A camera that is off opens its live screen, which says so and offers to turn it on.
+        onTap: camera.online || camera.privacy ? onTap : null,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           AspectRatio(
             aspectRatio: 16 / 9,
             child: Stack(fit: StackFit.expand, children: [
-              if (image != null && camera.online)
+              if (camera.privacy)
+                ColoredBox(
+                  color: Theme.of(context).colorScheme.inverseSurface,
+                  child: Center(
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(Icons.videocam_off_outlined, size: 44, color: Theme.of(context).colorScheme.onInverseSurface),
+                      const SizedBox(height: 6),
+                      Text(l.privacyOffChip, style: TextStyle(color: Theme.of(context).colorScheme.onInverseSurface)),
+                    ]),
+                  ),
+                )
+              else if (image != null && camera.online)
                 Image.memory(image!, fit: BoxFit.cover, gaplessPlayback: true, semanticLabel: camera.name)
               else
                 ColoredBox(
@@ -234,7 +246,7 @@ class CameraTile extends StatelessWidget {
                   Text(camera.name, style: Theme.of(context).textTheme.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
                   const SizedBox(height: 2),
                   Row(children: [
-                    Icon(Icons.circle, size: 10, color: camera.online ? s.armed : s.offline),
+                    Icon(Icons.circle, size: 10, color: camera.online && !camera.privacy ? s.armed : s.offline),
                     const SizedBox(width: 6),
                     Flexible(child: Text(status, maxLines: 1, overflow: TextOverflow.ellipsis)),
                   ]),

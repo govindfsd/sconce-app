@@ -24,6 +24,10 @@ class CameraOffline extends AlertStatus {
   const CameraOffline();
 }
 
+class CameraPrivate extends AlertStatus {
+  const CameraPrivate();
+}
+
 class AlertsSwitchedOff extends AlertStatus {
   const AlertsSwitchedOff();
 }
@@ -52,6 +56,7 @@ AlertStatus alertStatus({
   required DateTime now,
   required HubZone zone,
 }) {
+  if (camera.privacy) return const CameraPrivate();
   if (!camera.online) return const CameraOffline();
   if (!alerts.enabled) return const AlertsSwitchedOff();
   if (!(modes.of(mode)?.cameraIds.contains(camera.id) ?? false)) return NotInMode(mode);

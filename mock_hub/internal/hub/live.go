@@ -156,6 +156,10 @@ func (h *Hub) startLive(w http.ResponseWriter, r *http.Request) error {
 		h.mu.Unlock()
 		return err
 	}
+	if c.Privacy {
+		h.mu.Unlock()
+		return errPrivate()
+	}
 	if !c.Online {
 		h.mu.Unlock()
 		return api.Err(503, "CAMERA_OFFLINE", "The camera is not connected.")

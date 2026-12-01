@@ -835,5 +835,21 @@
   "channelAlerts": "Camera alerts",
   "channelAlertsDescription": "Movement and other alerts from your cameras",
   "channelHub": "Hub status",
-  "channelHubDescription": "When your hub goes offline or comes back"
+  "channelHubDescription": "When your hub goes offline or comes back",
+  "privacyCameraOn": "Camera on",
+  "privacyCameraOnBody": "Recording, live view and alerts",
+  "privacyCameraOffBody": "Off: not recording, streaming or alerting",
+  "privacyTurnedOff": "Turned off",
+  "privacyOffChip": "Off for privacy",
+  "privacyLiveOff": "This camera is turned off for privacy.",
+  "privacyLiveTitle": "{camera} is turned off",
+  "@privacyLiveTitle": {"placeholders": {"camera": {"type": "String"}}},
+  "privacyLiveBody": "It is not recording, streaming or sending alerts.",
+  "privacyTurnOn": "Turn camera on",
+  "privacyAskAdmin": "The owner or an admin can turn it back on.",
+  "privacyTurnedOffSaid": "{camera} is off",
+  "@privacyTurnedOffSaid": {"placeholders": {"camera": {"type": "String"}}},
+  "privacyTurnedOnSaid": "{camera} is on",
+  "@privacyTurnedOnSaid": {"placeholders": {"camera": {"type": "String"}}},
+  "statusPrivate": "No alerts: the camera is turned off"
 }

@@ -51,6 +51,7 @@ class _Body extends StatelessWidget {
   String _statusText(BuildContext context, AppLocalizations l, AlertStatus st) => switch (st) {
         AlertsOn() => l.statusOn,
         CameraOffline() => l.statusOffline,
+        CameraPrivate() => l.statusPrivate,
         AlertsSwitchedOff() => l.statusSwitchedOff,
         NotInMode(:final mode) => l.statusNotInMode(modeName(l, mode)),
         OutsideSchedule() => l.statusOutsideSchedule,

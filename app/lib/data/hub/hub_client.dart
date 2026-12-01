@@ -145,8 +145,8 @@ class HubClient {
         'place': place,
         'placeLabel': ?placeLabel,
       })));
-  Future<Camera> updateCamera(String id, {String? name, String? place, String? placeLabel}) async =>
-      Camera.fromJson(_m(await call('PATCH', '/cameras/$id', body: {'name': ?name, 'place': ?place, 'placeLabel': ?placeLabel})));
+  Future<Camera> updateCamera(String id, {String? name, String? place, String? placeLabel, bool? privacy}) async =>
+      Camera.fromJson(_m(await call('PATCH', '/cameras/$id', body: {'name': ?name, 'place': ?place, 'placeLabel': ?placeLabel, 'privacy': ?privacy})));
   Future<void> removeCamera(String id) => call('DELETE', '/cameras/$id');
   Future<List<int>> snapshot(String id, {int maxWidth = 640}) => bytes('/cameras/$id/snapshot?maxWidth=$maxWidth');
   Future<Alerts> alerts(String id) async => Alerts.fromJson(_m(await call('GET', '/cameras/$id/alerts')));

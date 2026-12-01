@@ -3183,6 +3183,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When your hub goes offline or comes back'**
   String get channelHubDescription;
+
+  /// No description provided for @privacyCameraOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera on'**
+  String get privacyCameraOn;
+
+  /// No description provided for @privacyCameraOnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording, live view and alerts'**
+  String get privacyCameraOnBody;
+
+  /// No description provided for @privacyCameraOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: not recording, streaming or alerting'**
+  String get privacyCameraOffBody;
+
+  /// No description provided for @privacyTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turned off'**
+  String get privacyTurnedOff;
+
+  /// No description provided for @privacyOffChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Off for privacy'**
+  String get privacyOffChip;
+
+  /// No description provided for @privacyLiveOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This camera is turned off for privacy.'**
+  String get privacyLiveOff;
+
+  /// No description provided for @privacyLiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{camera} is turned off'**
+  String privacyLiveTitle(String camera);
+
+  /// No description provided for @privacyLiveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is not recording, streaming or sending alerts.'**
+  String get privacyLiveBody;
+
+  /// No description provided for @privacyTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn camera on'**
+  String get privacyTurnOn;
+
+  /// No description provided for @privacyAskAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner or an admin can turn it back on.'**
+  String get privacyAskAdmin;
+
+  /// No description provided for @privacyTurnedOffSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{camera} is off'**
+  String privacyTurnedOffSaid(String camera);
+
+  /// No description provided for @privacyTurnedOnSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{camera} is on'**
+  String privacyTurnedOnSaid(String camera);
+
+  /// No description provided for @statusPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'No alerts: the camera is turned off'**
+  String get statusPrivate;
 }
 
 class _AppLocalizationsDelegate

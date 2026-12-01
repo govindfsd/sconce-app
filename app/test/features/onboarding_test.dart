@@ -150,7 +150,7 @@ class FakeHubClient extends HubClient {
   }
 
   @override
-  Future<Camera> updateCamera(String id, {String? name, String? place, String? placeLabel}) async =>
+  Future<Camera> updateCamera(String id, {String? name, String? place, String? placeLabel, bool? privacy}) async =>
       cam = cam!.copyWith(name: name ?? cam!.name, place: place ?? cam!.place, placeLabel: placeLabel);
 }
 
